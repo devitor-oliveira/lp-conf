@@ -5,7 +5,7 @@ import { ThemeToggleButton } from "@/components/ThemeToggle";
 import { readRootCssLengthPx } from "@/utils/notch";
 import styles from "./Header.module.scss";
 
-const DEFAULT_STAGE_MARGIN_PX = 12; // Fallback para --layout-stage-margin (0.75rem)
+const DEFAULT_STAGE_MARGIN_PX = 8; // Fallback para --layout-stage-margin (0.75rem)
 const HEADER_NOTCH_ANGLE = 60;
 const HEADER_NOTCH_HEIGHT = 48;
 const HEADER_RADIUS_BOTTOM = 36;
@@ -51,7 +51,8 @@ export function Header({
   );
   const resolvedOffset = offset ?? stageMarginPx;
 
-  const activeFloating = isFloatingProp !== undefined ? isFloatingProp : internalFloating;
+  const activeFloating =
+    isFloatingProp !== undefined ? isFloatingProp : internalFloating;
 
   useEffect(() => {
     if (isFloatingProp !== undefined) return;
@@ -63,7 +64,8 @@ export function Header({
       ([entry]) => {
         if (!entry) return;
         // O header flutuante surge assim que o header ancorado sair pelo topo da tela
-        const isPastTop = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+        const isPastTop =
+          !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
         setInternalFloating(isPastTop);
         onFloatingChange?.(isPastTop);
       },
@@ -76,7 +78,9 @@ export function Header({
     return () => observer.disconnect();
   }, [isFloatingProp, onFloatingChange]);
 
-  const composedDockedClassName = [styles.header, className].filter(Boolean).join(" ");
+  const composedDockedClassName = [styles.header, className]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <>
@@ -96,7 +100,11 @@ export function Header({
       >
         <nav aria-label="Navegação principal">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} tabIndex={activeFloating ? -1 : undefined}>
+            <a
+              key={link.href}
+              href={link.href}
+              tabIndex={activeFloating ? -1 : undefined}
+            >
               {link.label}
             </a>
           ))}
@@ -118,7 +126,10 @@ export function Header({
               mass: 0.8,
             }}
           >
-            <nav aria-label="Navegação principal" className={styles.floatingNav}>
+            <nav
+              aria-label="Navegação principal"
+              className={styles.floatingNav}
+            >
               {NAV_LINKS.map((link) => (
                 <a key={link.href} href={link.href}>
                   {link.label}

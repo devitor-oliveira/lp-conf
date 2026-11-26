@@ -41,7 +41,9 @@ export function ThemeToggle({
           paddingInner: offsetX,
         });
 
-  const composedClassName = [styles.toggleContainer, className].filter(Boolean).join(" ");
+  const composedClassName = [styles.toggleContainer, className]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <NotchContainer
