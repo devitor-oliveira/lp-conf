@@ -1,4 +1,5 @@
-import { MenuExpandButton, ServiceTierCard } from "@/components/About";
+import { ServiceTierCard } from "@/components/About";
+import { BadgeActionButton } from "@/components/ui";
 import { ABOUT_SERVICE_IMAGES } from "@/utils/constants";
 import { ORDER_SELECT_TIER_EVENT, type OrderSelectIntentDetail } from "@/utils/orderData";
 import { scrollToSection } from "@/utils/scrollToSection";
@@ -17,28 +18,38 @@ export function About() {
 
   return (
     <section id="conheca" className={styles.about} aria-labelledby="about-title">
-      <div className={styles.headerGrid}>
-        <div className={styles.titleColumn}>
-          <h2 id="about-title" className={styles.title}>
-            O Atelier
-          </h2>
-        </div>
-
-        <div className={styles.philosophyColumn}>
-          <p className={styles.eyebrow}>Nossa Filosofia</p>
-          <p className={styles.lead}>
-            Cada peça é concebida como uma joia sensorial efémera: açúcares calibrados, notas
-            florais da nossa flora e o mais puro cacau de pequenos produtores agroecológicos,
-            trazendo elegância tranquila ao cotidiano.
-          </p>
-        </div>
-
-        <div className={styles.actionColumn}>
-          <MenuExpandButton />
-        </div>
-      </div>
-
       <div className={styles.container}>
+        <header className={styles.headerBlock}>
+          <p className={styles.eyebrow}>Nossa Filosofia</p>
+
+          <div className={styles.headerGrid}>
+            <div className={styles.titleColumn}>
+              <h2 id="about-title" className={styles.title}>
+                O Atelier
+              </h2>
+            </div>
+
+            <div className={styles.philosophyColumn}>
+              <p className={styles.lead}>
+                Cada peça é concebida como uma joia sensorial efêmera: açúcares calibrados, notas
+                florais da nossa flora e o mais puro cacau de pequenos produtores agroecológicos,
+                trazendo elegância tranquila ao cotidiano.
+              </p>
+            </div>
+
+            <div className={styles.actionColumn}>
+              <BadgeActionButton
+                tone="inverted"
+                iconSize={14}
+                ariaLabel="Navegar até o Cardápio e Coleções"
+                onClick={() => scrollToSection("#cardapio", { fallbackToBottom: true })}
+              >
+                Explorar Cardápio
+              </BadgeActionButton>
+            </div>
+          </div>
+        </header>
+
         <div className={styles.triptychGrid}>
           <div className={`${styles.gridItem} ${styles.gridItemFeatured}`}>
             <ServiceTierCard
@@ -70,7 +81,7 @@ export function About() {
               overlayTheme="neutral"
               tag="São Paulo & Região • 30-60min"
               title="Pronta-Entrega & Delivery"
-              leadDescription="Para desejos imediatos. Receba nossos doces artesanais com agilidade no conforto da sua casa."
+              leadDescription="Para desejos imediatos. Receba nossos doces artesanais com agilidade via WhatsApp ou iFood / App."
               actionLabel="Pedir Delivery Imediato"
               href={deliveryWhatsAppUrl}
             />

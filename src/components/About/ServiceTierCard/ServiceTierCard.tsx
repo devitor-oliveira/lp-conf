@@ -1,9 +1,9 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { useNotchedClipPath } from "@/hooks/useNotchedClipPath";
 import styles from "./ServiceTierCard.module.scss";
 
-const ACTION_NOTCH_INNER_RADIUS = 24; // metade da altura do botão (3rem = 48px)
+const ACTION_NOTCH_INNER_RADIUS = 26; // metade da altura do botão (3.25rem = 52px)
 const ACTION_NOTCH_PADDING = 12; // folga --space-1-5 entre o botão e o card
 
 export interface ServiceTierCardProps {
@@ -66,7 +66,15 @@ export function ServiceTierCard({
     <article id={`servico-${id}`} className={shellClassName} aria-labelledby={`title-${id}`}>
       <div className={styles.cardShadow}>
         <div ref={cardRef} className={cardClassName}>
-          <img src={image} alt={alt} className={styles.cardImage} loading="lazy" decoding="async" />
+          <img
+            src={image}
+            alt={alt}
+            width={900}
+            height={1200}
+            className={styles.cardImage}
+            loading="lazy"
+            decoding="async"
+          />
 
           <div className={`${styles.glassOverlay} ${themeClassName}`}>
             <div className={styles.cardHeader}>
@@ -95,7 +103,11 @@ export function ServiceTierCard({
             <span className={styles.actionLabelInner}>{actionLabel}</span>
           </span>
           <span className={styles.actionIconWrapper} aria-hidden="true">
-            <ArrowRight size={18} strokeWidth={2.2} />
+            {isExternal ? (
+              <ArrowUpRight size={18} strokeWidth={2.2} />
+            ) : (
+              <ArrowRight size={18} strokeWidth={2.2} />
+            )}
           </span>
         </ActionTag>
       </div>

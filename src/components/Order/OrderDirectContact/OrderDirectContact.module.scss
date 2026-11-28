@@ -4,6 +4,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  max-width: 80%;
 }
 
 .header {
@@ -17,13 +18,13 @@
 }
 
 .title {
+  font-family: var(--font-family-display);
   font-size: var(--font-section-title);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   margin: 0;
   color: var(--color-text);
-  text-transform: uppercase;
 }
 
 .lead {
@@ -31,7 +32,7 @@
   line-height: 1.6;
   color: var(--color-text);
   margin: 0;
-  font-weight: 450;
+  font-weight: var(--font-weight-regular);
   max-width: var(--content-width-editorial);
 }
 
@@ -45,8 +46,10 @@
 }
 
 .directHeading {
+  font-family: var(--font-family-display);
   font-size: var(--font-h3);
-  font-weight: 800;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.015em;
   line-height: 1.25;
   color: var(--color-text);
   margin: 0;
@@ -59,19 +62,50 @@
   margin: 0;
 }
 
-.whatsappButton {
-  @include mixins.button-base;
+.directActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
   margin-top: var(--space-1);
-  background-color: var(--color-whatsapp);
-  color: var(--color-whatsapp-text);
-  text-decoration: none;
-
-  &:hover {
-    background-color: var(--color-whatsapp-hover);
-  }
 
   @include mixins.respond-to("mobile") {
     width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.whatsappButton {
+  @include mixins.respond-to("mobile") {
+    width: 100%;
+  }
+}
+
+.deliveryAppLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  padding: 0 var(--space-2);
+  border: 1px solid color-mix(in srgb, var(--color-border) 38%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--font-card-desc);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth),
+    background-color var(--duration-fast) var(--ease-smooth);
+
+  @include mixins.focus-ring();
+
+  &:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background-color: color-mix(in srgb, var(--color-accent) 8%, transparent);
   }
 }
 
@@ -101,6 +135,9 @@
 }
 
 .emailLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--color-text);
   font-weight: 600;
   text-decoration: none;

@@ -1,20 +1,13 @@
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  ChevronDown,
-  Loader2,
-  MessageCircle,
-  RotateCcw,
-  Send,
-} from "lucide-react";
+import { CheckCircle2, ChevronDown, Loader2, RotateCcw, Send } from "lucide-react";
 import { motion } from "motion/react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
+import { WhatsAppCtaButton } from "@/components/ui";
 import {
+  composeOrderAutoMessage,
   getQuantityOptionsForTier,
   ORDER_MENU_OPTIONS_BY_TIER,
   ORDER_OCCASION_OPTIONS,
-  ORDER_PRESET_MESSAGES_BY_TIER,
   type OrderServiceTier,
 } from "@/utils/orderData";
 import { buildWhatsAppUrl, DEFAULT_WHATSAPP_PHONE } from "@/utils/whatsapp";
@@ -57,7 +50,7 @@ function validateField(field: ValidatedField, value: string): string | undefined
       return undefined;
     case "message":
       if (trimmed.length < 8) {
-        return "Escolha uma mensagem pronta ou descreva seu pedido (mínimo de 8 caracteres).";
+        return "Descreva seu pedido na mensagem (mínimo de 8 caracteres).";
       }
       return undefined;
   }
@@ -67,7 +60,6 @@ interface BuildMessageParams {
   readonly tier: OrderServiceTier;
   readonly productValue: string;
   readonly quantityValue: string;
-  readonly presetId: string;
   readonly name: string;
   readonly email: string;
   readonly eventDate: string;
@@ -77,7 +69,6 @@ function composeLiveMessage({
   tier,
   productValue,
   quantityValue,
-  presetId,
   name,
   email,
   eventDate,
@@ -87,14 +78,10 @@ function composeLiveMessage({
   const quantityOptions = getQuantityOptionsForTier(tier, productOpt?.unitsPerBox);
   const quantityOpt =
     quantityOptions.find((opt) => opt.value === quantityValue) ?? quantityOptions[0];
-  const presets = ORDER_PRESET_MESSAGES_BY_TIER[tier];
-  const preset = presets.find((p) => p.id === presetId) ?? presets[0];
   const occasionLabel =
     ORDER_OCCASION_OPTIONS.find((opt) => opt.value === tier)?.label ?? "Atendimento";
 
-  if (!preset) return "";
-
-  return preset.buildText({
+  return composeOrderAutoMessage(tier, {
     name,
     email,
     occasionLabel,
@@ -110,7 +97,6 @@ export function OrderLeadForm({
   onTierChange,
 }: OrderLeadFormProps) {
   const menuOptions = ORDER_MENU_OPTIONS_BY_TIER[selectedTier];
-  const presetMessages = ORDER_PRESET_MESSAGES_BY_TIER[selectedTier];
 
   const [selectedProduct, setSelectedProduct] = useState<string>(menuOptions[0]?.value ?? "");
   const activeProductOption =
@@ -118,7 +104,6 @@ export function OrderLeadForm({
 
   const quantityOptions = getQuantityOptionsForTier(selectedTier, activeProductOption?.unitsPerBox);
   const [selectedQuantity, setSelectedQuantity] = useState<string>(quantityOptions[0]?.value ?? "");
-  const [selectedPresetId, setSelectedPresetId] = useState<string>(presetMessages[0]?.id ?? "");
   const [isManualMessage, setIsManualMessage] = useState<boolean>(false);
 
   const [formData, setFormData] = useState<LeadFormData>(() => ({
@@ -129,7 +114,6 @@ export function OrderLeadForm({
       tier: selectedTier,
       productValue: menuOptions[0]?.value ?? "",
       quantityValue: quantityOptions[0]?.value ?? "",
-      presetId: presetMessages[0]?.id ?? "",
       name: "",
       email: "",
       eventDate: "",
@@ -174,11 +158,9 @@ export function OrderLeadForm({
       nextProductOpt?.unitsPerBox,
     );
     const nextQuantityValue = nextQuantityOptions[0]?.value ?? "";
-    const nextPresetId = ORDER_PRESET_MESSAGES_BY_TIER[selectedTier][0]?.id ?? "";
 
     setSelectedProduct(nextProductValue);
     setSelectedQuantity(nextQuantityValue);
-    setSelectedPresetId(nextPresetId);
 
     if (matchedProduct) {
       setStatus((prev) => (prev === "success" ? "idle" : prev));
@@ -191,7 +173,6 @@ export function OrderLeadForm({
           tier: selectedTier,
           productValue: nextProductValue,
           quantityValue: nextQuantityValue,
-          presetId: nextPresetId,
           name: prev.name,
           email: prev.email,
           eventDate: prev.eventDate,
@@ -222,7 +203,6 @@ export function OrderLeadForm({
           tier: selectedTier,
           productValue: nextProductValue,
           quantityValue: nextQuantityValue,
-          presetId: selectedPresetId,
           name: prev.name,
           email: prev.email,
           eventDate: prev.eventDate,
@@ -243,7 +223,6 @@ export function OrderLeadForm({
           tier: selectedTier,
           productValue: selectedProduct,
           quantityValue: nextQuantityValue,
-          presetId: selectedPresetId,
           name: prev.name,
           email: prev.email,
           eventDate: prev.eventDate,
@@ -251,27 +230,6 @@ export function OrderLeadForm({
       }));
       setErrors((prev) => ({ ...prev, message: undefined }));
     }
-  };
-
-  const handlePresetChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const nextPresetId = e.target.value;
-    setSelectedPresetId(nextPresetId);
-    isManualMessageRef.current = false;
-    setIsManualMessage(false);
-
-    setFormData((prev) => ({
-      ...prev,
-      message: composeLiveMessage({
-        tier: selectedTier,
-        productValue: selectedProduct,
-        quantityValue: selectedQuantity,
-        presetId: nextPresetId,
-        name: prev.name,
-        email: prev.email,
-        eventDate: prev.eventDate,
-      }),
-    }));
-    setErrors((prev) => ({ ...prev, message: undefined }));
   };
 
   const handleRestoreAutoMessage = () => {
@@ -284,7 +242,6 @@ export function OrderLeadForm({
         tier: selectedTier,
         productValue: selectedProduct,
         quantityValue: selectedQuantity,
-        presetId: selectedPresetId,
         name: prev.name,
         email: prev.email,
         eventDate: prev.eventDate,
@@ -311,7 +268,6 @@ export function OrderLeadForm({
             tier: selectedTier,
             productValue: selectedProduct,
             quantityValue: selectedQuantity,
-            presetId: selectedPresetId,
             name: nextData.name,
             email: nextData.email,
             eventDate: nextData.eventDate,
@@ -370,13 +326,11 @@ export function OrderLeadForm({
   const handleReset = () => {
     const defaultProduct = menuOptions[0]?.value ?? "";
     const defaultQty = quantityOptions[0]?.value ?? "";
-    const defaultPreset = presetMessages[0]?.id ?? "";
 
     isManualMessageRef.current = false;
     setIsManualMessage(false);
     setSelectedProduct(defaultProduct);
     setSelectedQuantity(defaultQty);
-    setSelectedPresetId(defaultPreset);
     setFormData({
       name: "",
       email: "",
@@ -385,7 +339,6 @@ export function OrderLeadForm({
         tier: selectedTier,
         productValue: defaultProduct,
         quantityValue: defaultQty,
-        presetId: defaultPreset,
         name: "",
         email: "",
         eventDate: "",
@@ -422,17 +375,12 @@ export function OrderLeadForm({
           </p>
 
           <div className={styles.successActions}>
-            <a
+            <WhatsAppCtaButton
+              variant="brand"
               href={compiledWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.whatsappShortcutButton}
-              aria-label="Agilizar este pedido enviando o resumo pelo WhatsApp (abre em nova aba)"
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              <span>Agilizar pelo WhatsApp</span>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+              label="Agilizar pelo WhatsApp"
+              ariaLabel="Agilizar este pedido enviando o resumo pelo WhatsApp (abre em nova aba)"
+            />
 
             <button type="button" onClick={handleReset} className={styles.resetButton}>
               Enviar outra solicitação
@@ -440,9 +388,16 @@ export function OrderLeadForm({
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        <form
+          onSubmit={handleSubmit}
+          className={styles.form}
+          aria-labelledby="order-form-title"
+          noValidate
+        >
           <div className={styles.formHeader}>
-            <h3 className={styles.formTitle}>Envie sua solicitação</h3>
+            <h3 id="order-form-title" className={styles.formTitle}>
+              Envie sua solicitação
+            </h3>
             <p className={styles.formSubtitle}>
               A mensagem se monta automaticamente conforme seus dados. Retorno em até 24h úteis.
             </p>
@@ -523,58 +478,63 @@ export function OrderLeadForm({
             </div>
           </div>
 
-          <div className={styles.fieldGroup}>
-            <label htmlFor="order-name" className={styles.label}>
-              Nome completo
-            </label>
-            <input
-              ref={nameInputRef}
-              id="order-name"
-              name="name"
-              type="text"
-              required
-              autoComplete="name"
-              placeholder="Ex.: Mariana Silva"
-              value={formData.name}
-              onChange={handleFieldChange}
-              onBlur={(e) => handleFieldBlur("name", e.target.value)}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "order-name-error" : undefined}
-              className={`${styles.input} ${errors.name ? styles.inputError : ""}`}
-              disabled={status === "submitting"}
-            />
-            {errors.name && (
-              <p id="order-name-error" className={styles.errorText} role="alert">
-                {errors.name}
-              </p>
-            )}
-          </div>
+          <div className={styles.pairedInputsGrid}>
+            <div className={styles.fieldGroup}>
+              <label htmlFor="order-name" className={styles.label}>
+                Nome completo
+              </label>
+              <input
+                ref={nameInputRef}
+                id="order-name"
+                name="name"
+                type="text"
+                required
+                autoComplete="name"
+                placeholder="Ex.: Mariana Silva"
+                value={formData.name}
+                onChange={handleFieldChange}
+                onBlur={(e) => handleFieldBlur("name", e.target.value)}
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "order-name-error" : undefined}
+                className={`${styles.input} ${errors.name ? styles.inputError : ""}`}
+                disabled={status === "submitting"}
+              />
+              {errors.name && (
+                <p id="order-name-error" className={styles.errorText} role="alert">
+                  {errors.name}
+                </p>
+              )}
+            </div>
 
-          <div className={styles.fieldGroup}>
-            <label htmlFor="order-email" className={styles.label}>
-              E-mail para retorno
-            </label>
-            <input
-              ref={emailInputRef}
-              id="order-email"
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="mariana@exemplo.com.br"
-              value={formData.email}
-              onChange={handleFieldChange}
-              onBlur={(e) => handleFieldBlur("email", e.target.value)}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "order-email-error" : undefined}
-              className={`${styles.input} ${errors.email ? styles.inputError : ""}`}
-              disabled={status === "submitting"}
-            />
-            {errors.email && (
-              <p id="order-email-error" className={styles.errorText} role="alert">
-                {errors.email}
-              </p>
-            )}
+            <div className={styles.fieldGroup}>
+              <label htmlFor="order-email" className={styles.label}>
+                E-mail para retorno
+              </label>
+              <input
+                ref={emailInputRef}
+                id="order-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="mariana@exemplo.com.br"
+                value={formData.email}
+                onChange={handleFieldChange}
+                onBlur={(e) => handleFieldBlur("email", e.target.value)}
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "order-email-error" : undefined}
+                className={`${styles.input} ${errors.email ? styles.inputError : ""}`}
+                disabled={status === "submitting"}
+              />
+              {errors.email && (
+                <p id="order-email-error" className={styles.errorText} role="alert">
+                  {errors.email}
+                </p>
+              )}
+            </div>
           </div>
 
           {showDateField && (
@@ -593,29 +553,6 @@ export function OrderLeadForm({
               />
             </div>
           )}
-
-          <div className={styles.fieldGroup}>
-            <label htmlFor="order-preset-message" className={styles.label}>
-              Mensagem pronta
-            </label>
-            <div className={styles.selectWrapper}>
-              <select
-                id="order-preset-message"
-                name="presetMessage"
-                value={selectedPresetId}
-                onChange={handlePresetChange}
-                className={styles.select}
-                disabled={status === "submitting"}
-              >
-                {presetMessages.map((preset) => (
-                  <option key={preset.id} value={preset.id} className={styles.selectOption}>
-                    {preset.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown size={18} className={styles.selectChevron} aria-hidden="true" />
-            </div>
-          </div>
 
           <div className={styles.fieldGroup}>
             <div className={styles.labelRow}>

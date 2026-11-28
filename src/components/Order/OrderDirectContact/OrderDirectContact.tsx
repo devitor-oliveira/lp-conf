@@ -1,10 +1,10 @@
-import { ArrowUpRight, Clock, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowUpRight, CalendarClock, Clock, Mail, ShoppingBag } from "lucide-react";
+import { WhatsAppCtaButton } from "@/components/ui";
 import {
   ATELIER_CONTACT_INFO,
   ORDER_OCCASION_OPTIONS,
   type OrderServiceTier,
 } from "@/utils/orderData";
-import { buildWhatsAppUrl, DEFAULT_WHATSAPP_PHONE } from "@/utils/whatsapp";
 import styles from "./OrderDirectContact.module.scss";
 
 export interface OrderDirectContactProps {
@@ -14,7 +14,6 @@ export interface OrderDirectContactProps {
 export function OrderDirectContact({ selectedTier }: OrderDirectContactProps) {
   const activeOption =
     ORDER_OCCASION_OPTIONS.find((opt) => opt.value === selectedTier) ?? ORDER_OCCASION_OPTIONS[0];
-  const whatsappHref = buildWhatsAppUrl(DEFAULT_WHATSAPP_PHONE, activeOption?.whatsappMessage);
 
   return (
     <div className={styles.directColumn}>
@@ -36,17 +35,27 @@ export function OrderDirectContact({ selectedTier }: OrderDirectContactProps) {
           dúvidas rápidas sobre {activeOption?.label.toLowerCase()}.
         </p>
 
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Chamar agora no WhatsApp sobre ${activeOption?.label} (abre em nova aba)`}
-          className={styles.whatsappButton}
-        >
-          <MessageCircle size={18} aria-hidden="true" />
-          <span>Chamar Agora no WhatsApp</span>
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
+        <div className={styles.directActions}>
+          <WhatsAppCtaButton
+            variant="primary"
+            message={activeOption?.whatsappMessage}
+            label="Chamar no WhatsApp"
+            ariaLabel={`Chamar agora no WhatsApp sobre ${activeOption?.label} (abre em nova aba)`}
+            className={styles.whatsappButton}
+          />
+
+          <a
+            href={ATELIER_CONTACT_INFO.deliveryAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${ATELIER_CONTACT_INFO.deliveryAppLabel} (abre em nova aba)`}
+            className={styles.deliveryAppLink}
+          >
+            <ShoppingBag size={16} aria-hidden="true" />
+            <span>{ATELIER_CONTACT_INFO.deliveryAppLabel}</span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       <ul className={styles.trustMetaList} aria-label="Informações de atendimento direto">
@@ -55,7 +64,7 @@ export function OrderDirectContact({ selectedTier }: OrderDirectContactProps) {
           <span>Retorno de propostas em até 24h úteis</span>
         </li>
         <li className={styles.trustMetaItem}>
-          <Sparkles size={16} className={styles.metaIcon} aria-hidden="true" />
+          <CalendarClock size={16} className={styles.metaIcon} aria-hidden="true" />
           <span>Atendimento e retiradas: {ATELIER_CONTACT_INFO.hoursLabel}</span>
         </li>
         <li className={styles.trustMetaItem}>

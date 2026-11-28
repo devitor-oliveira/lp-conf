@@ -53,31 +53,41 @@
   bottom: 0;
   left: 0;
   right: 0;
+  isolation: isolate;
   height: auto;
-  min-height: 58%;
-  max-height: 70%;
+  min-height: 66%;
+  max-height: 78%;
   padding: var(--space-2-5) var(--space-2-5) calc(var(--space-6) + var(--space-2));
   border-radius: var(--radius-md) var(--radius-md) 0 0;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
+  color: var(--color-on-media);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: var(--space-1-5);
   z-index: 2;
-  background: linear-gradient(
-    to top,
-    var(--card-overlay-base, var(--card-overlay-neutral-base)) 0%,
-    var(--card-overlay-mid, var(--card-overlay-neutral-mid)) 55%,
-    var(--card-overlay-fade, var(--card-overlay-neutral-fade)) 85%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(to top, black 50%, rgba(0, 0, 0, 0.5) 80%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, black 50%, rgba(0, 0, 0, 0.5) 80%, transparent 100%);
-  transition: background var(--duration-normal) ease;
 
-  .cardShell:hover & {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: linear-gradient(
+      to top,
+      var(--card-overlay-base, var(--card-overlay-neutral-base)) 0%,
+      var(--card-overlay-mid, var(--card-overlay-neutral-mid)) 55%,
+      var(--card-overlay-fade, var(--card-overlay-neutral-fade)) 85%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(to top, black 52%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 52%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+    transition: background var(--duration-normal) ease;
+  }
+
+  .cardShell:hover &::before {
     background: linear-gradient(
       to top,
       var(--card-overlay-hover-base) 0%,
@@ -119,8 +129,10 @@
 }
 
 .cardTitle {
+  font-family: var(--font-family-display);
   font-size: var(--font-card-title);
-  font-weight: 700;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.015em;
   margin: 0;
   line-height: 1.2;
 }
@@ -165,7 +177,7 @@
   background-color: var(--color-text);
   color: var(--color-background);
   font-size: var(--font-expand-button);
-  font-weight: 650;
+  font-weight: var(--font-weight-semibold);
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
@@ -241,6 +253,11 @@
   .featuredCard {
     aspect-ratio: auto;
     min-height: 22rem;
+  }
+
+  .glassOverlay {
+    min-height: 74%;
+    max-height: 86%;
   }
 }
 

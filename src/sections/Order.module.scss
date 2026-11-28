@@ -12,7 +12,6 @@
 .container {
   @include mixins.container-large;
   container-type: inline-size;
-  padding-inline: 0;
 }
 
 .splitLayout {
