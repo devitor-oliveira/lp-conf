@@ -46,7 +46,8 @@
   background: radial-gradient(
     circle at 100% 100%,
     transparent var(--notch-fillet, 32px),
-    var(--notch-bg, var(--color-background)) calc(var(--notch-fillet, 32px) + var(--notch-aa, 0.75px))
+    var(--notch-bg, var(--color-background))
+      calc(var(--notch-fillet, 32px) + var(--notch-aa, 0.75px))
   );
   pointer-events: none;
 }

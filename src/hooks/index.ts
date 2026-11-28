@@ -1,4 +1,10 @@
 export {
+  NAV_SECTIONS,
+  type NavSectionItem,
+  type UseActiveSectionReturn,
+  useActiveSection,
+} from "./useActiveSection";
+export {
   type SlideChangeSource,
   type UseCarouselAutoplayOptions,
   type UseCarouselAutoplayReturn,

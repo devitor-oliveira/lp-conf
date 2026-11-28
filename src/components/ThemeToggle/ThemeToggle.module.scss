@@ -1,3 +1,5 @@
+@use "@/styles/mixins" as mixins;
+
 .toggleContainer {
   --switch-width: 80px;
   --switch-height: 40px;
@@ -136,13 +138,20 @@
   line-height: 0;
 }
 
-@media (max-width: 900px) {
+@include mixins.respond-to("tablet") {
   .toggleContainer {
     --switch-width: 72px;
     --switch-height: 40px;
     --switch-track-pad: 4px;
     --toggle-inner-radius: 20px;
     --toggle-pad-outer: 8px;
+
+    &[data-mobile-brand="true"] {
+      --toggle-inner-radius: 22px;
+      --toggle-pad-outer: 8px;
+      padding: var(--layout-stage-margin) var(--layout-stage-margin) var(--toggle-pad-outer)
+        var(--toggle-pad-outer);
+    }
   }
 }
 

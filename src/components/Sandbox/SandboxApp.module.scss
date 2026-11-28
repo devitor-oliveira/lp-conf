@@ -57,7 +57,7 @@
 
 .topCenterLabel {
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text);
@@ -105,7 +105,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 800;
+  font-weight: var(--font-weight-bold);
   font-size: 0.95rem;
   letter-spacing: 0.02em;
 }
@@ -274,7 +274,7 @@
   width: min(760px, 100%);
   padding: 2rem;
   border-radius: var(--radius-large);
-  background: rgb(15 18 20 / 0.42);
+  background: rgb(28 20 16 / 0.56);
   backdrop-filter: blur(16px);
   border: 1px solid rgb(255 255 255 / 0.16);
   box-shadow: 0 24px 60px rgb(0 0 0 / 0.22);
@@ -291,7 +291,7 @@
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
     background: rgb(255 255 255 / 0.14);
-    font-size: 0.72rem;
+    font-size: var(--font-caption);
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -331,7 +331,7 @@
 
     &.activeTab {
       background: #ffffff;
-      color: #111827;
+      color: #221712;
       border-color: #ffffff;
     }
   }
@@ -420,7 +420,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.76rem;
   line-height: 1.55;
-  color: #e5e7eb;
+  color: #ede6db;
   overflow-x: auto;
 }
 

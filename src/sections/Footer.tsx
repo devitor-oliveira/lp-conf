@@ -1,4 +1,4 @@
-import { ArrowUp, AtSign, Clock, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUp, AtSign, Clock, Mail, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
 import { motion } from "motion/react";
 import { ATELIER_CONTACT_INFO } from "@/utils/constants";
 import { scrollToSection } from "@/utils/scrollToSection";
@@ -93,6 +93,18 @@ export function Footer() {
                   >
                     <AtSign size={16} aria-hidden="true" />
                     <span>{ATELIER_CONTACT_INFO.instagramHandle}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={ATELIER_CONTACT_INFO.deliveryAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.contactLink}
+                    aria-label={`${ATELIER_CONTACT_INFO.deliveryAppLabel} (abre em nova aba)`}
+                  >
+                    <ShoppingBag size={16} aria-hidden="true" />
+                    <span>{ATELIER_CONTACT_INFO.deliveryAppLabel}</span>
                   </a>
                 </li>
               </ul>

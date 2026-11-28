@@ -20,7 +20,7 @@ export function SandboxApp() {
       case "pistache":
         return `rgba(26, 40, 25, ${glassOpacity})`;
       default:
-        return `rgba(20, 20, 24, ${glassOpacity})`;
+        return `rgba(28, 20, 16, ${glassOpacity})`;
     }
   };
 
