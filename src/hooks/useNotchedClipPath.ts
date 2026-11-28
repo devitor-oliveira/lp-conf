@@ -1,4 +1,4 @@
-import { type RefObject, useLayoutEffect, useRef } from "react";
+import { type RefObject, useCallback, useLayoutEffect, useRef } from "react";
 import {
   generateMultiNotchedCardClipPath,
   type NotchedCardCornerSpec,
@@ -22,10 +22,18 @@ export type UseNotchedClipPathOptions =
       readonly notches: readonly NotchedCornerConfig[];
     };
 
+function arraysEqual(a: readonly HTMLElement[], b: readonly HTMLElement[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
 /**
  * Aplica um `clip-path` real (canal alpha) ao elemento alvo, suportando um ou múltiplos
  * entalhes concêntricos (`raio = innerRadius + paddingOuter`, `filete = innerRadius`)
- * sincronizados via `ResizeObserver` sem recriar observadores a cada renderização.
+ * sincronizados via `ResizeObserver` e rastreamento real dos nós DOM observados.
  */
 export function useNotchedClipPath(
   targetRef: RefObject<HTMLElement | null>,
@@ -39,19 +47,51 @@ export function useNotchedClipPath(
     .map((cfg) => `${cfg.placement}:${cfg.innerRadius}:${cfg.paddingOuter}`)
     .join("|");
 
+  const observerRef = useRef<ResizeObserver | null>(null);
+  const rafIdRef = useRef<number | null>(null);
+  const observedTargetRef = useRef<HTMLElement | null>(null);
+  const observedNotchesRef = useRef<readonly HTMLElement[]>([]);
+  const lastConfigKeyRef = useRef<string>("");
+
+  const disconnectObserver = useCallback(() => {
+    if (rafIdRef.current !== null) {
+      window.cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+      observerRef.current = null;
+    }
+    if (observedTargetRef.current) {
+      observedTargetRef.current.style.clipPath = "";
+      observedTargetRef.current = null;
+    }
+    observedNotchesRef.current = [];
+  }, []);
+
   useLayoutEffect(() => {
     const target = targetRef.current;
     const activeConfigs = configsRef.current;
-    if (!target || !configKey || activeConfigs.length === 0) return;
+    if (!target || !configKey || activeConfigs.length === 0) {
+      disconnectObserver();
+      return;
+    }
 
     const observedNotches = activeConfigs
       .map((cfg) => cfg.notchRef.current)
       .filter((el): el is HTMLElement => el !== null);
 
-    if (observedNotches.length !== activeConfigs.length) return;
+    if (observedNotches.length !== activeConfigs.length) {
+      disconnectObserver();
+      return;
+    }
 
     const applyClipPath = () => {
-      const cornerRadius = Number.parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0;
+      const currentTarget = targetRef.current;
+      if (!currentTarget) return;
+
+      const cornerRadius =
+        Number.parseFloat(getComputedStyle(currentTarget).borderTopLeftRadius) || 0;
       const notchSpecs: NotchedCardCornerSpec[] = [];
 
       for (const cfg of configsRef.current) {
@@ -68,27 +108,51 @@ export function useNotchedClipPath(
       }
 
       const clipPath = generateMultiNotchedCardClipPath({
-        width: target.offsetWidth,
-        height: target.offsetHeight,
+        width: currentTarget.offsetWidth,
+        height: currentTarget.offsetHeight,
         cornerRadius,
         notches: notchSpecs,
       });
 
-      target.style.clipPath = clipPath ?? "";
+      currentTarget.style.clipPath = clipPath ?? "";
     };
 
-    applyClipPath();
+    const nodesChanged =
+      observedTargetRef.current !== target ||
+      !arraysEqual(observedNotchesRef.current, observedNotches) ||
+      lastConfigKeyRef.current !== configKey;
 
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(applyClipPath);
-    observer.observe(target);
-    for (const notchEl of observedNotches) {
-      observer.observe(notchEl);
+    if (nodesChanged) {
+      disconnectObserver();
+      observedTargetRef.current = target;
+      observedNotchesRef.current = observedNotches;
+      lastConfigKeyRef.current = configKey;
+
+      applyClipPath();
+
+      if (typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(() => {
+          if (rafIdRef.current !== null) return;
+          rafIdRef.current = window.requestAnimationFrame(() => {
+            rafIdRef.current = null;
+            applyClipPath();
+          });
+        });
+
+        observer.observe(target);
+        for (const notchEl of observedNotches) {
+          observer.observe(notchEl);
+        }
+        observerRef.current = observer;
+      }
+    } else if (target.style.clipPath === "") {
+      applyClipPath();
     }
+  });
 
+  useLayoutEffect(() => {
     return () => {
-      observer.disconnect();
-      target.style.clipPath = "";
+      disconnectObserver();
     };
-  }, [targetRef, configKey]);
+  }, [disconnectObserver]);
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   MenuFeaturedStage,
   MenuHeader,
@@ -12,14 +12,6 @@ import styles from "./Menu.module.scss";
 
 export function Menu() {
   const [selectedItemId, setSelectedItemId] = useState<string>(MENU_ITEMS[0]?.id ?? "");
-
-  useEffect(() => {
-    for (const menuItem of MENU_ITEMS) {
-      const img = new Image();
-      img.src = menuItem.image;
-      void img.decode().catch(() => undefined);
-    }
-  }, []);
 
   const selectedItem: MenuItem | undefined = useMemo(() => {
     return MENU_ITEMS.find((item) => item.id === selectedItemId) ?? MENU_ITEMS[0];
@@ -39,17 +31,19 @@ export function Menu() {
       <div className={styles.container}>
         <MenuHeader />
 
-        <div className={styles.bentoShowcase}>
-          <MenuSelectorRail
-            items={MENU_ITEMS}
-            selectedItemId={selectedItem?.id ?? ""}
-            onSelectItem={setSelectedItemId}
+        {selectedItem && (
+          <MenuFeaturedStage
+            item={selectedItem}
+            onOrderClick={handleScrollToOrder}
+            selectorRail={
+              <MenuSelectorRail
+                items={MENU_ITEMS}
+                selectedItemId={selectedItem.id}
+                onSelectItem={setSelectedItemId}
+              />
+            }
           />
-
-          {selectedItem && (
-            <MenuFeaturedStage item={selectedItem} onOrderClick={handleScrollToOrder} />
-          )}
-        </div>
+        )}
 
         <MenuProcessSteps steps={MENU_PROCESS_STEPS} />
       </div>

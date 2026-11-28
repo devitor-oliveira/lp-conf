@@ -1,26 +1,28 @@
 .priceBadge {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1);
+  align-items: center;
+  gap: clamp(0.375rem, 1.2vw, 0.5rem);
   min-height: var(--space-6); // 48px -> innerRadius = 24px
-  padding: var(--space-1) var(--space-2-5);
+  max-width: 100%;
+  padding: var(--space-0-5) clamp(0.75rem, 2.5vw, 1.25rem);
   border-radius: var(--radius-large); // 24px fixo para manter concentricidade mesmo em 2 linhas
-  background-color: var(--color-menu-canvas);
-  color: var(--color-menu-text);
-  border: 1px solid color-mix(in srgb, var(--color-menu-border) 22%, transparent);
+  color: var(--color-on-dark);
+  background-color: var(--color-surface-dark);
+  border: 1px solid var(--color-surface-dark-outline);
 }
 
 .priceValue {
+  font-family: var(--font-family-display);
   font-size: var(--font-menu-price);
-  font-weight: 850;
+  font-weight: var(--font-weight-bold);
   letter-spacing: -0.02em;
   line-height: 1.1;
   white-space: nowrap;
 }
 
 .portionsDivider {
-  color: var(--color-menu-accent);
+  color: var(--color-on-dark-accent);
   font-size: var(--font-caption);
   line-height: 1;
 }
@@ -28,7 +30,7 @@
 .portionsText {
   font-size: var(--font-caption);
   font-weight: 600;
-  color: var(--color-menu-muted);
+  color: var(--color-on-dark-muted);
   line-height: 1.2;
 }
 

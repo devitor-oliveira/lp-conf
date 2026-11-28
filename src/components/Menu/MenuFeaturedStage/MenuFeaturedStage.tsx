@@ -1,18 +1,19 @@
 import { AnimatePresence, motion } from "motion/react";
-import { memo, useMemo, useRef } from "react";
+import { memo, type ReactNode, useMemo, useRef } from "react";
+import { BadgeActionButton, WhatsAppCtaButton } from "@/components/ui";
 import { useNotchedClipPath } from "@/hooks/useNotchedClipPath";
 import type { MenuItem } from "@/utils/mockdata";
 import type { OrderSelectIntentDetail } from "@/utils/orderData";
 import { MenuPriceBadge } from "../MenuPriceBadge/MenuPriceBadge";
-import { WhatsAppButton } from "../WhatsAppButton/WhatsAppButton";
 import styles from "./MenuFeaturedStage.module.scss";
 
 export interface MenuFeaturedStageProps {
   readonly item: MenuItem;
   readonly onOrderClick: (detail: OrderSelectIntentDetail) => void;
+  readonly selectorRail?: ReactNode;
 }
 
-const CTA_NOTCH_INNER_RADIUS = 28; // metade do WhatsAppButton (--space-7 = 56px)
+const CTA_NOTCH_INNER_RADIUS = 24; // metade da altura de WhatsAppCtaButton variant="notch" (--space-6 = 48px)
 const PRICE_NOTCH_INNER_RADIUS = 24; // metade da altura mínima de MenuPriceBadge (--space-6 = 48px)
 const NOTCH_PADDING = 12; // colarinho --space-1-5 entre os elementos e a foto
 
@@ -21,7 +22,11 @@ const transitionConfig = {
   ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
 };
 
-export const MenuFeaturedStage = memo(function MenuFeaturedStage({ item }: MenuFeaturedStageProps) {
+export const MenuFeaturedStage = memo(function MenuFeaturedStage({
+  item,
+  onOrderClick,
+  selectorRail,
+}: MenuFeaturedStageProps) {
   const visualStageRef = useRef<HTMLDivElement>(null);
   const ctaNotchRef = useRef<HTMLDivElement>(null);
   const priceNotchRef = useRef<HTMLDivElement>(null);
@@ -60,20 +65,37 @@ export const MenuFeaturedStage = memo(function MenuFeaturedStage({ item }: MenuF
                 exit={{ opacity: 0.99, scale: 1, zIndex: 0 }}
                 transition={{ ...transitionConfig, zIndex: { duration: 0 } }}
               >
-                <img src={item.image} alt={item.alt} loading="eager" decoding="sync" />
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width={1000}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                />
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
         <div ref={ctaNotchRef} className={styles.ctaNotchWrapper}>
-          <WhatsAppButton presetMessage={item.whatsappPresetMessage} productName={item.name} />
+          <WhatsAppCtaButton
+            variant="notch"
+            message={item.whatsappPresetMessage}
+            label="WhatsApp"
+            confirmOnClick
+            ariaLabel={`Pedir ${item.name} no WhatsApp (abre em nova aba)`}
+            confirmingAriaLabel={`Abrindo WhatsApp para pedir ${item.name} (abre em nova aba)`}
+            title={`Pedir ${item.name} no WhatsApp (abre em nova aba)`}
+          />
         </div>
 
         <div ref={priceNotchRef} className={styles.priceNotchWrapper}>
           <MenuPriceBadge priceDisplay={item.priceDisplay} portionsInfo={item.portionsInfo} />
         </div>
       </div>
+
+      {selectorRail && <div className={styles.railSlot}>{selectorRail}</div>}
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -99,27 +121,21 @@ export const MenuFeaturedStage = memo(function MenuFeaturedStage({ item }: MenuF
             ))}
           </ul>
 
-          {/* <div className={styles.editorialActions}>
-            <motion.button
-              type="button"
-              className={styles.orderCtaButton}
-              onClick={() => onOrderClick({ tier: item.targetServiceTier, productName: item.name })}
-              variants={ctaButtonVariants}
-              whileHover="hover"
-              whileTap="tap"
-              transition={{ type: "spring", stiffness: 450, damping: 28 }}
+          <div className={styles.editorialActions}>
+            <BadgeActionButton
+              tone="primary"
+              className={styles.orderCtaOverride}
+              onClick={() =>
+                onOrderClick({
+                  tier: item.targetServiceTier,
+                  productName: item.name,
+                })
+              }
+              ariaLabel={`Encomendar ${item.name} — abrir formulário de encomenda pré-preenchido`}
             >
-              <span className={styles.ctaLabel}>Encomendar</span>
-              <motion.span
-                className={styles.arrowBadge}
-                aria-hidden="true"
-                variants={ctaArrowVariants}
-                transition={{ type: "spring", stiffness: 450, damping: 28 }}
-              >
-                <ArrowRight size={14} strokeWidth={2.2} />
-              </motion.span>
-            </motion.button>
-          </div> */}
+              Encomendar Seleção
+            </BadgeActionButton>
+          </div>
         </motion.div>
       </AnimatePresence>
     </article>

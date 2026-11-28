@@ -2,19 +2,32 @@
 
 .stageLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: clamp(2.25rem, 1.5rem + 2.5vw, 4rem);
+  grid-template-columns: var(--menu-rail-width) minmax(0, 1.12fr) minmax(0, 1fr);
+  column-gap: clamp(1rem, 0.75rem + 1.8vw, 2.75rem);
+  row-gap: clamp(1.25rem, 1rem + 1vw, 2rem);
   align-items: stretch;
   width: 100%;
+  min-width: 0;
+}
+
+.railSlot {
+  order: 1;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
   height: 100%;
 }
 
 .visualStageFrame {
+  order: 2;
   position: relative;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   aspect-ratio: 4 / 3.8;
-  min-height: clamp(24rem, 34vw, 32rem);
-  max-height: clamp(28rem, 66vh, 37rem);
+  min-height: clamp(16.5rem, 28vw, 26rem);
+  max-height: clamp(22rem, 66dvh, 37rem);
 }
 
 .visualStageShadow {
@@ -55,7 +68,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  max-width: calc(100% - var(--space-6));
+  max-width: calc(100% - var(--space-4));
   padding: var(--space-1-5) var(--space-1-5) 0 0;
 }
 
@@ -67,15 +80,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: calc(100% - var(--space-4));
   padding: 0 0 var(--space-1-5) var(--space-1-5);
 }
 
 .editorialPanel {
+  order: 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
   align-self: stretch;
+  min-width: 0;
+  max-width: 100%;
   padding-block: var(--space-0-5);
   gap: var(--space-2);
 }
@@ -84,6 +101,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .subtitle {
@@ -91,13 +110,16 @@
 }
 
 .title {
+  font-family: var(--font-family-display);
   font-size: var(--font-menu-item-title);
-  font-weight: 850;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .sensoryMetaLine {
@@ -108,6 +130,8 @@
   color: var(--color-muted);
   margin: 0;
   width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
   padding-block: var(--space-1-5);
   border-top: 1px solid color-mix(in srgb, var(--color-border) 18%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--color-border) 18%, transparent);
@@ -122,6 +146,9 @@
   color: var(--color-text);
   font-size: var(--font-lead-editorial);
   line-height: 1.55;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .featureItem {
@@ -135,71 +162,32 @@
 .editorialActions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  align-self: flex-end;
+  justify-content: flex-start;
   width: 100%;
   margin-top: auto;
   padding-top: var(--space-2);
 }
 
-.arrowBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--badge-size-compact);
-  height: var(--badge-size-compact);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-menu-cta-text);
-  color: var(--color-menu-cta-bg);
-  flex-shrink: 0;
+.orderCtaOverride {
+  width: fit-content;
+  max-width: 100%;
 }
 
-.orderCtaButton {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1-5);
-  padding: var(--padding-expand-button);
-  font-size: var(--font-expand-button);
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-menu-cta-bg);
-  background-color: var(--color-menu-cta-bg);
-  color: var(--color-menu-cta-text);
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: var(--shadow-image-direct);
-  transition:
-    background-color var(--duration-fast) var(--ease-smooth),
-    border-color var(--duration-fast) var(--ease-smooth);
-
-  &:hover {
-    background-color: color-mix(in srgb, var(--color-menu-cta-bg) 88%, var(--color-menu-cta-text));
-    border-color: color-mix(in srgb, var(--color-menu-cta-bg) 88%, var(--color-menu-cta-text));
-  }
-
-  @include mixins.focus-ring(var(--color-accent), 3px);
-}
-
-.ctaLabel {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-@include mixins.respond-to("mobile") {
+@include mixins.respond-to("tablet") {
   .stageLayout {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-}
-
-@media (forced-colors: active) {
-  .orderCtaButton {
-    border-color: ButtonBorder;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .arrowBadge {
-    background-color: ButtonText;
-    color: ButtonFace;
+  .visualStageFrame {
+    order: 1;
+  }
+
+  .railSlot {
+    order: 2;
+    height: auto;
+  }
+
+  .editorialPanel {
+    order: 3;
   }
 }

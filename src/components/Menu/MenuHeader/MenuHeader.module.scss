@@ -22,11 +22,11 @@
 }
 
 .title {
+  font-family: var(--font-family-display);
   font-size: var(--font-section-title);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   margin: 0;
   color: var(--color-text);
-  text-transform: uppercase;
 }

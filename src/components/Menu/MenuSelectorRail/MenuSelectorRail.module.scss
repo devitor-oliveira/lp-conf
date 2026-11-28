@@ -2,10 +2,23 @@
 
 .railContainer {
   position: relative;
-  width: var(--menu-rail-width);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 100%;
   min-height: 0;
   flex-shrink: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: var(--space-5);
+    background: linear-gradient(to top, var(--color-surface) 14%, transparent 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
 }
 
 .thumbList {
@@ -17,17 +30,17 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1-5);
-  direction: rtl;
   overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
+  scroll-padding-block-end: var(--space-5);
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   margin: 0;
-  padding: 0 0 0 var(--space-1);
+  padding: 0 var(--space-1) var(--space-4) 0;
 
   @media (prefers-reduced-motion: reduce) {
     scroll-behavior: auto;
@@ -66,7 +79,7 @@
   border-radius: var(--radius-base);
   overflow: hidden;
   background-color: var(--color-background);
-  border: 2px solid color-mix(in srgb, var(--color-border) 22%, transparent);
+  border: 2px solid color-mix(in srgb, var(--color-border) 38%, transparent);
   box-shadow: var(--shadow-image-direct);
   opacity: 0.72;
   transition:
@@ -113,7 +126,6 @@
   border: 0;
   background: transparent;
   color: var(--color-text);
-  direction: ltr;
   cursor: pointer;
   text-align: left;
   outline: none;
@@ -147,27 +159,38 @@
 
     .thumbLabel {
       color: var(--color-text);
-      font-weight: 800;
+      font-weight: var(--font-weight-bold);
     }
   }
 }
 
-@include mixins.respond-to("mobile") {
+@include mixins.respond-to("tablet") {
   .railContainer {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     height: auto;
+
+    &::after {
+      inset-inline: auto 0;
+      inset-block: 0 var(--space-1);
+      width: var(--space-4);
+      height: auto;
+      background: linear-gradient(to left, var(--color-surface) 14%, transparent 100%);
+    }
   }
 
   .thumbList {
     position: static;
     display: flex;
     flex-direction: row;
-    gap: var(--space-2);
-    direction: ltr;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
-    padding: 0 0 var(--space-1) 0;
+    scroll-padding-block-end: 0;
+    scroll-padding-inline-end: var(--space-4);
+    padding: 0 var(--space-3) var(--space-1) 0;
   }
 
   .thumbFrame {
@@ -177,7 +200,7 @@
   }
 
   .thumbItem {
-    width: var(--menu-thumb-size);
+    width: clamp(4.25rem, 16vw, 5.75rem);
     height: auto;
     flex-shrink: 0;
   }

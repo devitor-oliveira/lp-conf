@@ -12,4 +12,3 @@ export {
   MenuSelectorRail,
   type MenuSelectorRailProps,
 } from "./MenuSelectorRail/MenuSelectorRail";
-export { WhatsAppButton, type WhatsAppButtonProps } from "./WhatsAppButton/WhatsAppButton";

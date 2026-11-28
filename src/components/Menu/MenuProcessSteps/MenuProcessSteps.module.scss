@@ -1,46 +1,24 @@
-@use "@/styles/mixins";
-
 .wrapper {
-  margin-top: var(--space-6);
-  padding-top: var(--space-3);
-  border-top: 1px solid color-mix(in oklab, var(--color-border) 18%, transparent);
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  padding-top: 0;
 }
 
 .stepsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
   list-style: none;
   margin: 0;
   padding: 0;
-
-  @include mixins.respond-to("mobile") {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
 }
 
 .stepCard {
   display: flex;
   align-items: flex-start;
   gap: var(--space-1-5);
-  padding-inline: var(--space-1);
-
-  & + & {
-    padding-left: clamp(1.25rem, 2.5vw, 2.5rem);
-    border-left: 1px solid color-mix(in oklab, var(--color-border) 16%, transparent);
-  }
-
-  @include mixins.respond-to("mobile") {
-    padding-inline: 0;
-
-    & + & {
-      padding-top: var(--space-2);
-      padding-left: 0;
-      border-top: 1px solid color-mix(in oklab, var(--color-border) 16%, transparent);
-      border-left: none;
-    }
-  }
+  min-width: 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in oklab, var(--color-border) 18%, transparent);
 }
 
 .stepNumber {
@@ -55,7 +33,7 @@
   color: var(--color-accent);
   border: 1px solid color-mix(in oklab, var(--color-border) 16%, transparent);
   font-size: var(--font-caption);
-  font-weight: 800;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.06em;
 }
 
@@ -63,11 +41,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-0-5);
+  min-width: 0;
 }
 
 .stepTitle {
   font-size: var(--font-body);
-  font-weight: 800;
+  font-weight: var(--font-weight-bold);
   line-height: 1.25;
   color: var(--color-text);
   margin: 0;

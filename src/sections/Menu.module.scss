@@ -1,15 +1,16 @@
 @use "@/styles/mixins";
 
 .menu {
-  --color-surface: var(--color-menu-surface);
-  --color-background: var(--color-menu-canvas);
-  --color-text: var(--color-menu-text);
-  --color-muted: var(--color-menu-muted);
-  --color-accent: var(--color-menu-accent);
-  --color-border: var(--color-menu-border);
+  --color-surface: var(--color-surface-editorial);
+  --color-background: var(--color-surface-editorial-deep);
+  --color-text: var(--color-on-dark);
+  --color-muted: var(--color-on-dark-muted);
+  --color-accent: var(--color-on-dark-accent);
+  --color-border: var(--color-on-dark);
 
   position: relative;
   width: 100%;
+  overflow-x: clip;
   padding-top: clamp(2rem, 1.25rem + 2vw, 3.25rem);
   padding-bottom: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
   background-color: var(--color-surface);
@@ -21,19 +22,6 @@
 
 .container {
   @include mixins.container-large;
-  // container-type: inline-size;
-  // gap: 2rem;
-}
-
-.bentoShowcase {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem);
-  align-items: stretch;
-}
-
-@include mixins.respond-to("mobile") {
-  .bentoShowcase {
-    grid-template-columns: 1fr;
-  }
+  min-width: 0;
+  max-width: 100%;
 }

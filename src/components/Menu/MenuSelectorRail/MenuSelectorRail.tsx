@@ -64,7 +64,14 @@ export function MenuSelectorRail({ items, selectedItemId, onSelectItem }: MenuSe
               onKeyDown={(e) => handleKeyDownItem(e, item.id)}
             >
               <span className={styles.thumbFrame}>
-                <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width={96}
+                  height={96}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
 
               <span className={styles.thumbLabel}>{item.name}</span>
