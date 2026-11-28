@@ -3,6 +3,7 @@
 $bar-height: 24px;
 
 .dock {
+  --dock-highlight: var(--dock-active-color, var(--color-accent));
   position: absolute;
   bottom: 0;
   left: 0;
@@ -39,12 +40,17 @@ $bar-height: 24px;
     padding-inline: clamp(0.45rem, 1.8vw, 1.15rem);
     background: var(--color-background);
     border-radius: 20px 20px 0 0;
-    overflow: hidden;
+    overflow: visible;
     box-shadow: 0 -2px 12px rgb(0 0 0 / 0.05);
 
     @supports (font-size: 1cqi) {
       padding-inline: clamp(0.4rem, 2.5cqi, 1.15rem);
     }
+  }
+
+  .pillsViewport {
+    width: 100%;
+    overflow: hidden;
   }
 
   .dockHandle {
@@ -54,6 +60,7 @@ $bar-height: 24px;
     padding: 0;
     cursor: pointer;
     position: relative;
+    z-index: 3;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -63,8 +70,14 @@ $bar-height: 24px;
     color: var(--color-text);
     transition: height 0.2s ease;
 
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -10px 0;
+    }
+
     &:focus-visible {
-      outline: 2px solid var(--dock-active-color, var(--color-accent));
+      outline: 2px solid var(--dock-highlight);
       outline-offset: -2px;
       border-radius: 6px;
     }
@@ -119,13 +132,21 @@ $bar-height: 24px;
   }
 
   &.dockLocked .dockHandle .handleBar {
-    background-color: var(--dock-active-color, var(--color-accent));
+    background-color: var(--dock-highlight);
     width: 48px;
     height: 4px;
   }
 
   &.dockOpen .dockHandle {
     height: 10px;
+
+    &::after {
+      inset: -24px 0 -10px 0;
+
+      @media (pointer: coarse) {
+        inset: -28px 0 -10px 0;
+      }
+    }
 
     .handleLabel {
       opacity: 0;
@@ -143,17 +164,17 @@ $bar-height: 24px;
   &:not(.dockOpen):hover .dockHandle {
     .handleLabel {
       opacity: 1;
-      color: var(--dock-active-color, var(--color-accent));
+      color: var(--dock-highlight);
     }
 
     .handleBar {
-      background-color: var(--dock-active-color, var(--color-accent));
+      background-color: var(--dock-highlight);
       width: 44px;
     }
   }
 
   &.dockOpen:hover .dockHandle .handleBar {
-    background-color: var(--dock-active-color, var(--color-accent));
+    background-color: var(--dock-highlight);
     width: 44px;
   }
 
@@ -191,14 +212,18 @@ $bar-height: 24px;
     justify-content: center;
     flex: 0 1 auto;
     min-width: 0;
-    min-block-size: 32px;
+    min-block-size: 36px;
     padding-block: 0.35rem;
+
+    @media (pointer: coarse) {
+      min-block-size: 44px;
+    }
     padding-inline: clamp(0.45rem, 1.8vw, 0.9rem);
     border-radius: 9999px;
     border: 1.5px solid var(--color-border);
     background-color: transparent;
     color: var(--color-text);
-    font-size: clamp(0.66rem, 2vw, 0.8rem);
+    font-size: clamp(0.75rem, 2vw, 0.825rem);
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: 0.01em;
@@ -214,7 +239,7 @@ $bar-height: 24px;
 
     @supports (font-size: 1cqi) {
       padding-inline: clamp(0.42rem, 2.3cqi, 0.9rem);
-      font-size: clamp(0.66rem, 2.85cqi, 0.8rem);
+      font-size: clamp(0.75rem, 2.85cqi, 0.825rem);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -256,7 +281,7 @@ $bar-height: 24px;
       }
 
       &:focus-visible {
-        outline-color: var(--pill-active-bg);
+        outline-color: var(--dock-highlight);
       }
     }
 
@@ -271,6 +296,14 @@ $bar-height: 24px;
         color: HighlightText;
       }
     }
+  }
+}
+
+:global([data-theme="dark"]) .dock {
+  --dock-highlight: var(--color-on-dark-accent);
+
+  .pill.activePill {
+    border-color: color-mix(in srgb, var(--color-on-dark-accent) 45%, var(--pill-active-bg));
   }
 }
 

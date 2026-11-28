@@ -1,3 +1,5 @@
+@use "@/styles/mixins" as mixins;
+
 .canvas {
   position: relative;
   display: flex;
@@ -8,11 +10,8 @@
   block-size: 100%;
   min-block-size: 100%;
   min-inline-size: 0;
-  translate: 15% 0;
   overflow: visible;
   z-index: 1;
-
-  // border: 1px solid lightblue;
 }
 
 @keyframes heroFloat {
@@ -102,17 +101,41 @@
   }
 }
 
-@media (max-width: 900px) {
+@include mixins.respond-to("tablet") {
   .canvas {
-    padding: 0 1.75rem 3.5rem 1.75rem;
-    translate: none;
+    order: 3;
+    block-size: auto;
+    min-block-size: 0;
+    inline-size: 100%;
+    padding: 0;
+    margin-block: -0.65rem -1.35rem;
+    z-index: 1;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: -10%;
+      bottom: -0.5rem;
+      height: 38%;
+      z-index: 2;
+      pointer-events: none;
+      background-color: var(--hero-stage-bg, var(--color-surface-slide-1));
+      mask-image: linear-gradient(to top, black 18%, rgb(0 0 0 / 0.65) 56%, transparent 100%);
+      -webkit-mask-image: linear-gradient(
+        to top,
+        black 18%,
+        rgb(0 0 0 / 0.65) 56%,
+        transparent 100%
+      );
+      transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   }
 
   .floatStage {
-    max-width: min(100%, 21rem);
+    max-width: clamp(14.5rem, 52vw, 19.5rem);
   }
 
   .cutoutFrame {
-    max-height: 42dvh;
+    max-height: 36dvh;
   }
 }

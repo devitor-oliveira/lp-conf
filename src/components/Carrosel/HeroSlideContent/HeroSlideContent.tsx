@@ -1,9 +1,9 @@
-import { MessageCircle, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 import { type CSSProperties, type FocusEvent, useEffect, useState } from "react";
 import { HeroHighlights } from "@/components/Carrosel/HeroHighlights/HeroHighlights";
+import { WhatsAppCtaButton } from "@/components/ui";
 import type { Slide } from "@/utils/mockdata";
-import { buildWhatsAppUrl } from "@/utils/whatsapp";
 import styles from "./HeroSlideContent.module.scss";
 
 type ContentCssVars = CSSProperties & {
@@ -93,21 +93,14 @@ export function HeroSlideContent({
         {slide.description}
       </motion.p>
       <motion.div variants={CONTENT_ITEM_VARIANTS} className={styles.ctaGroup}>
-        <a
+        <WhatsAppCtaButton
+          variant="hero"
+          phone={phone}
+          message={whatsappMessage}
+          label="Pedir pelo WhatsApp"
+          ariaLabel="Pedir doces pelo WhatsApp (abre em nova aba)"
           className={styles.ctaPrimary}
-          href={buildWhatsAppUrl(phone, whatsappMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Pedir doces pelo WhatsApp (abre em nova aba)"
-        >
-          <MessageCircle
-            className={styles.whatsappIcon}
-            size={18}
-            strokeWidth={2.2}
-            aria-hidden="true"
-          />
-          <span>Pedir pelo WhatsApp</span>
-        </a>
+        />
         <a className={styles.ctaSecondary} href="#cardapio">
           Ver Cardápio Completo
         </a>

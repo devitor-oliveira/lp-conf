@@ -11,7 +11,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--color-on-media-accent);
+  color: var(--color-on-dark-accent);
   font-size: var(--font-caption);
   font-weight: 700;
   line-height: 1.35;
@@ -21,16 +21,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: color-mix(in oklab, var(--color-on-slide) 88%, transparent);
+  color: color-mix(in oklab, var(--color-on-media) 88%, transparent);
   font-size: var(--font-caption);
-  font-weight: 550;
+  font-weight: var(--font-weight-medium);
   line-height: 1.35;
 
   svg {
     width: 0.9rem;
     height: 0.9rem;
     flex: none;
-    color: var(--color-on-media-accent);
+    color: var(--color-on-dark-accent);
   }
 }
 

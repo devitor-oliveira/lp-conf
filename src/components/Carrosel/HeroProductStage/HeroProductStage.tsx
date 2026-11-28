@@ -74,6 +74,9 @@ export function HeroProductStage({
               key={`img-${slide.id}`}
               src={slide.image}
               alt={slide.alt ?? slide.name}
+              width={1200}
+              height={1200}
+              decoding="async"
               fetchPriority={isFirstSlide ? "high" : undefined}
               initial={{
                 x: 64,

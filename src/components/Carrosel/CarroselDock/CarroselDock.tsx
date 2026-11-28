@@ -111,7 +111,8 @@ export function CarroselDock({
   };
 
   const handleBlurCapture = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+    const related = event.relatedTarget;
+    if (!(related instanceof Node) || !event.currentTarget.contains(related)) {
       setIsFocusWithin(false);
     }
   };
@@ -201,46 +202,48 @@ export function CarroselDock({
           <span className={styles.handleBar} aria-hidden="true" />
         </button>
 
-        <motion.div
-          className={styles.pillsRow}
-          role="tablist"
-          aria-label="Doces em destaque"
-          aria-orientation="horizontal"
-          animate={{
-            opacity: isOpen ? 1 : 0,
-            y: isOpen ? 0 : 6,
-          }}
-          transition={{ duration: 0.2 }}
-          style={{ pointerEvents: isOpen ? "auto" : "none" }}
-        >
-          {slides.map((slide, idx) => {
-            const isActive = idx === currentIndex;
-            const pillClassName = [styles.pill, isActive ? styles.activePill : ""]
-              .filter(Boolean)
-              .join(" ");
+        <div className={styles.pillsViewport}>
+          <motion.div
+            className={styles.pillsRow}
+            role="tablist"
+            aria-label="Doces em destaque"
+            aria-orientation="horizontal"
+            animate={{
+              opacity: isOpen ? 1 : 0,
+              y: isOpen ? 0 : 6,
+            }}
+            transition={{ duration: 0.2 }}
+            style={{ pointerEvents: isOpen ? "auto" : "none" }}
+          >
+            {slides.map((slide, idx) => {
+              const isActive = idx === currentIndex;
+              const pillClassName = [styles.pill, isActive ? styles.activePill : ""]
+                .filter(Boolean)
+                .join(" ");
 
-            return (
-              <button
-                key={slide.id}
-                ref={(el) => {
-                  tabRefs.current[idx] = el;
-                }}
-                id={`dock-tab-${slide.id}`}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-controls={panelId}
-                tabIndex={isActive ? 0 : -1}
-                className={pillClassName}
-                style={pillStyles[idx]}
-                onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                onClick={() => onSelectSlide(idx)}
-              >
-                <span>{slide.name}</span>
-              </button>
-            );
-          })}
-        </motion.div>
+              return (
+                <button
+                  key={slide.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`dock-tab-${slide.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={panelId}
+                  tabIndex={isActive ? 0 : -1}
+                  className={pillClassName}
+                  style={pillStyles[idx]}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  onClick={() => onSelectSlide(idx)}
+                >
+                  <span>{slide.name}</span>
+                </button>
+              );
+            })}
+          </motion.div>
+        </div>
       </motion.div>
 
       <span className={styles["right-bar"]} aria-hidden="true" />

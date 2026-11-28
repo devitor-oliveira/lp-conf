@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
 import styles from "@/components/Carrosel/Carrosel.module.scss";
 import { useCarouselAutoplay } from "@/hooks";
 import { SLIDES } from "@/utils/mockdata";
@@ -12,12 +12,25 @@ const PROGRESS_NOTCH_HEIGHT = 32;
 const PROGRESS_NOTCH_ANGLE = 48;
 const PROGRESS_RADIUS_BOTTOM = 32;
 
+const COMPACT_PROGRESS_NOTCH_HEIGHT = 22;
+const COMPACT_PROGRESS_NOTCH_ANGLE = 56;
+const COMPACT_PROGRESS_RADIUS_BOTTOM = 18;
+const COMPACT_MEDIA_QUERY = "(max-width: 56.25rem)";
+const SWIPE_THRESHOLD_PX = 48;
+const SWIPE_DIRECTION_RATIO = 1.35;
+
 export interface CarroselProps {
   /** Angulação máxima da rampa suave do entalhe central (padrão: 48) */
   readonly notchAngle?: number | string;
   readonly onSlideColorChange?: (colorToken: string) => void;
   readonly phone?: string;
   readonly whatsappMessage?: string;
+}
+
+interface SwipeStartPoint {
+  readonly x: number;
+  readonly y: number;
+  readonly pointerId: number;
 }
 
 export function Carrosel({
@@ -30,6 +43,21 @@ export function Carrosel({
   const [isStageInteracting, setIsStageInteracting] = useState(false);
   const [isDockActive, setIsDockActive] = useState(false);
   const [isProgressHovered, setIsProgressHovered] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia(COMPACT_MEDIA_QUERY).matches;
+  });
+
+  const swipeStartRef = useRef<SwipeStartPoint | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mql = window.matchMedia(COMPACT_MEDIA_QUERY);
+    const update = () => setIsCompactViewport(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
 
   const isPaused = isContentInteracting || isStageInteracting || isDockActive || isProgressHovered;
 
@@ -47,6 +75,44 @@ export function Carrosel({
     }
   }, [currentSlide?.surfaceColorToken, onSlideColorChange]);
 
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    swipeStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      pointerId: event.pointerId,
+    };
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || start.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+
+    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * SWIPE_DIRECTION_RATIO) {
+      if (dx < 0) {
+        selectSlide(currentIndex + 1);
+      } else {
+        selectSlide(currentIndex - 1);
+      }
+    }
+  };
+
+  const handlePointerCancel = () => {
+    swipeStartRef.current = null;
+  };
+
+  const effectiveAngle = isCompactViewport ? COMPACT_PROGRESS_NOTCH_ANGLE : notchAngle;
+  const effectiveNotchHeight = isCompactViewport
+    ? COMPACT_PROGRESS_NOTCH_HEIGHT
+    : PROGRESS_NOTCH_HEIGHT;
+  const effectiveRadiusBottom = isCompactViewport
+    ? COMPACT_PROGRESS_RADIUS_BOTTOM
+    : PROGRESS_RADIUS_BOTTOM;
+
   return (
     <section
       className={styles.wrapper}
@@ -57,9 +123,9 @@ export function Carrosel({
         slides={SLIDES}
         currentIndex={currentIndex}
         progress={progress}
-        angle={notchAngle}
-        notchHeight={PROGRESS_NOTCH_HEIGHT}
-        radiusBottom={PROGRESS_RADIUS_BOTTOM}
+        angle={effectiveAngle}
+        notchHeight={effectiveNotchHeight}
+        radiusBottom={effectiveRadiusBottom}
         onSelectSlide={selectSlide}
         onHoverChange={setIsProgressHovered}
       />
@@ -80,6 +146,9 @@ export function Carrosel({
           id="hero-slide-panel"
           role="tabpanel"
           aria-labelledby={`dock-tab-${currentSlide.id}`}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
         >
           <HeroSlideContent
             slide={currentSlide}

@@ -1,3 +1,5 @@
+@use "@/styles/mixins" as mixins;
+
 .wrapper {
   --progress-notch-height: 32px;
   --progress-segment-width: 38px;
@@ -10,29 +12,41 @@
   block-size: 100%;
   inline-size: 100%;
   overflow: clip;
-
-  // border: 1px solid black;
 }
 
 .content-wrapper {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.92fr);
+  justify-content: space-between;
+  column-gap: clamp(1.75rem, 3.5vw, 4.5rem);
   align-items: center;
-  // column-gap: clamp(1.25rem, 3vw, 3.25rem);
   block-size: 100%;
-  inline-size: min(var(--hero-container-width), calc(100% - (var(--hero-pad-inline) * 2)));
+  inline-size: 100%;
+  max-inline-size: var(--hero-container-width);
+  padding-inline: var(--hero-pad-inline);
   margin-inline: auto;
-  translate: calc(clamp(1.5rem, 3.5vw, 3.5rem) * -1) 0;
-
-  // border: 1px solid green;
+  touch-action: pan-y;
 }
 
-@media (max-width: 900px) {
+@include mixins.respond-to("tablet") {
+  .wrapper {
+    --progress-notch-height: 22px;
+    --progress-segment-width: 28px;
+    --progress-segment-gap: 6px;
+    --progress-pad-x: 6px;
+    block-size: auto;
+  }
+
   .content-wrapper {
-    grid-template-columns: 1fr;
-    align-content: start;
-    inline-size: 100%;
-    translate: none;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    block-size: auto;
+    min-block-size: 100%;
+    padding-top: clamp(4.25rem, 9vw, 5.25rem);
+    padding-bottom: clamp(3.75rem, 8vw, 4.5rem);
+    padding-inline: var(--section-gutter-inline);
+    row-gap: 0;
   }
 }
 

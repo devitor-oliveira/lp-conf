@@ -48,18 +48,27 @@ export function computeRadialPillGeometry({
   const scaleBias = 1 + Math.max(0, cutoutScale - 1) * 0.1;
   const rx = stageWidth * 0.38 * scaleBias;
   const ry = stageHeight * 0.48 * scaleBias;
-  const clearance = Math.max(30, Math.min(stageWidth * 0.1, 52));
+  const clearance =
+    stageWidth >= 500
+      ? Math.max(30, Math.min(stageWidth * 0.1, 52))
+      : Math.max(24, Math.min(stageWidth * 0.085, 44));
 
   const rad = (angleDeg * Math.PI) / 180;
   const cos = Math.cos(rad);
   const sin = Math.sin(rad);
 
-  const attachX = cx + cos * (rx + clearance) * radiusMultiplier;
-  const rawAttachY = cy + sin * (ry + clearance * 0.85) * radiusMultiplier;
-  const attachY = Math.max(-stageHeight * 0.12, Math.min(stageHeight * 1.12, rawAttachY));
-
   const side: PillSide = cos >= 0 ? "right" : "left";
   const curveDirection: 1 | -1 = sin <= 0 ? -1 : 1;
+
+  const rawAttachX = cx + cos * (rx + clearance) * radiusMultiplier;
+  const attachX =
+    stageWidth < 440
+      ? side === "left"
+        ? Math.max(stageWidth * 0.18, rawAttachX)
+        : Math.min(stageWidth * 0.62, rawAttachX)
+      : rawAttachX;
+  const rawAttachY = cy + sin * (ry + clearance * 0.85) * radiusMultiplier;
+  const attachY = Math.max(-stageHeight * 0.12, Math.min(stageHeight * 1.12, rawAttachY));
 
   return {
     anchorX,

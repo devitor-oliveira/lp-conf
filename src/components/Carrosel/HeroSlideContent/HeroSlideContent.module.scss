@@ -4,28 +4,24 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: var(--space-3);
+  padding-block: clamp(3rem, 5vh, 4.5rem) clamp(2.5rem, 4vh, 3.5rem);
   padding-inline: 0;
   min-inline-size: 0;
-  gap: 1.25rem;
-  color: var(--slide-text, var(--color-on-slide));
+  gap: 0;
+  color: var(--slide-text, var(--color-on-media));
   z-index: 2;
-  // border: 1px solid white;
+
   h1 {
+    font-family: var(--font-family-display);
     font-size: var(--font-hero);
-    color: var(--slide-text, var(--color-on-slide));
-    line-height: 1.04;
-    letter-spacing: -0.025em;
-    font-weight: 800;
+    color: var(--slide-text, var(--color-on-media));
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: var(--font-weight-semibold);
     inline-size: 100%;
     max-inline-size: none;
     text-wrap: balance;
-    margin: var(--space-2-5) 0 0;
-    // border: 1px solid white;
-
-    @media (min-width: 1100px) {
-      inline-size: calc(100% + clamp(0rem, 8.5vw, 10rem));
-    }
+    margin: clamp(var(--space-2-5), 2.8vh, var(--space-4)) 0 0;
 
     &:first-child {
       margin-block-start: 0;
@@ -36,7 +32,7 @@
 .eyebrow {
   @include mixins.eyebrow;
 
-  color: var(--slide-text, var(--color-on-slide));
+  color: var(--slide-text, var(--color-on-media));
   font-size: var(--font-eyebrow);
   line-height: 1.25;
   letter-spacing: 0.14em;
@@ -44,18 +40,17 @@
   margin: 0;
 
   svg {
-    color: var(--color-on-media-accent);
+    color: var(--color-on-dark-accent);
   }
 }
 
 .lead {
   font-size: var(--font-lead);
-  color: color-mix(in oklab, var(--slide-text, var(--color-on-slide)) 92%, transparent);
+  color: color-mix(in oklab, var(--slide-text, var(--color-on-media)) 92%, transparent);
   line-height: 1.55;
-  margin: var(--space-4) 0 0;
-  max-inline-size: 60ch;
+  margin: clamp(var(--space-3), 4.4vh, var(--space-6)) 0 0;
+  max-inline-size: clamp(38ch, -8ch + 36vw, 60ch);
   text-wrap: pretty;
-  text-align: justify;
 }
 
 .ctaGroup {
@@ -63,39 +58,16 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-  margin-block-start: var(--space-3);
+  margin-block-start: clamp(var(--space-3), 3.8vh, var(--space-5));
 }
 
 .highlightsWrapper {
-  margin-block-start: var(--space-4);
-}
-
-.whatsappIcon {
-  flex-shrink: 0;
-  color: var(--color-hero-cta-icon);
+  margin-block-start: clamp(var(--space-3), 4.4vh, var(--space-6));
 }
 
 .ctaPrimary {
-  @include mixins.button-base;
-
-  padding: 0.85rem 1.65rem;
-  background-color: var(--color-hero-cta-bg);
-  color: var(--color-hero-cta-text);
-  text-decoration: none;
-  transition:
-    background-color var(--duration-fast) var(--ease-smooth),
-    color var(--duration-fast) var(--ease-smooth),
-    transform var(--duration-fast) var(--ease-smooth);
-
-  &:hover {
-    background-color: var(--color-hero-cta-hover-bg);
-    color: var(--color-hero-cta-hover-text);
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .ctaSecondary {
@@ -103,8 +75,8 @@
 
   padding: 0.85rem 1.65rem;
   background-color: transparent;
-  color: var(--slide-text, var(--color-on-slide));
-  border: 1px solid color-mix(in oklab, var(--slide-text, var(--color-on-slide)) 50%, transparent);
+  color: var(--slide-text, var(--color-on-media));
+  border: 1px solid color-mix(in oklab, var(--slide-text, var(--color-on-media)) 50%, transparent);
   text-decoration: none;
   transition:
     background-color var(--duration-fast) var(--ease-smooth),
@@ -113,14 +85,77 @@
   &:hover {
     background-color: color-mix(
       in oklab,
-      var(--slide-text, var(--color-on-slide)) 12%,
+      var(--slide-text, var(--color-on-media)) 12%,
       transparent
     );
-    border-color: var(--slide-text, var(--color-on-slide));
+    border-color: var(--slide-text, var(--color-on-media));
   }
 
   &:active {
     transform: none;
+  }
+}
+
+@include mixins.respond-to("tablet") {
+  .content {
+    display: contents;
+
+    h1 {
+      order: 2;
+      position: relative;
+      z-index: 3;
+      font-size: clamp(2.15rem, 1.35rem + 4.2vw, 3.25rem);
+      max-inline-size: 15ch;
+      margin-block-start: 0;
+      text-align: center;
+      text-shadow: 0 4px 18px rgb(0 0 0 / 0.28);
+    }
+  }
+
+  .eyebrow {
+    order: 1;
+    position: relative;
+    z-index: 3;
+    justify-content: center;
+    text-align: center;
+    margin-block-end: var(--space-1-5);
+  }
+
+  .lead {
+    order: 4;
+    position: relative;
+    z-index: 3;
+    max-inline-size: 38ch;
+    margin-block-start: 0;
+    text-align: center;
+    margin-block-end: var(--space-2-5);
+  }
+
+  .ctaGroup {
+    order: 5;
+    position: relative;
+    z-index: 3;
+    justify-content: center;
+    inline-size: 100%;
+    gap: var(--space-1-5);
+    margin-block-start: 0;
+  }
+
+  .highlightsWrapper {
+    display: none;
+  }
+}
+
+@include mixins.respond-to("mobile") {
+  .ctaGroup {
+    flex-direction: column;
+    align-items: stretch;
+    max-inline-size: 22rem;
+
+    .ctaPrimary,
+    .ctaSecondary {
+      width: 100%;
+    }
   }
 }
 
@@ -129,14 +164,7 @@
     border-color: CanvasText;
   }
 
-  .ctaPrimary,
   .ctaSecondary {
     border: 2px solid ButtonText;
-  }
-}
-
-@media (max-width: 900px) {
-  .content {
-    padding: 5.5rem 1.75rem 1.5rem 1.75rem;
   }
 }
