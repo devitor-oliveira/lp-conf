@@ -28,7 +28,7 @@ export const ORDER_OCCASION_OPTIONS: readonly OrderOccasionOption[] = [
   {
     value: "pedidos-whatsapp",
     label: "Pronta-Entrega",
-    shortHint: "Unidades frescas do dia com entrega em SP ou retirada no ateliê",
+    shortHint: "Potes autorais e unidades frescas do dia com entrega em SP ou retirada no ateliê",
     whatsappMessage: WHATSAPP_PRESET_MESSAGES.delivery,
   },
   {
@@ -58,12 +58,6 @@ export interface OrderMessageContext {
   readonly productLabel: string;
   readonly quantityLabel: string;
   readonly eventDate?: string;
-}
-
-export interface OrderPresetMessage {
-  readonly id: string;
-  readonly label: string;
-  readonly buildText: (ctx: OrderMessageContext) => string;
 }
 
 const GIFT_BOX_UNITS_BY_ID: Readonly<Record<string, number>> = {
@@ -106,7 +100,7 @@ export const ORDER_MENU_OPTIONS_BY_TIER: Record<OrderServiceTier, readonly Order
     ...eventItems,
     {
       value: "selecao-completa-sabores",
-      label: "Seleção mista dos 3 sabores ícones",
+      label: "Seleção mista dos sabores ícones",
     },
     ...singleAuthorItems,
   ],
@@ -241,98 +235,25 @@ function buildMessageEnvelope(body: string, ctx: OrderMessageContext): string {
   return `${greeting} ${body}${dateSegment}${emailSegment}`;
 }
 
-export const ORDER_PRESET_MESSAGES_BY_TIER: Record<
-  OrderServiceTier,
-  readonly OrderPresetMessage[]
-> = {
-  encomendas: [
-    {
-      id: "orcamento-degustacao",
-      label: "Solicitar orçamento + degustação guiada",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Gostaria de solicitar um orçamento para ${ctx.quantityLabel} de ${ctx.productLabel} e consultar disponibilidade para degustação guiada.`,
-          ctx,
-        ),
-    },
-    {
-      id: "mesa-casamento",
-      label: "Montar mesa para casamento ou festa",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Estamos planejando uma celebração e gostaríamos de orçamento para cerca de ${ctx.quantityLabel} (${ctx.productLabel}), com orientações de entrega e montagem.`,
-          ctx,
-        ),
-    },
-    {
-      id: "lote-corporativo",
-      label: "Encomenda corporativa com nota fiscal",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Gostaria de cotar ${ctx.quantityLabel} (${ctx.productLabel}) para um evento corporativo, com informações sobre faturamento e nota fiscal.`,
-          ctx,
-        ),
-    },
-  ],
-  "pedidos-whatsapp": [
-    {
-      id: "disponibilidade-hoje",
-      label: "Consultar disponibilidade para hoje",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Gostaria de verificar a disponibilidade hoje para ${ctx.quantityLabel} de ${ctx.productLabel} e confirmar o tempo de entrega.`,
-          ctx,
-        ),
-    },
-    {
-      id: "retirada-atelier",
-      label: "Reservar para retirada no ateliê",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Gostaria de reservar ${ctx.quantityLabel} de ${ctx.productLabel} para retirada presencial no ateliê em Pinheiros.`,
-          ctx,
-        ),
-    },
-    {
-      id: "duvida-sabores",
-      label: "Tirar dúvida sobre sabores frescos do dia",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Tenho interesse em ${ctx.quantityLabel} de ${ctx.productLabel} e gostaria de confirmar os sabores disponíveis na fornada de hoje.`,
-          ctx,
-        ),
-    },
-  ],
-  presentes: [
-    {
-      id: "presente-dedicatoria",
-      label: "Presente com dedicatória manuscrita",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Gostaria de encomendar ${ctx.quantityLabel} de ${ctx.productLabel} para presentear, incluindo dedicatória manuscrita no cartão.`,
-          ctx,
-        ),
-    },
-    {
-      id: "envio-climatizado",
-      label: "Consultar envio climatizado para outro estado",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Gostaria de encomendar ${ctx.quantityLabel} de ${ctx.productLabel} e calcular o prazo de envio climatizado para meu CEP.`,
-          ctx,
-        ),
-    },
-    {
-      id: "presentes-corporativos",
-      label: "Presentes corporativos personalizados",
-      buildText: (ctx) =>
-        buildMessageEnvelope(
-          `Gostaria de cotar ${ctx.quantityLabel} de ${ctx.productLabel} para presenteação corporativa, com detalhes sobre personalização e prazos.`,
-          ctx,
-        ),
-    },
-  ],
-};
+export function composeOrderAutoMessage(tier: OrderServiceTier, ctx: OrderMessageContext): string {
+  switch (tier) {
+    case "encomendas":
+      return buildMessageEnvelope(
+        `Gostaria de solicitar um orçamento para ${ctx.quantityLabel} de ${ctx.productLabel} e consultar disponibilidade para degustação guiada.`,
+        ctx,
+      );
+    case "pedidos-whatsapp":
+      return buildMessageEnvelope(
+        `Gostaria de verificar a disponibilidade hoje para ${ctx.quantityLabel} de ${ctx.productLabel} e confirmar o tempo de entrega.`,
+        ctx,
+      );
+    case "presentes":
+      return buildMessageEnvelope(
+        `Gostaria de encomendar ${ctx.quantityLabel} de ${ctx.productLabel} para presentear, incluindo dedicatória manuscrita no cartão.`,
+        ctx,
+      );
+  }
+}
 
 export interface OrderFaqItem {
   readonly id: string;
