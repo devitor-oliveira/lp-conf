@@ -1,0 +1,144 @@
+@use "@/styles/layers";
+@use "@/styles/mixins";
+
+@layer ui {
+  .root {
+    --wa-bg: var(--color-action-primary-bg);
+    --wa-fg: var(--color-action-primary-text);
+    --wa-border: transparent;
+    --wa-hover-bg: var(--color-brand-whatsapp-hover);
+    --wa-hover-fg: var(--color-brand-whatsapp-text);
+    --wa-hover-border: transparent;
+    --wa-padding: var(--space-1-5) var(--space-2-5);
+    --wa-focus-color: var(--color-accent);
+    --wa-focus-offset: 4px;
+
+    @include mixins.button-base;
+    padding: var(--wa-padding);
+    border: 1px solid var(--wa-border);
+    background-color: var(--wa-bg);
+    color: var(--wa-fg);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-smooth),
+      border-color var(--duration-fast) var(--ease-smooth),
+      color var(--duration-fast) var(--ease-smooth),
+      transform var(--duration-fast) var(--ease-smooth);
+
+    @include mixins.focus-ring(var(--wa-focus-color), var(--wa-focus-offset));
+
+    &:hover:not(:disabled) {
+      background-color: var(--wa-hover-bg);
+      border-color: var(--wa-hover-border);
+      color: var(--wa-hover-fg);
+    }
+  }
+
+  .leadingIcon {
+    flex-shrink: 0;
+    color: var(--color-brand-whatsapp-dark);
+  }
+
+  .trailingIcon {
+    flex-shrink: 0;
+    transition: transform var(--duration-fast) var(--ease-smooth);
+  }
+
+  .label {
+    display: inline-block;
+  }
+
+  .hero {
+    --wa-padding: 0.85rem 1.65rem;
+    --wa-bg: var(--color-action-on-dark-bg);
+    --wa-fg: var(--color-action-on-dark-text);
+    --wa-border: transparent;
+    --wa-hover-bg: var(--color-action-on-dark-hover-bg);
+    --wa-hover-fg: var(--color-action-on-dark-text);
+    --wa-hover-border: transparent;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .primary {
+    --wa-bg: var(--color-action-primary-bg);
+    --wa-fg: var(--color-action-primary-text);
+    --wa-hover-bg: var(--color-brand-whatsapp-hover);
+    --wa-hover-fg: var(--color-brand-whatsapp-text);
+
+    &:hover:not(:disabled) .trailingIcon {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  .notch {
+    // Altura fixa 48px (--space-6) obrigatória para manter CTA_NOTCH_INNER_RADIUS = 24
+    height: var(--space-6);
+    flex-shrink: 0;
+    font-size: var(--font-expand-button);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+
+    --wa-padding: 0 var(--space-2) 0 var(--space-2-5);
+    --wa-bg: var(--color-action-on-dark-soft-bg);
+    --wa-fg: var(--color-action-on-dark-text);
+    --wa-border: transparent;
+    --wa-hover-bg: color-mix(
+      in srgb,
+      var(--color-action-on-dark-soft-bg) 88%,
+      var(--color-action-on-dark-text)
+    );
+    --wa-hover-border: transparent;
+    --wa-hover-fg: var(--color-action-on-dark-text);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    &[data-confirming="true"] {
+      --wa-bg: var(--color-brand-whatsapp-dark);
+      --wa-border: transparent;
+      --wa-fg: var(--color-on-media);
+      --wa-hover-bg: var(--color-brand-whatsapp-dark);
+      --wa-hover-border: transparent;
+      --wa-hover-fg: var(--color-on-media);
+    }
+
+    .label {
+      line-height: 1;
+    }
+  }
+
+  .brand {
+    --wa-bg: var(--color-brand-whatsapp);
+    --wa-fg: var(--color-brand-whatsapp-text);
+    --wa-hover-bg: var(--color-brand-whatsapp-hover);
+    --wa-hover-fg: var(--color-brand-whatsapp-text);
+    --wa-focus-color: var(--color-on-dark-accent);
+    --wa-focus-offset: 3px;
+  }
+
+  @media (forced-colors: active) {
+    .root {
+      border: 1px solid ButtonBorder;
+
+      &:hover:not(:disabled) {
+        border-color: Highlight;
+      }
+    }
+
+    .hero {
+      border: 2px solid ButtonText;
+    }
+  }
+}
