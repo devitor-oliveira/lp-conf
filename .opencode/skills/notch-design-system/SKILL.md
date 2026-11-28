@@ -17,6 +17,7 @@ Leia o código antes de propor mudanças:
 - `src/components/Notch/notchUtils.ts` — fórmulas concêntricas.
 - `src/components/Notch/biarc.ts` — geometria da variante `smooth`.
 - `src/components/Notch/NotchContainer.module.scss` — estilos base.
+- `src/hooks/useNotchedClipPath.ts` — recorte dinâmico via `clip-path` com `rAF` coalescido e cache de `cornerRadius`.
 - `src/styles/_mixins.scss` — mixins `notch-variables`, `notch-concentric` e `notch-corner`.
 - `docs/notch-design-system.md` — manual completo com exemplos.
 
@@ -85,7 +86,7 @@ Erro histórico: no `bottom-right`, a curva fica no topo e à esquerda. Aplicar 
 </NotchContainer>
 ```
 
-- `variant="smooth"` só tem efeito visual com `placement="top-center"`.
+- `variant="smooth"` tem efeito visual em `placement="top-center"` e `placement="top-left"` (`Header` desktop).
 - `angle` é a angulação máxima da rampa (graus ou string com `deg`).
 - `radius` é o raio convexo inferior desejado.
 - `smoothHeight` é a altura líquida da aba; quando omitido, é derivado de `2 * innerRadius + paddingOuter`.
@@ -116,7 +117,7 @@ transition:
   background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 ```
 
-Isso já é feito em `Header`, `ThemeToggle`, `WhatsAppCTA` e `Carrosel`. Não assuma que a transição de 0.6s vem do componente base.
+Isso já é feito em `Header`, `ThemeToggle` e `Carrosel`. Não assuma que a transição de 0.6s vem do componente base.
 
 ## Padrão de implementação
 
@@ -168,18 +169,19 @@ export function MeuBotao() {
 
 ## Exemplos atuais no projeto
 
-- **Header**: `top-left`, `innerRadius=32`, `paddingOuter=12`, `paddingInner=var(--layout-stage-margin)`, offset `var(--layout-stage-margin)`.
-- **ThemeToggle**: `top-right`, `innerRadius=28`, `paddingOuter=12` no desktop e `8` no mobile, offset `var(--layout-stage-margin)`.
-- **WhatsAppCTA**: `bottom-right`, `innerRadius=24`, `paddingOuter=12`, `paddingInner=0`, offsets `0`.
+- **Header (Desktop `> 900px`)**: `top-left`, `variant="smooth"`, `angle=60`, `radius=36`, `smoothHeight=48`, `filletSize=32`, offsets numéricos lidos de `--layout-stage-margin` (`8px`) via `readRootCssLengthPx`, contendo `<BrandMark variant="inline" />` e os links de navegação.
+- **Header (Mobile/Tablet `<= 900px`)**: `top-left`, `variant="classic"`, `concentric={{ innerRadius: 22, paddingOuter: 8, paddingInner: resolvedOffset }}`, com botão hambúrguer circular `44×44px` (fora da Hero, assume pill flutuante `bottom-left` sem `NotchContainer`).
+- **ThemeToggle**: `top-right`, `innerRadius = var(--toggle-inner-radius, 20px)`, `paddingOuter = var(--toggle-pad-outer, 8px)`, `paddingInner = offsetX`, offset `var(--layout-stage-margin)` (`8px`). Em `<= 900px` com `mobileBrandSlot`, renderiza `<BrandMark variant="emblem" />` (`44×44px`, `--toggle-inner-radius: 22px`, `--toggle-pad-outer: 8px`).
 - **CarroselProgress**: `top-center`, `variant="smooth"`, `angle=48`, `radius=32`, `smoothHeight=32`, `offsetY=0`.
+- **ServiceTierCard**: `useNotchedClipPath` com `placement="bottom-right"`, `innerRadius=26` (metade de `3.25rem = 52px`), `paddingOuter=12`.
+- **MenuFeaturedStage**: `useNotchedClipPath` duplo com `WhatsAppButton` (`top-right`, `innerRadius=24`, `paddingOuter=12`) e `MenuPriceBadge` (`bottom-left`, `innerRadius=24`, `paddingOuter=12`).
 - **Carrosel / ThemeToggleCollar**: anel secundário decorativo; recalcule o filete pela equação de fechamento e confira as dimensões reais no SCSS.
 
 ## Ancoragem e colisões
 
-- Entalhe na borda da janela/Hero: ancore em `top: 0; left: 0` (ou `right: 0`) e use offsets iguais a `var(--layout-stage-margin)`.
-- Entalhe em elemento interno (foto, canvas, dock): ancore nas bordas do elemento e use `offsetX/offsetY` iguais a 0 quando as bordas externas coincidirem.
-- Respeite o `z-index` de docks e barras contínuas. O WhatsAppCTA, por exemplo, usa `z-index: 25` para ficar acima da dock.
-- Verifique o respiro vertical: `bottom: 1.5rem` deixa 8px acima da dock de 16px.
+- Entalhe na borda da janela/Hero: ancore em `top: 0; left: 0` (ou `right: 0`) e use offsets iguais a `var(--layout-stage-margin)` (`8px`).
+- Entalhe em elemento interno (`ServiceTierCard`, `MenuFeaturedStage`): ancore nas bordas do elemento, use `offsetX = offsetY = 0` e aplique `useNotchedClipPath` (`rAF` coalescido + cache de `cornerRadius`).
+- Respeite o `z-index` de docks e barras contínuas (`CarroselDock` usa `z-index: 20`).
 
 ## Checklist de validação
 

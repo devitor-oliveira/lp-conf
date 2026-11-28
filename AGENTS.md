@@ -19,6 +19,7 @@ Landing page SPA de confeitaria artesanal com React 19, TypeScript 6, Vite 8, Mo
 ## Regras rápidas
 
 - **Artefatos de planos**: planos devem ser criados apenas como artefatos da conversa; não espelhe artefatos de planos dentro do projeto como arquivos markdown (ex.: `.opencode/plans/*.md`), a menos que seja explicitamente solicitado.
+- **Execução estrita do plano e parada imediata**: siga estritamente o plano aprovado, sem improvisações, ajustes silenciosos ou desvios de escopo, medidas ou comportamento. Qualquer necessidade de desvio — inclusive quando o código atual divergir das premissas do plano ou surgir contradição técnica — exige **interrupção imediata da execução**, explicação clara do ponto ao usuário e **aprovação explícita** antes de editar qualquer arquivo. Caso não saiba com certeza absoluta o que fazer, **pare imediatamente e pergunte**.
 - TypeScript estrito: proibido `any`, `@ts-ignore` cosmético e `as unknown as`.
 - Zero gambiarras, magic numbers, `!important` desnecessário ou HTML semanticamente incorreto.
 - **`button-base` é extensível**: `@mixin button-base` (`src/styles/_mixins.scss`) é um estilo de base, não definitivo; sobrescritas pontuais de estilos dessa base por botões ou componentes específicos são válidas e não devem ser classificadas automaticamente como erro.

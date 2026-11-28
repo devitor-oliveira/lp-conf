@@ -105,6 +105,7 @@ Aguarde confirmação explícita do usuário antes de implementar.
 
 ### Etapa 6: Desenvolvimento estrito e limpo
 
+- **Fidelidade absoluta ao plano aprovado**: execute exatamente o que foi aprovado no plano, sem desvios silenciosos. Se identificar contradição, impacto colateral não previsto ou dúvida sobre como proceder, interrompa a execução imediatamente, reporte o diagnóstico ao usuário e aguarde autorização explícita antes de alterar qualquer arquivo.
 - Tipagem 100% estrita.
 - Design tokens e SCSS Modules integrados a temas claro e escuro.
 - Micro-interações acessíveis com Motion 14, respeitando `prefers-reduced-motion`.

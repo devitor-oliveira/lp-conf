@@ -106,7 +106,7 @@ Cada quadrante de `placement` projeta sua concavidade para o interior da seção
 ### Anel primário e anel secundário
 
 1. **Anel primário (elemento → entalhe)**:
-   - Exemplos: `Header`, `ThemeToggle` e `WhatsAppCTA`.
+   - Exemplos: `Header`, `ThemeToggle`, `CarroselProgress`, `ServiceTierCard` e `MenuFeaturedStage`.
    - O container envolve diretamente um botão ou pílula. As dimensões são flexíveis e o filete pode seguir a regra canônica `filete = innerRadius`.
 2. **Anel secundário (entalhe → colarinho decorativo externo)**:
    - Exemplo: `.themeToggleCollar` em `Carrosel`.
@@ -115,22 +115,18 @@ Cada quadrante de `placement` projeta sua concavidade para o interior da seção
 
 ---
 
-## 5. Ancoragem em relação a seções e docks
+## 5. Ancoragem em relação a seções, docks e `clip-path`
 
 Ao posicionar um entalhe no layout, avalie se ele está na **borda externa da janela** ou na **moldura de um elemento interno**:
-1. **Entalhe na borda da janela / Hero**:
+1. **Entalhe na borda da janela / Hero (`NotchContainer`)**:
    - Exemplos: `Header` e `ThemeToggle`.
    - Ancorado em `top: 0; left: 0` (ou `right: 0`).
-   - Usa `offsetX = offsetY = "var(--layout-stage-margin)"`.
-2. **Entalhe em elemento interno com margens / dock**:
-   - Exemplo: `WhatsAppCTA` recortando a foto (`.canvasFrame`).
-   - A foto possui `inset: var(--canvas-edge-inset) var(--canvas-edge-inset) 1.5rem var(--canvas-edge-inset)`.
-   - Na base existe a dock com altura de 16px e `z-index: 20`.
-   - O entalhe deve ser ancorado em:
-     - `right: var(--canvas-edge-inset)` (8px);
-     - `bottom: 1.5rem` (24px), proporcionando 8px de respiro acima da dock;
-     - `z-index: 25`, com prioridade física e de eventos sobre a dock;
-     - `offsetX = offsetY = 0`, pois as bordas externas coincidem com a foto.
+   - Usa `offsetX = offsetY = "var(--layout-stage-margin)"` (`8px` / `0.5rem`).
+2. **Entalhe em elemento interno com `useNotchedClipPath` (`clip-path` dinâmico)**:
+   - Exemplos: `ServiceTierCard` (`bottom-right`) e `MenuFeaturedStage` (`top-right` + `bottom-left`).
+   - O hook `src/hooks/useNotchedClipPath.ts` observa o alvo e cada slot de entalhe via `ResizeObserver`, cacheia o `cornerRadius` computado apenas no resize do container alvo e coalescea a atualização do polígono `clip-path` em um único `requestAnimationFrame`.
+   - Usa `paddingOuter = 12` (`--space-1-5`), `innerRadius` igual à metade da altura da pílula/botão interno e `offsetX = offsetY = 0` quando o entalhe recorta diretamente a borda da mídia.
+   - Quando coexiste com docks ou barras contínuas (ex.: `CarroselDock` em `z-index: 20`), mantenha respiro vertical explícito e `z-index` superior nos controles interativos.
 
 ---
 
@@ -203,16 +199,18 @@ O componente base `src/components/Notch/NotchContainer.module.scss` usa:
 transition: --notch-bg 0.4s ease, background-color 0.4s ease;
 ```
 
-Quando o entalhe precisa acompanhar a cor viva da Hero/Carrossel, o wrapper do consumidor deve declarar a transição sincronizada de 0.6s. Isso já é feito em `Header`, `ThemeToggle`, `WhatsAppCTA` e `Carrosel`.
+Quando o entalhe precisa acompanhar a cor viva da Hero/Carrossel, o wrapper do consumidor deve declarar a transição sincronizada de 0.6s. Isso já é feito em `Header`, `ThemeToggle` e `Carrosel`.
 
 ---
 
 ## 7. Exemplos atuais no projeto
 
-- **Header**: `top-left`, `variant="smooth"`, `angle=48`, `radius=32`, `smoothHeight=32`, `filletSize=32`, `offsetX=8`, `offsetY=8`.
-- **ThemeToggle**: `top-right`, `innerRadius=28`, `paddingOuter=12` no desktop e `8` no mobile, offset `var(--layout-stage-margin)`.
-- **WhatsAppCTA**: `bottom-right`, `innerRadius=24`, `paddingOuter=12`, `paddingInner=0`, offsets `0`.
+- **Header (Desktop `> 900px`)**: `top-left`, `variant="smooth"`, `angle=60`, `radius=36`, `smoothHeight=48`, `filletSize=32`, offsets numéricos lidos de `--layout-stage-margin` (`8px`) via `readRootCssLengthPx`, contendo `<BrandMark variant="inline" />` e os links de navegação.
+- **Header (Mobile/Tablet `<= 900px`)**: `top-left`, `variant="classic"`, `concentric={{ innerRadius: 22, paddingOuter: 8, paddingInner: resolvedOffset }}`, com botão hambúrguer circular `44×44px` (fora da Hero, assume pill flutuante `bottom-left` sem `NotchContainer`).
+- **ThemeToggle**: `top-right`, `innerRadius = var(--toggle-inner-radius, 20px)`, `paddingOuter = var(--toggle-pad-outer, 8px)`, `paddingInner = offsetX`, offset `var(--layout-stage-margin)` (`8px`). Em `<= 900px` com `mobileBrandSlot`, renderiza `<BrandMark variant="emblem" />` (`44×44px`, `--toggle-inner-radius: 22px`, `--toggle-pad-outer: 8px`).
 - **CarroselProgress**: `top-center`, `variant="smooth"`, `angle=48`, `radius=32`, `smoothHeight=32`, `offsetY=0`.
+- **ServiceTierCard**: `useNotchedClipPath` com `placement="bottom-right"`, `innerRadius=26` (metade de `3.25rem = 52px`), `paddingOuter=12`.
+- **MenuFeaturedStage**: `useNotchedClipPath` duplo com `WhatsAppButton` (`top-right`, `innerRadius=24`, `paddingOuter=12`) e `MenuPriceBadge` (`bottom-left`, `innerRadius=24`, `paddingOuter=12`).
 - **Carrosel / ThemeToggleCollar**: anel secundário decorativo; recalcule o filete pela equação de fechamento e confira as dimensões reais no SCSS.
 
 ---
