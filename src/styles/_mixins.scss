@@ -1,8 +1,9 @@
 @use "sass:map";
 
-// Breakpoint estritamente pontual (apenas para colapso estrutural mobile)
+// Breakpoints estruturais permitidos (colapso de layout mobile e tablet)
 $breakpoints: (
   "mobile": 40rem,
+  "tablet": 56.25rem,
 );
 
 @mixin respond-to($breakpoint) {
@@ -11,7 +12,7 @@ $breakpoints: (
       @content;
     }
   } @else {
-    @error "Breakpoint '#{$breakpoint}' não permitido. Use 'mobile'.";
+    @error "Breakpoint '#{$breakpoint}' não permitido. Use 'mobile' ou 'tablet'.";
   }
 }
 
@@ -21,7 +22,7 @@ $breakpoints: (
 }
 
 @mixin container-large {
-  width: min(var(--container-width-large), calc(100% - (var(--space-4) * 2)));
+  width: min(var(--container-width-large), calc(100% - (var(--section-gutter-inline) * 2)));
   margin-inline: auto;
 }
 

@@ -1,40 +1,100 @@
 :root {
   color-scheme: light;
 
-  // --- Paleta Semântica (hex minúsculo canônico) ---
-  --color-background: #f8f4e8;
-  --color-surface: #eae2b7;
-  --color-text: #1f2937;
-  --color-muted: #525866;
-  --color-accent: #b91c1c;
-  --color-on-accent: #ffffff;
-  --color-on-inverted-accent: #ffd166;
-  --color-on-inverted-error: #fca5a5;
-  --color-border: #1f2937;
+  // --- Camada 1: Primitivos de Paleta (fonte única em hex minúsculo canônico) ---
+  --palette-white: #ffffff;
+  --palette-offwhite-100: #ebebeb;
+  --palette-cream-50: #f8f4e8;
+  --palette-cream-100: #f5f0e0;
+  --palette-cream-150: #f5efe6;
+  --palette-cream-200: #f1ecd0;
+  --palette-cream-300: #eae2b7;
 
-  // --- Superfícies Dinâmicas & Papéis Semânticos ---
-  --color-surface-default: #eae2b7;
-  --color-on-surface-default: var(--color-text);
-  --color-on-slide: #ffffff;
-  --color-on-media: #ffffff;
-  --color-on-media-muted: #e5e7eb;
-  --color-on-media-subtle: #d1d5db;
-  --color-on-media-accent: #ffd166;
-  --color-surface-slide-1: #751a1a;
-  --color-text-slide-1: #ffffff;
-  --color-surface-slide-2: #5a3620;
-  --color-text-slide-2: #ffffff;
-  --color-surface-slide-3: #2e5129;
-  --color-text-slide-3: #ffffff;
+  --palette-sand-200: #d8cfc2;
+  --palette-sand-300: #c9baac;
+  --palette-sand-400: #c4b8aa;
+  --palette-sand-500: #b8aba0;
+  --palette-sand-600: #9a8b7e;
+  --palette-sand-700: #8e7d71;
 
-  // --- Tokens de Marca (WhatsApp) ---
-  --color-whatsapp: #25d366;
-  --color-whatsapp-hover: #22bf5b;
-  --color-whatsapp-border: #1fa350;
-  --color-whatsapp-dark: #0e7468;
-  --color-whatsapp-dark-border: #0a584f;
-  --color-whatsapp-text: #0b2b16;
-  --color-whatsapp-icon-surface: #0e7468;
+  --palette-ink-500: #5c4d46;
+  --palette-ink-800: #2b2927;
+  --palette-ink-900: #201f1d;
+  --palette-ink-925: #171210;
+  --palette-ink-950: #151413;
+  --palette-ink-975: #0f0b09;
+
+  --palette-cocoa-600: #5a3620;
+  --palette-cocoa-700: #4a2c1a;
+  --palette-cocoa-800: #301c11;
+  --palette-cocoa-850: #26160d;
+  --palette-cocoa-900: #241c18;
+  --palette-cocoa-950: #1c1009;
+
+  --palette-berry-600: #751a1a;
+  --palette-berry-800: #5c1313;
+  --palette-pistachio-600: #2e5129;
+  --palette-pistachio-700: #1e4620;
+  --palette-pistachio-800: #254121;
+
+  --palette-gold-700: #9d741b;
+  --palette-gold-300: #eaca85;
+  --palette-rose-300: #fca5a5;
+
+  --palette-whatsapp-400: #25d366;
+  --palette-whatsapp-500: #22bf5b;
+  --palette-whatsapp-700: #0e7468;
+  --palette-whatsapp-950: #0b2b16;
+
+  // --- Camada 2: Papéis Semânticos Funcionais ---
+  // Base da página
+  --color-background: var(--palette-cream-50);
+  --color-surface: var(--palette-cream-300);
+  --color-text: var(--palette-ink-900);
+  --color-muted: var(--palette-ink-500);
+  --color-border: var(--palette-ink-900);
+  --color-accent: var(--palette-gold-700);
+  --color-on-accent: var(--palette-offwhite-100);
+
+  // Superfícies escuras elevadas (formulário, rodapé, dock/popovers flutuantes)
+  --color-surface-dark: var(--palette-ink-800);
+  --color-surface-dark-deep: var(--palette-ink-800);
+  --color-surface-dark-outline: transparent;
+  --color-surface-floating: rgb(28 20 16 / 0.92);
+  --color-on-dark: var(--palette-cream-150);
+  --color-on-dark-muted: var(--palette-sand-200);
+  --color-on-dark-border: rgb(245 239 230 / 0.24);
+  --color-on-dark-accent: var(--palette-gold-300);
+  --color-on-dark-error: var(--palette-rose-300);
+
+  // Controles de entrada sobre superfícies escuras
+  --color-control-bg: rgb(248 244 232 / 0.08);
+  --color-control-focus-bg: rgb(248 244 232 / 0.13);
+  --color-control-border: var(--palette-sand-300);
+  --color-control-placeholder: var(--palette-sand-200);
+
+  // Ações e CTAs semânticos
+  --color-action-primary-bg: var(--palette-ink-900);
+  --color-action-primary-text: var(--palette-cream-50);
+  --color-action-on-dark-bg: var(--palette-cream-100);
+  --color-action-on-dark-hover-bg: var(--palette-cream-200);
+  --color-action-on-dark-text: var(--palette-ink-900);
+  --color-action-on-dark-soft-bg: var(--palette-cream-300);
+
+  // Superfícies editoriais & mídia
+  --color-surface-editorial: var(--color-surface-slide-2);
+  --color-surface-editorial-deep: var(--palette-cocoa-800);
+  --color-on-media: var(--palette-offwhite-100);
+  --color-media-anchor: var(--palette-pistachio-700);
+  --color-surface-slide-1: var(--palette-berry-600);
+  --color-surface-slide-2: var(--palette-cocoa-600);
+  --color-surface-slide-3: var(--palette-pistachio-600);
+
+  // Marca externa (WhatsApp)
+  --color-brand-whatsapp: var(--palette-whatsapp-400);
+  --color-brand-whatsapp-hover: var(--palette-whatsapp-500);
+  --color-brand-whatsapp-dark: var(--palette-whatsapp-700);
+  --color-brand-whatsapp-text: var(--palette-whatsapp-950);
 
   // --- Escala de Espaçamento 8pt (1rem = 16px padrão) ---
   --space-0-5: 0.25rem; // 4px
@@ -60,41 +120,45 @@
   --radius-pill: 9999px;
 
   // --- Constantes Estruturais do Layout ---
-  --bento-gap: var(--space-2); // 16px (1rem)
-  --layout-stage-margin: var(--space-1); // 12px (0.75rem)
-  --header-edge-inset: calc(var(--layout-stage-margin) + var(--radius-max) + var(--space-1-5)); // 56px
-  --hero-container-width: var(--container-width-large); // 95rem (1520px)
-  --hero-pad-inline: clamp(3.5rem, 8.5vw, 9.5rem); // 56px -> 152px
+  --layout-stage-margin: var(--space-1); // 8px (0.5rem)
+  --hero-pad-inline: clamp(2.5rem, -2rem + 8.75vw, 8.5rem); // 40px -> 136px
   --container-width: 72.5rem; // 1160px
-  --container-width-large: 95rem; // 1520px (variante oficial para seções editoriais largas como About)
+  --container-width-large: 102rem; // 1632px (sincronizado com a largura útil do conteúdo da Hero)
+  --hero-container-width: calc(var(--container-width-large) + (var(--hero-pad-inline) * 2));
+  --section-gutter-inline: clamp(1.25rem, 2.5vw, 3rem); // 20px -> 48px
+  --section-pad-block: clamp(4rem, 2.5rem + 4.5vw, 6.5rem);
   --content-width-editorial: 48.75rem; // 780px
   --badge-size-compact: 1.75rem; // 28px
   --padding-expand-button: 0.45rem 0.55rem 0.45rem 1.25rem;
   --menu-thumb-size: clamp(4.75rem, 4rem + 2vw, 6rem); // 76px -> 96px
   --menu-rail-width: clamp(6.75rem, 6rem + 1.5vw, 8rem); // 108px -> 128px
 
-  // --- Tipografia Fluida Acessível (rem + vw com clamp) ---
-  --font-hero: clamp(2.5rem, 1.5rem + 3.2vw, 5.25rem); // 40px -> 84px
-  --font-display: clamp(2.5rem, 1.5rem + 4vw, 5.5rem); // 40px -> 88px
-  --font-h1: clamp(1.75rem, 1rem + 2.5vw, 3rem); // 28px -> 48px
+  // --- Famílias e Pesos Tipográficos Canônicos ---
+  --font-family-display: "Lora Variable", Georgia, serif;
+  --font-family-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  // --- Tipografia Fluida Acessível (rem + vw com clamp, piso >= 0.75rem e max <= 2.5 * min) ---
+  --font-hero: clamp(2.4rem, 1.45rem + 3.1vw, 5rem); // 38.4px -> 80px
+  --font-section-title: clamp(1.75rem, 1.15rem + 2.6vw, 3.85rem); // 28px -> 61.6px
+  --font-menu-item-title: clamp(1.45rem, 1rem + 2vw, 2.75rem); // 23.2px -> 44px
   --font-h2: clamp(1.35rem, 0.85rem + 1.5vw, 2rem); // 21.6px -> 32px
   --font-h3: clamp(1.15rem, 0.85rem + 0.8vw, 1.5rem); // 18.4px -> 24px
-  --font-lead: clamp(1.05rem, 0.9rem + 0.45vw, 1.35rem); // 16.8px -> 21.6px
-  --font-body: clamp(0.95rem, 0.85rem + 0.3vw, 1rem); // 15.2px -> 16px
-  --font-caption: clamp(0.75rem, 0.65rem + 0.25vw, 0.85rem); // 12px -> 13.6px
-  --font-section-title: clamp(2.5rem, 1.25rem + 3.2vw, 4rem); // 40px -> 64px
-  --font-lead-editorial: clamp(1rem, 0.92rem + 0.25vw, 1.1rem); // 16px -> 17.6px
-  --font-eyebrow: clamp(0.925rem, 0.88rem + 0.15vw, 1rem); // 14.8px -> 16px
+  --font-menu-price: clamp(0.95rem, 0.85rem + 0.5vw, 1.35rem); // 15.2px -> 21.6px
   --font-card-title: clamp(1.25rem, 1.05rem + 0.8vw, 1.45rem); // 20px -> 23.2px
+  --font-lead: clamp(1.05rem, 0.9rem + 0.45vw, 1.35rem); // 16.8px -> 21.6px
+  --font-lead-editorial: clamp(0.925rem, 0.88rem + 0.22vw, 1.1rem); // 14.8px -> 17.6px
+  --font-body: clamp(0.95rem, 0.85rem + 0.3vw, 1rem); // 15.2px -> 16px
+  --font-eyebrow: clamp(0.825rem, 0.78rem + 0.15vw, 0.925rem); // 13.2px -> 14.8px
   --font-card-desc: clamp(0.85rem, 0.8rem + 0.25vw, 0.95rem); // 13.6px -> 15.2px
-  --font-card-tag: clamp(0.7rem, 0.65rem + 0.2vw, 0.78rem); // 11.2px -> 12.5px
-  --font-expand-button: clamp(0.82rem, 0.78rem + 0.2vw, 0.9rem); // 13.1px -> 14.4px
-  --font-menu-item-title: clamp(1.75rem, 1.15rem + 2.2vw, 2.75rem); // 28px -> 44px
-  --font-menu-price: clamp(1.15rem, 0.95rem + 0.6vw, 1.4rem); // 18.4px -> 22.4px
+  --font-expand-button: clamp(0.825rem, 0.78rem + 0.2vw, 0.9rem); // 13.2px -> 14.4px
+  --font-caption: clamp(0.75rem, 0.7rem + 0.22vw, 0.85rem); // 12px -> 13.6px
+  --font-card-tag: clamp(0.75rem, 0.72rem + 0.16vw, 0.825rem); // 12px -> 13.2px
 
-  // --- Integração da imagem (scrim + profundidade) ---
-  --image-scrim: rgb(0 0 0 / 0.25);
-  --shadow-image-ambient: 0 12px 28px rgb(0 0 0 / 0.14);
+  // --- Elevação e Overlays de Imagem ---
   --shadow-image-direct: 0 2px 6px rgb(0 0 0 / 0.18);
   --shadow-card: 0 16px 40px -12px rgb(0 0 0 / 0.12), 0 4px 16px rgb(0 0 0 / 0.04);
   --shadow-card-featured: 0 24px 54px -14px rgb(0 0 0 / 0.18), 0 6px 20px rgb(0 0 0 / 0.06);
@@ -102,9 +166,9 @@
   drop-shadow(0 4px 10px rgb(0 0 0 / 0.06));
   --drop-shadow-card-featured: drop-shadow(0 18px 34px rgb(0 0 0 / 0.2))
   drop-shadow(0 6px 14px rgb(0 0 0 / 0.08));
-  --card-overlay-neutral-base: rgb(20 20 24 / 0.92);
-  --card-overlay-neutral-mid: rgb(20 20 24 / 0.6);
-  --card-overlay-neutral-fade: rgb(20 20 24 / 0.1);
+  --card-overlay-neutral-base: rgb(28 20 16 / 0.92);
+  --card-overlay-neutral-mid: rgb(28 20 16 / 0.62);
+  --card-overlay-neutral-fade: rgb(28 20 16 / 0.12);
   --card-overlay-cacau-base: rgb(48 28 17 / 0.94);
   --card-overlay-cacau-mid: rgb(48 28 17 / 0.62);
   --card-overlay-cacau-fade: rgb(48 28 17 / 0.12);
@@ -122,70 +186,40 @@
   --duration-normal: 0.4s;
   --duration-slow: 0.6s;
   --duration-card-zoom: 0.6s;
-
-  // --- Superfície e CTA da Seção Hero (#inicio) ---
-  --color-hero-cta-bg: #f8f4e8;
-  --color-hero-cta-text: #1c1410;
-  --color-hero-cta-hover-bg: #eae2b7;
-  --color-hero-cta-hover-text: #1c1410;
-  --color-hero-cta-icon: #0e7468;
-  --color-hero-anchor: #1e4620;
-
-  // --- Superfície Editorial Chocolate da Seção Cardápio (#cardapio) ---
-  --color-menu-surface: var(--color-surface-slide-2); // #5a3620 (Cacau Torrado)
-  --color-menu-canvas: #301c11; // Cacau Amargo 70%
-  --color-menu-text: #f8f4e8;
-  --color-menu-muted: #e5dcc8;
-  --color-menu-accent: #c7f880;
-  --color-menu-border: #f8f4e8;
-  --color-menu-cta-bg: #1f2937;
-  --color-menu-cta-text: #f8f4e8;
-  --color-menu-whatsapp-bg: #eae2b7;
-
-  // --- Superfície Editorial do Rodapé (Footer) ---
-  --color-footer-surface: #1c1410;
-  --color-footer-text: #f5efe6;
-  --color-footer-muted: #c9bfb2;
-  --color-footer-accent: #c7f880;
-  --color-footer-border: rgb(245 239 230 / 0.16);
-  --color-footer-cta-bg: #eae2b7;
-  --color-footer-cta-text: #1c1410;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  // Apenas overrides cromáticos (cacau/espresso quente + rubi). Variáveis estruturais nunca variam com o tema.
-  --color-background: #171210;
-  --color-surface: #241c18;
-  --color-surface-default: #241c18;
-  --color-on-surface-default: var(--color-text);
-  --color-on-slide: #ffffff;
-  --color-surface-slide-1: #5c1313;
-  --color-surface-slide-2: #4a2c1a;
-  --color-surface-slide-3: #254121;
-  --color-text: #f5efe6;
-  --color-muted: #c4b8aa;
-  --color-accent: #f26b6b;
-  --color-on-accent: #171210;
-  --color-on-inverted-accent: #991b1b;
-  --color-on-inverted-error: #b91c1c;
-  --color-border: #7d6c61;
-  --color-whatsapp-icon-surface: #25d366;
-  --color-hero-cta-bg: #f5efe6;
-  --color-hero-cta-text: #171210;
-  --color-hero-cta-hover-bg: #eae2b7;
-  --color-hero-cta-hover-text: #171210;
-  --color-hero-cta-icon: #0e7468;
-  --color-hero-anchor: #1e4620;
-  --color-menu-surface: #301c11; // Cacau Amargo 70%
-  --color-menu-canvas: #1c1009;
-  --color-menu-text: #f0f3ed;
-  --color-menu-muted: #d6cec2;
-  --color-menu-accent: #c7f880;
-  --color-menu-border: #e5dcc8;
-  --color-menu-cta-bg: #f5efe6;
-  --color-menu-cta-text: #171210;
-  --color-menu-whatsapp-bg: #f5efe6;
-  --color-footer-surface: #0f0b09;
+  // Apenas overrides cromáticos da Camada 2. Variáveis estruturais nunca variam com o tema.
+  --color-background: var(--palette-ink-950);
+  --color-surface: var(--palette-cocoa-900);
+  --color-text: var(--palette-cream-150);
+  --color-muted: var(--palette-sand-400);
+  --color-border: var(--palette-sand-700);
+  --color-accent: var(--palette-gold-300);
+  --color-on-accent: var(--palette-ink-925);
+
+  --color-surface-dark: var(--palette-cocoa-850);
+  --color-surface-dark-deep: var(--palette-ink-975);
+  --color-surface-dark-outline: rgb(245 239 230 / 0.16);
+  --color-surface-floating: rgb(28 20 16 / 0.94);
+
+  --color-control-bg: rgb(245 239 230 / 0.07);
+  --color-control-focus-bg: rgb(245 239 230 / 0.12);
+  --color-control-border: var(--palette-sand-600);
+  --color-control-placeholder: var(--palette-sand-500);
+
+  --color-action-primary-bg: var(--palette-cream-150);
+  --color-action-primary-text: var(--palette-ink-925);
+  --color-action-on-dark-bg: var(--palette-cream-150);
+  --color-action-on-dark-hover-bg: var(--palette-cream-300);
+  --color-action-on-dark-text: var(--palette-ink-925);
+
+  --color-surface-editorial: var(--palette-cocoa-800);
+  --color-surface-editorial-deep: var(--palette-cocoa-950);
+  --color-on-media: var(--palette-white);
+  --color-surface-slide-1: var(--palette-berry-800);
+  --color-surface-slide-2: var(--palette-cocoa-700);
+  --color-surface-slide-3: var(--palette-pistachio-800);
 }

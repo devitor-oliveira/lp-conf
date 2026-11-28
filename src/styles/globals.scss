@@ -1,3 +1,4 @@
+@use "layers";
 @use "tokens";
 @use "reset";
 @use "mixins";
@@ -8,36 +9,39 @@
   initial-value: #f8f4e8;
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: "Segoe UI", system-ui, sans-serif;
-  line-height: 1.6;
-  transition:
-    background-color var(--duration-normal) var(--ease-smooth),
-    color var(--duration-normal) var(--ease-smooth);
-}
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family-sans);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6;
+    transition:
+      background-color var(--duration-normal) var(--ease-smooth),
+      color var(--duration-normal) var(--ease-smooth);
+  }
 
-::selection {
-  background: var(--color-accent);
-  color: var(--color-background);
-}
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
 
-@include mixins.focus-ring();
+  @include mixins.focus-ring();
 
-.skip-link {
-  position: fixed;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: 100;
-  padding: var(--space-1) var(--space-2);
-  transform: translateY(-200%);
-  background: var(--color-accent);
-  color: var(--color-background);
-  font-weight: 700;
-  border-radius: var(--radius-sm);
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 100;
+    padding: var(--space-1) var(--space-2);
+    transform: translateY(-200%);
+    background: var(--color-accent);
+    color: var(--color-background);
+    font-weight: 700;
+    border-radius: var(--radius-sm);
 
-  &:focus {
-    transform: translateY(0);
+    &:focus {
+      transform: translateY(0);
+    }
   }
 }
