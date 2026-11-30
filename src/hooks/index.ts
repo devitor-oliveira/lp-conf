@@ -10,6 +10,12 @@ export {
   type UseCarouselAutoplayReturn,
   useCarouselAutoplay,
 } from "./useCarouselAutoplay";
+export { useCompactViewport } from "./useCompactViewport";
+export {
+  type UseDismissableMenuOptions,
+  type UseDismissableMenuReturn,
+  useDismissableMenu,
+} from "./useDismissableMenu";
 export {
   type UseMagneticHoverOptions,
   type UseMagneticHoverReturn,
