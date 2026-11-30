@@ -22,7 +22,7 @@ export function BrandMark({
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (href.startsWith("#")) {
       event.preventDefault();
-      scrollToSection(href);
+      scrollToSection(href, { focusTarget: true });
     }
   };
 

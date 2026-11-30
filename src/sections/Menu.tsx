@@ -23,7 +23,7 @@ export function Menu() {
         detail: { tier, productName },
       }),
     );
-    scrollToSection("#encomende", { fallbackToBottom: true });
+    scrollToSection("#encomende", { fallbackToBottom: true, focusTarget: true });
   };
 
   return (

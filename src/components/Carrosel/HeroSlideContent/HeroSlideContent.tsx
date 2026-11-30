@@ -1,9 +1,10 @@
 import { Sparkles } from "lucide-react";
 import { motion } from "motion/react";
-import { type CSSProperties, type FocusEvent, useEffect, useState } from "react";
+import { type CSSProperties, type FocusEvent, type MouseEvent, useEffect, useState } from "react";
 import { HeroHighlights } from "@/components/Carrosel/HeroHighlights/HeroHighlights";
 import { WhatsAppCtaButton } from "@/components/ui";
 import type { Slide } from "@/utils/mockdata";
+import { scrollToSection } from "@/utils/scrollToSection";
 import styles from "./HeroSlideContent.module.scss";
 
 type ContentCssVars = CSSProperties & {
@@ -33,6 +34,8 @@ const CONTENT_ITEM_VARIANTS = {
   },
 };
 
+const MENU_SECTION_HREF = "#cardapio";
+
 export interface HeroSlideContentProps {
   readonly slide: Slide;
   readonly phone?: string;
@@ -61,6 +64,11 @@ export function HeroSlideContent({
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
       setIsFocusWithin(false);
     }
+  };
+
+  const handleMenuClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    scrollToSection("#cardapio", { focusTarget: true });
   };
 
   const contentStyle: ContentCssVars = {
@@ -101,7 +109,7 @@ export function HeroSlideContent({
           ariaLabel="Pedir doces pelo WhatsApp (abre em nova aba)"
           className={styles.ctaPrimary}
         />
-        <a className={styles.ctaSecondary} href="#cardapio">
+        <a className={styles.ctaSecondary} href={MENU_SECTION_HREF} onClick={handleMenuClick}>
           Ver Cardápio Completo
         </a>
       </motion.div>

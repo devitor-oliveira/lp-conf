@@ -42,7 +42,9 @@ export function About() {
                 tone="inverted"
                 iconSize={14}
                 ariaLabel="Navegar até o Cardápio e Coleções"
-                onClick={() => scrollToSection("#cardapio", { fallbackToBottom: true })}
+                onClick={() =>
+                  scrollToSection("#cardapio", { fallbackToBottom: true, focusTarget: true })
+                }
               >
                 Explorar Cardápio
               </BadgeActionButton>
@@ -68,7 +70,7 @@ export function About() {
                     detail: { tier: "encomendas" },
                   }),
                 );
-                scrollToSection("#encomende", { fallbackToBottom: true });
+                scrollToSection("#encomende", { fallbackToBottom: true, focusTarget: true });
               }}
             />
           </div>
@@ -97,7 +99,9 @@ export function About() {
               title="Caixas para Presente"
               leadDescription="Envie afeto para qualquer estado. Embalagens rígidas com controle térmico e proteção premium."
               actionLabel="Enviar Presente pelo Brasil"
-              onActionClick={() => scrollToSection("#cardapio", { fallbackToBottom: true })}
+              onActionClick={() =>
+                scrollToSection("#cardapio", { fallbackToBottom: true, focusTarget: true })
+              }
             />
           </div>
         </div>

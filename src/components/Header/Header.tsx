@@ -160,7 +160,7 @@ export function Header({
   const handleNavLinkClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("#")) {
       event.preventDefault();
-      scrollToSection(href);
+      scrollToSection(href, { focusTarget: true });
     }
     setIsMobileMenuOpen(false);
     setIsFloatingMenuOpen(false);
