@@ -354,7 +354,8 @@
   font-size: var(--font-body);
   line-height: 1.6;
   color: var(--color-on-dark-muted);
-  max-width: 38ch;
+  max-width: 50ch;
+  text-align: justify;
   margin: 0;
 
   strong {

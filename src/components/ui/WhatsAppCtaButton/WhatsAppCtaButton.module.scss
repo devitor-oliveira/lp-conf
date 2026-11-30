@@ -120,9 +120,9 @@
   }
 
   .brand {
-    --wa-bg: var(--color-brand-whatsapp);
-    --wa-fg: var(--color-brand-whatsapp-text);
-    --wa-hover-bg: var(--color-brand-whatsapp-hover);
+    --wa-bg: var(--color-action-on-dark-bg);
+    --wa-fg: var(--color-action-primary-bg);
+    --wa-hover-bg: var(--color-action-on-dark-hover-bg);
     --wa-hover-fg: var(--color-brand-whatsapp-text);
     --wa-focus-color: var(--color-on-dark-accent);
     --wa-focus-offset: 3px;

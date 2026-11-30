@@ -367,7 +367,7 @@ export function OrderLeadForm({
           <div className={styles.successIconWrapper}>
             <CheckCircle2 size={36} aria-hidden="true" />
           </div>
-          <h3 className={styles.successTitle}>Solicitação registrada com carinho</h3>
+          <h3 className={styles.successTitle}>Solicitação enviada!</h3>
           <p className={styles.successDescription}>
             Obrigado, <strong>{formData.name.trim()}</strong>. Recebemos sua solicitação de{" "}
             <strong>{activeOccasion?.label}</strong> ({activeProductLabel} • {activeQuantityLabel})

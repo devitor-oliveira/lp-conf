@@ -86,10 +86,11 @@ Erro histórico: no `bottom-right`, a curva fica no topo e à esquerda. Aplicar 
 </NotchContainer>
 ```
 
-- `variant="smooth"` tem efeito visual em `placement="top-center"` e `placement="top-left"` (`Header` desktop).
+- `variant="smooth"` tem efeito visual em `placement="top-center"` (duas asas), `placement="top-left"` (`Header` desktop; asa à direita + filete inferior esquerdo) e `placement="top-right"` (`ThemeToggle` desktop; asa à esquerda + filete inferior direito, espelho do `top-left`).
 - `angle` é a angulação máxima da rampa (graus ou string com `deg`).
-- `radius` é o raio convexo inferior desejado.
+- `radius` é o raio convexo inferior desejado; quando omitido, deriva de `concentric` (`innerRadius + paddingOuter`).
 - `smoothHeight` é a altura líquida da aba; quando omitido, é derivado de `2 * innerRadius + paddingOuter`.
+- `--notch-wing-inset` (padrão `0px`) desloca a asa SVG para dentro do container, alinhando a tangente inferior do bi-arco ao centro da extremidade arredondada do conteúdo. Combine com `border-bottom-left-radius`/`border-bottom-right-radius` iguais ao `radius` para obter o colarinho concêntrico sem “prateleira” reta.
 - A geometria é gerada por bi-arcos SVG em `biarc.ts` e memoizada em `useNotch`.
 - As asas SVG são decorativas (`aria-hidden`), com `pointer-events: none`.
 
@@ -171,7 +172,8 @@ export function MeuBotao() {
 
 - **Header (Desktop `> 900px`)**: `top-left`, `variant="smooth"`, `angle=60`, `radius=36`, `smoothHeight=48`, `filletSize=32`, offsets numéricos lidos de `--layout-stage-margin` (`8px`) via `readRootCssLengthPx`, contendo `<BrandMark variant="inline" />` e os links de navegação.
 - **Header (Mobile/Tablet `<= 900px`)**: `top-left`, `variant="classic"`, `concentric={{ innerRadius: 22, paddingOuter: 8, paddingInner: resolvedOffset }}`, com botão hambúrguer circular `44×44px` (fora da Hero, assume pill flutuante `bottom-left` sem `NotchContainer`).
-- **ThemeToggle**: `top-right`, `innerRadius = var(--toggle-inner-radius, 20px)`, `paddingOuter = var(--toggle-pad-outer, 8px)`, `paddingInner = offsetX`, offset `var(--layout-stage-margin)` (`8px`). Em `<= 900px` com `mobileBrandSlot`, renderiza `<BrandMark variant="emblem" />` (`44×44px`, `--toggle-inner-radius: 22px`, `--toggle-pad-outer: 8px`).
+- **ThemeToggle (Desktop `> 900px`)**: `top-right`, `variant="smooth"`, `angle=75`, `radius=32` (innerRadius `20` + paddingOuter `12`), `smoothHeight=56`, `filletSize=32`, offsets numéricos (`8px`). Pílula `80×40px` em `Y = 12..52px`, com `border-bottom-left-radius: 32px` e `--notch-wing-inset: 32px` para o arco concêntrico sem prateleira.
+- **ThemeToggle (Mobile/Tablet `<= 900px` e Sandbox)**: `top-right`, `variant="classic"`, `innerRadius = var(--toggle-inner-radius, 20px)`, `paddingOuter = var(--toggle-pad-outer, 8px)`, `paddingInner = offsetX`, offset `var(--layout-stage-margin)` (`8px`). Em `<= 900px` com `mobileBrandSlot`, renderiza `<BrandMark variant="emblem" />` (`44×44px`, `--toggle-inner-radius: 22px`, `--toggle-pad-outer: 8px`).
 - **CarroselProgress**: `top-center`, `variant="smooth"`, `angle=48`, `radius=32`, `smoothHeight=32`, `offsetY=0`.
 - **ServiceTierCard**: `useNotchedClipPath` com `placement="bottom-right"`, `innerRadius=26` (metade de `3.25rem = 52px`), `paddingOuter=12`.
 - **MenuFeaturedStage**: `useNotchedClipPath` duplo com `WhatsAppButton` (`top-right`, `innerRadius=24`, `paddingOuter=12`) e `MenuPriceBadge` (`bottom-left`, `innerRadius=24`, `paddingOuter=12`).
