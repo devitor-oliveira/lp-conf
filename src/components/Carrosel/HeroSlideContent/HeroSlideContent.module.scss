@@ -118,7 +118,7 @@
     z-index: 3;
     justify-content: center;
     text-align: center;
-    margin-block-end: var(--space-1-5);
+    margin-block-end: var(--space-2);
   }
 
   .lead {
@@ -127,8 +127,8 @@
     z-index: 3;
     max-inline-size: 38ch;
     margin-block-start: 0;
-    text-align: center;
-    margin-block-end: var(--space-2-5);
+    text-align: justify;
+    margin-block-end: var(--space-3);
   }
 
   .ctaGroup {
@@ -137,7 +137,7 @@
     z-index: 3;
     justify-content: center;
     inline-size: 100%;
-    gap: var(--space-1-5);
+    gap: var(--space-2);
     margin-block-start: 0;
   }
 
@@ -148,14 +148,28 @@
 
 @include mixins.respond-to("mobile") {
   .ctaGroup {
-    flex-direction: column;
-    align-items: stretch;
-    max-inline-size: 22rem;
+    flex-direction: column-reverse;
+    align-items: center;
+    max-inline-size: min(20rem, 100%);
+    gap: var(--space-1);
+  }
 
-    .ctaPrimary,
-    .ctaSecondary {
-      width: 100%;
-    }
+  .ctaPrimary,
+  .ctaSecondary {
+    inline-size: auto;
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    line-height: 1.4;
+    white-space: normal;
+  }
+
+  .ctaPrimary {
+    --wa-padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-action-on-dark-hover-bg);
+  }
+
+  .ctaSecondary {
+    padding: var(--space-1-5) var(--space-2-5);
   }
 }
 
@@ -166,5 +180,26 @@
 
   .ctaSecondary {
     border: 2px solid ButtonText;
+  }
+}
+
+@media (min-width: 40.0625rem) and (max-width: 56.25rem) {
+  .content h1 {
+    line-height: 1.2;
+  }
+
+  .eyebrow {
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 40rem) and (max-height: 44rem) {
+  .eyebrow {
+    margin-block-end: var(--space-1);
+  }
+
+  .lead {
+    margin-block-end: var(--space-2);
+    line-height: 1.5;
   }
 }

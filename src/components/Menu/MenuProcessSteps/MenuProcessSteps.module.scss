@@ -1,24 +1,48 @@
+@use "@/styles/mixins";
+
 .wrapper {
   margin-top: clamp(2.25rem, 4vw, 3rem);
   padding-top: 0;
 }
 
 .stepsGrid {
+  --steps-gap: clamp(1rem, 2vw, 2rem);
+
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: var(--steps-gap);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .stepCard {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: var(--space-1-5);
   min-width: 0;
   padding-top: var(--space-2);
   border-top: 1px solid color-mix(in oklab, var(--color-border) 18%, transparent);
+}
+
+// Linha vertical desenhada no vão entre os cards; fica deslocada das bordas horizontais.
+.stepCard + .stepCard::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: calc(-0.5 * var(--steps-gap));
+  width: 1px;
+  background-color: color-mix(in oklab, var(--color-border) 16%, transparent);
+  pointer-events: none;
+}
+
+// Em tablet e abaixo o grid reorganiza: a linha não é renderizada.
+@include mixins.respond-to("tablet") {
+  .stepCard + .stepCard::before {
+    display: none;
+  }
 }
 
 .stepNumber {

@@ -1,6 +1,12 @@
 import { ChevronUp, Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { type FocusEvent, type MouseEvent, useEffect, useRef, useState } from "react";
+import {
+  type FocusEvent,
+  type MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { BrandMark } from "@/components/BrandMark";
 import { NotchContainer } from "@/components/Notch";
 import { NAV_SECTIONS, useActiveSection, useTheme } from "@/hooks";
@@ -46,14 +52,21 @@ export function Header({
   );
   const resolvedOffset = offset ?? stageMarginPx;
 
-  const [dockedHeaderEl, setDockedHeaderEl] = useState<HTMLElement | null>(null);
+  const [dockedHeaderEl, setDockedHeaderEl] = useState<HTMLElement | null>(
+    null,
+  );
   const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     return window.matchMedia(COMPACT_MEDIA_QUERY).matches;
   });
 
-  const { activeSectionId, activeSectionLabel, isPastHero, isFooterVisible, isMobileInputFocused } =
-    useActiveSection(dockedHeaderEl);
+  const {
+    activeSectionId,
+    activeSectionLabel,
+    isPastHero,
+    isFooterVisible,
+    isMobileInputFocused,
+  } = useActiveSection(dockedHeaderEl);
   const { isDark, toggleTheme } = useTheme();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -66,8 +79,10 @@ export function Header({
   const floatingContainerRef = useRef<HTMLDivElement>(null);
   const floatingTriggerRef = useRef<HTMLButtonElement>(null);
 
-  const rawFloating = isFloatingProp !== undefined ? isFloatingProp : isPastHero;
-  const shouldShowFloating = rawFloating && !isFooterVisible && !isMobileInputFocused;
+  const rawFloating =
+    isFloatingProp !== undefined ? isFloatingProp : isPastHero;
+  const shouldShowFloating =
+    rawFloating && !isFooterVisible && !isMobileInputFocused;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -157,7 +172,10 @@ export function Header({
     };
   }, [isFloatingMenuOpen]);
 
-  const handleNavLinkClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
     if (href.startsWith("#")) {
       event.preventDefault();
       scrollToSection(href, { focusTarget: true });
@@ -167,13 +185,19 @@ export function Header({
   };
 
   const handleMobileContainerBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
+    if (
+      event.relatedTarget instanceof Node &&
+      !event.currentTarget.contains(event.relatedTarget)
+    ) {
       setIsMobileMenuOpen(false);
     }
   };
 
   const handleFloatingContainerBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) {
+    if (
+      event.relatedTarget instanceof Node &&
+      !event.currentTarget.contains(event.relatedTarget)
+    ) {
       setIsFloatingMenuOpen(false);
     }
   };
@@ -223,7 +247,11 @@ export function Header({
               className={styles.mobileMenuTrigger}
               aria-expanded={isMobileMenuOpen}
               aria-controls={isMobileMenuOpen ? "hero-mobile-menu" : undefined}
-              aria-label={isMobileMenuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"}
+              aria-label={
+                isMobileMenuOpen
+                  ? "Fechar menu de navegação"
+                  : "Abrir menu de navegação"
+              }
               tabIndex={rawFloating ? -1 : undefined}
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             >
@@ -245,7 +273,10 @@ export function Header({
                 exit={{ opacity: 0, y: -8, scale: 0.96 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               >
-                <nav aria-label="Navegação principal" className={styles.popoverNav}>
+                <nav
+                  aria-label="Navegação principal"
+                  className={styles.popoverNav}
+                >
                   {NAV_SECTIONS.map((link) => {
                     const isCurrent = activeSectionId === link.id;
                     return (
@@ -253,8 +284,14 @@ export function Header({
                         key={link.href}
                         href={link.href}
                         aria-current={isCurrent ? "location" : undefined}
-                        className={isCurrent ? styles.popoverLinkActive : styles.popoverLink}
-                        onClick={(event) => handleNavLinkClick(event, link.href)}
+                        className={
+                          isCurrent
+                            ? styles.popoverLinkActive
+                            : styles.popoverLink
+                        }
+                        onClick={(event) =>
+                          handleNavLinkClick(event, link.href)
+                        }
                       >
                         {link.label}
                       </a>
@@ -299,7 +336,10 @@ export function Header({
           inert={rawFloating || undefined}
         >
           <div className={styles.desktopNavShell}>
-            <BrandMark variant="inline" tabIndex={rawFloating ? -1 : undefined} />
+            <BrandMark
+              variant="inline"
+              tabIndex={rawFloating ? -1 : undefined}
+            />
             <nav aria-label="Navegação principal">
               {NAV_SECTIONS.map((link) => (
                 <a
@@ -333,7 +373,9 @@ export function Header({
               type="button"
               className={styles.floatingPillTrigger}
               aria-expanded={isFloatingMenuOpen}
-              aria-controls={isFloatingMenuOpen ? "floating-section-menu" : undefined}
+              aria-controls={
+                isFloatingMenuOpen ? "floating-section-menu" : undefined
+              }
               aria-label={`Seção atual: ${activeSectionLabel}. ${
                 isFloatingMenuOpen ? "Fechar" : "Abrir"
               } menu de navegação`}
@@ -345,7 +387,9 @@ export function Header({
               ) : (
                 <Menu size={17} strokeWidth={2.2} aria-hidden="true" />
               )}
-              <span className={styles.floatingPillLabel}>{activeSectionLabel}</span>
+              <span className={styles.floatingPillLabel}>
+                {activeSectionLabel}
+              </span>
               <ChevronUp
                 size={16}
                 strokeWidth={2.2}
@@ -366,7 +410,10 @@ export function Header({
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <nav aria-label="Navegação rápida entre seções" className={styles.popoverNav}>
+                  <nav
+                    aria-label="Navegação rápida entre seções"
+                    className={styles.popoverNav}
+                  >
                     {NAV_SECTIONS.map((link) => {
                       const isCurrent = activeSectionId === link.id;
                       return (
@@ -374,8 +421,14 @@ export function Header({
                           key={link.href}
                           href={link.href}
                           aria-current={isCurrent ? "location" : undefined}
-                          className={isCurrent ? styles.popoverLinkActive : styles.popoverLink}
-                          onClick={(event) => handleNavLinkClick(event, link.href)}
+                          className={
+                            isCurrent
+                              ? styles.popoverLinkActive
+                              : styles.popoverLink
+                          }
+                          onClick={(event) =>
+                            handleNavLinkClick(event, link.href)
+                          }
                         >
                           {link.label}
                         </a>
