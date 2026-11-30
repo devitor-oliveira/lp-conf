@@ -1,9 +1,5 @@
 import { type ReactNode, useEffect, useState } from "react";
-import {
-  type ConcentricNotchConfig,
-  NotchContainer,
-  type NotchVariant,
-} from "@/components/Notch";
+import { type ConcentricNotchConfig, NotchContainer, type NotchVariant } from "@/components/Notch";
 import type { ThemeMode } from "@/hooks/useTheme";
 import { readRootCssLengthPx } from "@/utils/notch";
 import { ThemeSwitchPill } from "./ThemeSwitchPill";
@@ -78,8 +74,7 @@ export function ThemeToggle({
     return () => mql.removeEventListener("change", update);
   }, []);
 
-  const resolvedVariant: NotchVariant =
-    variant ?? (isCompactViewport ? "classic" : "smooth");
+  const resolvedVariant: NotchVariant = variant ?? (isCompactViewport ? "classic" : "smooth");
   const isSmooth = resolvedVariant === "smooth";
 
   // No modo smooth os offsets precisam ser numéricos para a trigonometria do SVG;
@@ -98,9 +93,7 @@ export function ThemeToggle({
           paddingInner: offsetX,
         });
 
-  const composedClassName = [styles.toggleContainer, className]
-    .filter(Boolean)
-    .join(" ");
+  const composedClassName = [styles.toggleContainer, className].filter(Boolean).join(" ");
   const showMobileBrand = Boolean(mobileBrandSlot && isCompactViewport);
 
   return (
@@ -120,11 +113,7 @@ export function ThemeToggle({
       offsetY={isSmooth ? smoothOffsetY : offsetY}
       dropShadow={dropShadow}
     >
-      {showMobileBrand ? (
-        mobileBrandSlot
-      ) : (
-        <ThemeSwitchPill onThemeChange={onThemeChange} />
-      )}
+      {showMobileBrand ? mobileBrandSlot : <ThemeSwitchPill onThemeChange={onThemeChange} />}
     </NotchContainer>
   );
 }
