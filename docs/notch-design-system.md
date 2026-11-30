@@ -65,9 +65,9 @@ Cada quadrante de `placement` projeta sua concavidade para o interior da seção
 | **`bottom-left`**  | `border-top-right-radius`    | Direita (`bottom: 0; left: 100%`)<br>Acima (`bottom: 100%; left: 0`)    | `padding: paddingOuter paddingOuter offsetY offsetX` |
 | **`bottom-right`** | `border-top-left-radius`     | Esquerda (`bottom: 0; right: 100%`)<br>Acima (`bottom: 100%; right: 0`) | `padding: paddingOuter offsetX offsetY paddingOuter` |
 
-### `top-center`, `top-left` e variante `smooth`
+### `top-center`, `top-left`, `top-right` e variante `smooth`
 
-`NotchContainer` suporta `variant="smooth"` em `placement="top-center"` (usado no `CarroselProgress`) e em `placement="top-left"` (usado no `Header`), gerando asas SVG com bi-arcos:
+`NotchContainer` suporta `variant="smooth"` em `placement="top-center"` (usado no `CarroselProgress`), em `placement="top-left"` (usado no `Header`) e em `placement="top-right"` (usado no `ThemeToggle` desktop), gerando asas SVG com bi-arcos:
 
 ```tsx
 <NotchContainer
@@ -83,11 +83,12 @@ Cada quadrante de `placement` projeta sua concavidade para o interior da seção
 </NotchContainer>;
 ```
 
-- `variant="smooth"` tem efeito visual em `placement="top-center"` (duas asas SVG laterais) e `placement="top-left"` (asa SVG à direita + filete côncavo inferior esquerdo `::after` via `filletSize`).
+- `variant="smooth"` tem efeito visual em `placement="top-center"` (duas asas SVG laterais), `placement="top-left"` (asa SVG à direita + filete côncavo inferior esquerdo `::after` via `filletSize`) e `placement="top-right"` (asa SVG à esquerda + filete côncavo inferior direito `::after` via `filletSize`; espelho do `top-left`).
 - `angle` é a angulação máxima da rampa (graus ou string com `deg`).
-- `radius` é o raio convexo inferior desejado.
+- `radius` é o raio convexo inferior desejado; quando omitido, deriva de `concentric` (`innerRadius + paddingOuter`).
 - `smoothHeight` é a altura líquida da aba; quando omitido, é derivado de `2 * innerRadius + paddingOuter`.
 - Em `variant="smooth"`, `offsetX` e `offsetY` devem ser valores numéricos em pixels (ex.: `8` para `--layout-stage-margin`) para que o cálculo trigonométrico do SVG em `biarc.ts` coincida com o CSS.
+- `--notch-wing-inset` (padrão `0px`) desloca a asa SVG para dentro do container, alinhando a tangente inferior do bi-arco ao centro da extremidade arredondada do conteúdo. Combine com `border-bottom-left-radius`/`border-bottom-right-radius` iguais ao `radius` para obter o colarinho concêntrico sem “prateleira” reta.
 - A geometria é gerada em `src/utils/notch/biarc.ts` (com utilitários em `src/utils/notch/notchUtils.ts`) e memoizada em `src/hooks/useNotch.ts`.
 - As asas SVG são decorativas (`aria-hidden`) e usam `pointer-events: none`.
 
@@ -207,7 +208,8 @@ Quando o entalhe precisa acompanhar a cor viva da Hero/Carrossel, o wrapper do c
 
 - **Header (Desktop `> 900px`)**: `top-left`, `variant="smooth"`, `angle=60`, `radius=36`, `smoothHeight=48`, `filletSize=32`, offsets numéricos lidos de `--layout-stage-margin` (`8px`) via `readRootCssLengthPx`, contendo `<BrandMark variant="inline" />` e os links de navegação.
 - **Header (Mobile/Tablet `<= 900px`)**: `top-left`, `variant="classic"`, `concentric={{ innerRadius: 22, paddingOuter: 8, paddingInner: resolvedOffset }}`, com botão hambúrguer circular `44×44px` (fora da Hero, assume pill flutuante `bottom-left` sem `NotchContainer`).
-- **ThemeToggle**: `top-right`, `innerRadius = var(--toggle-inner-radius, 20px)`, `paddingOuter = var(--toggle-pad-outer, 8px)`, `paddingInner = offsetX`, offset `var(--layout-stage-margin)` (`8px`). Em `<= 900px` com `mobileBrandSlot`, renderiza `<BrandMark variant="emblem" />` (`44×44px`, `--toggle-inner-radius: 22px`, `--toggle-pad-outer: 8px`).
+- **ThemeToggle (Desktop `> 900px`)**: `top-right`, `variant="smooth"`, `angle=75`, `radius=32` (innerRadius `20` + paddingOuter `12`), `smoothHeight=56`, `filletSize=32`, offsets numéricos lidos de `--layout-stage-margin` (`8px`). Pílula `80×40px` alinhada em `Y = 12..52px` (12px de colarinho à direita da Hero e abaixo), `border-bottom-left-radius: 32px` e `--notch-wing-inset: 32px` para o arco concêntrico sem prateleira.
+- **ThemeToggle (Mobile/Tablet `<= 900px` e Sandbox)**: `top-right`, `variant="classic"`, `innerRadius = var(--toggle-inner-radius, 20px)`, `paddingOuter = var(--toggle-pad-outer, 8px)`, `paddingInner = offsetX`, offset `var(--layout-stage-margin)` (`8px`). Em `<= 900px` com `mobileBrandSlot`, renderiza `<BrandMark variant="emblem" />` (`44×44px`, `--toggle-inner-radius: 22px`, `--toggle-pad-outer: 8px`).
 - **CarroselProgress**: `top-center`, `variant="smooth"`, `angle=48`, `radius=32`, `smoothHeight=32`, `offsetY=0`.
 - **ServiceTierCard**: `useNotchedClipPath` com `placement="bottom-right"`, `innerRadius=26` (metade de `3.25rem = 52px`), `paddingOuter=12`.
 - **MenuFeaturedStage**: `useNotchedClipPath` duplo com `WhatsAppButton` (`top-right`, `innerRadius=24`, `paddingOuter=12`) e `MenuPriceBadge` (`bottom-left`, `innerRadius=24`, `paddingOuter=12`).
@@ -236,5 +238,5 @@ Quando o entalhe precisa acompanhar a cor viva da Hero/Carrossel, o wrapper do c
 - Usar `paddingOuter` no lugar de `offsetX`/`offsetY` (ou vice-versa).
 - Aplicar padding no lado errado do quadrante e eliminar o colarinho.
 - Assumir que a transição de 0.6s vem do componente base; ela precisa estar no wrapper.
-- Usar `variant="smooth"` com placement diferente de `top-center` ou `top-left`.
+- Usar `variant="smooth"` com placement diferente de `top-center`, `top-left` ou `top-right`.
 - Introduzir links absolutos `file:///` ou valores mágicos fora dos tokens.

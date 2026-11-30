@@ -33,13 +33,14 @@ export function useNotch(options: UseNotchOptions) {
 
   const isSmoothTopCenter = variant === "smooth" && placement === "top-center";
   const isSmoothTopLeft = variant === "smooth" && placement === "top-left";
-  const isSmooth = isSmoothTopCenter || isSmoothTopLeft;
+  const isSmoothTopRight = variant === "smooth" && placement === "top-right";
+  const isSmooth = isSmoothTopCenter || isSmoothTopLeft || isSmoothTopRight;
 
-  // Cálculos concêntricos caso habilitados
+  // Cálculos concêntricos caso habilitados (válidos também para "smooth" quando radius/fillet são omitidos)
   const concentricValues = useMemo(() => {
-    if (isSmooth || !concentric) return undefined;
+    if (!concentric) return undefined;
     return calculateConcentricNotch(concentric, offsetX ?? offsetY ?? 0);
-  }, [isSmooth, concentric, offsetX, offsetY]);
+  }, [concentric, offsetX, offsetY]);
 
   const resolvedRadius = toCssLength(radius) ?? concentricValues?.radius;
   const resolvedFillet = toCssLength(filletSize) ?? concentricValues?.filletSize;
@@ -64,10 +65,25 @@ export function useNotch(options: UseNotchOptions) {
     };
 
     return {
-      left: isSmoothTopCenter ? generateBiArcWingSvgPath({ ...commonParams, side: "left" }) : null,
-      right: generateBiArcWingSvgPath({ ...commonParams, side: "right" }),
+      left:
+        isSmoothTopCenter || isSmoothTopRight
+          ? generateBiArcWingSvgPath({ ...commonParams, side: "left" })
+          : null,
+      right:
+        isSmoothTopCenter || isSmoothTopLeft
+          ? generateBiArcWingSvgPath({ ...commonParams, side: "right" })
+          : null,
     };
-  }, [isSmooth, isSmoothTopCenter, safeSmoothHeight, angle, numericRadiusBottom, numericOffsetY]);
+  }, [
+    isSmooth,
+    isSmoothTopCenter,
+    isSmoothTopLeft,
+    isSmoothTopRight,
+    safeSmoothHeight,
+    angle,
+    numericRadiusBottom,
+    numericOffsetY,
+  ]);
 
   // Montagem declarativa de estilo e variáveis CSS via Padrão 1
   const mergedStyle = useMemo<CSSProperties>(() => {
@@ -104,6 +120,7 @@ export function useNotch(options: UseNotchOptions) {
     isSmooth,
     isSmoothTopCenter,
     isSmoothTopLeft,
+    isSmoothTopRight,
     wings,
     mergedStyle,
   };

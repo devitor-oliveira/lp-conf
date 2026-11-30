@@ -31,26 +31,29 @@ export function NotchContainer<T extends ElementType = "div">({
 }: NotchContainerProps<T>) {
   const Component = (as ?? "div") as ElementType;
 
-  const { isSmooth, isSmoothTopCenter, isSmoothTopLeft, wings, mergedStyle } = useNotch({
-    placement,
-    variant,
-    radius,
-    filletSize,
-    angle,
-    smoothHeight,
-    concentric,
-    offsetX,
-    offsetY,
-    color,
-    dropShadow,
-    style,
-  });
+  const { isSmooth, isSmoothTopCenter, isSmoothTopLeft, isSmoothTopRight, wings, mergedStyle } =
+    useNotch({
+      placement,
+      variant,
+      radius,
+      filletSize,
+      angle,
+      smoothHeight,
+      concentric,
+      offsetX,
+      offsetY,
+      color,
+      dropShadow,
+      style,
+    });
 
   const placementClass = isSmoothTopCenter
     ? styles.smoothTopCenter
     : isSmoothTopLeft
       ? styles.smoothTopLeft
-      : (PLACEMENT_CLASS_MAP[placement] ?? "");
+      : isSmoothTopRight
+        ? styles.smoothTopRight
+        : (PLACEMENT_CLASS_MAP[placement] ?? "");
 
   const composedClassName = [styles.notch, placementClass, className].filter(Boolean).join(" ");
 

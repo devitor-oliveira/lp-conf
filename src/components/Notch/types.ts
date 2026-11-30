@@ -22,7 +22,7 @@ export interface NotchOwnProps<T extends ElementType = "div"> {
   placement: NotchPlacement;
   /** Variante geométrica: "classic" (CSS 90° padrão) ou "smooth" (Bi-arcos SVG de ângulo raso) */
   variant?: NotchVariant;
-  /** Raio convexo externo do entalhe (no modo "smooth", define o raio inferior desejado; padrão: 80) */
+  /** Raio convexo externo do entalhe (no modo "smooth", define o raio inferior desejado; se omitido, deriva de `concentric`; padrão: 80) */
   radius?: number | string;
   /** Tamanho das curvas côncavas de concordância (sobrescreve cálculo concêntrico no modo "classic") */
   filletSize?: number | string;
@@ -30,7 +30,7 @@ export interface NotchOwnProps<T extends ElementType = "div"> {
   angle?: number | string;
   /** Altura líquida da aba em pixels para o cálculo de bi-arcos no modo "smooth" (padrão: 44) */
   smoothHeight?: number;
-  /** Configuração opcional para derivar radius e filletSize concentricamente (modo "classic") */
+  /** Configuração opcional para derivar radius e filletSize concentricamente (aplica-se a "classic" e "smooth"; em "smooth" o raio derivado alimenta o arco convexo inferior) */
   concentric?: ConcentricNotchConfig;
   /** Margem/distância horizontal até a superfície adjacente */
   offsetX?: number | string;

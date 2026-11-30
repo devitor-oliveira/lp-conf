@@ -28,7 +28,7 @@ export function SandboxApp() {
     <div className={styles.sandbox}>
       <header className={styles.header}>
         <h1>Antigravity Sandbox</h1>
-        <ThemeToggle />
+        <ThemeToggle variant="classic" />
       </header>
 
       <div className={styles.layout}>

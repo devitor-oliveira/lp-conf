@@ -29,7 +29,8 @@
 }
 
 .smoothTopCenter,
-.smoothTopLeft {
+.smoothTopLeft,
+.smoothTopRight {
   height: var(--notch-smooth-total-height, 44px);
   padding-top: var(--notch-offset-y, 0px);
   background-color: var(--notch-bg, var(--color-background));
@@ -52,6 +53,22 @@
   pointer-events: none;
 }
 
+.smoothTopRight::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: calc(var(--notch-offset-x, 0px) + var(--notch-fillet, 32px));
+  height: var(--notch-fillet, 32px);
+  background: radial-gradient(
+    circle at 0% 100%,
+    transparent var(--notch-fillet, 32px),
+    var(--notch-bg, var(--color-background))
+      calc(var(--notch-fillet, 32px) + var(--notch-aa, 0.75px))
+  );
+  pointer-events: none;
+}
+
 .smoothWingLeft,
 .smoothWingRight {
   position: absolute;
@@ -62,11 +79,11 @@
 }
 
 .smoothWingLeft {
-  right: calc(100% - 1px);
+  right: calc(100% - var(--notch-wing-inset, 0px) - 1px);
 }
 
 .smoothWingRight {
-  left: calc(100% - 1px);
+  left: calc(100% - var(--notch-wing-inset, 0px) - 1px);
 }
 
 .smoothWingPath {
