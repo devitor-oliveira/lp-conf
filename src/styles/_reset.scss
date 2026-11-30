@@ -9,10 +9,6 @@
     // Root 100% preservado para integridade nativa e respeito total ao zoom do SO
     font-size: 100%;
     scroll-padding-top: var(--space-4, 2rem);
-
-    @media (prefers-reduced-motion: no-preference) {
-      scroll-behavior: smooth;
-    }
   }
 
   body {
