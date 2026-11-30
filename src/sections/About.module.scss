@@ -18,6 +18,7 @@
   flex-direction: column;
   gap: var(--space-1-5);
   margin-bottom: clamp(3rem, 2.25rem + 2.5vw, 4.5rem);
+  
 }
 
 .eyebrow {
@@ -70,7 +71,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-
+  margin-right: 8rem;
+  
   @include mixins.respond-to("tablet") {
     justify-content: flex-start;
   }

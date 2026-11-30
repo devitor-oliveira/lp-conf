@@ -69,11 +69,12 @@
   .primary {
     --wa-bg: var(--color-action-primary-bg);
     --wa-fg: var(--color-action-primary-text);
-    --wa-hover-bg: var(--color-brand-whatsapp-hover);
+    --wa-hover-bg: var(--color-action-on-dark-hover-bg);
     --wa-hover-fg: var(--color-brand-whatsapp-text);
 
-    &:hover:not(:disabled) .trailingIcon {
-      transform: translate(2px, -2px);
+   
+    &:hover:not(:disabled) {
+      transform: translateY(-1px);
     }
   }
 

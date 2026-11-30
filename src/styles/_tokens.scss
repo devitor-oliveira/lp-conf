@@ -197,7 +197,7 @@
   color-scheme: dark;
 
   // Apenas overrides cromáticos da Camada 2. Variáveis estruturais nunca variam com o tema.
-  --color-background: var(--palette-ink-950);
+  --color-background: var(--palette-ink-975);
   --color-surface: var(--palette-cocoa-900);
   --color-text: var(--palette-cream-150);
   --color-muted: var(--palette-sand-400);
@@ -205,7 +205,7 @@
   --color-accent: var(--palette-gold-300);
   --color-on-accent: var(--palette-ink-925);
 
-  --color-surface-dark: var(--palette-cocoa-850);
+  --color-surface-dark: var(--palette-ink-800);
   --color-surface-dark-deep: var(--palette-ink-975);
   --color-surface-dark-outline: rgb(245 239 230 / 0.16);
   --color-surface-floating: rgb(28 20 16 / 0.94);

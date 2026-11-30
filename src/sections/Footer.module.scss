@@ -149,7 +149,8 @@
 .backToTop {
   @include mixins.button-base;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-2-5);
+  padding: var(--space-1) var(--space-2) var(--space-1) var(--space-2-5);
+  
   border: 1px solid var(--color-on-dark-border);
   background-color: var(--color-action-on-dark-soft-bg);
   color: var(--color-action-on-dark-text);

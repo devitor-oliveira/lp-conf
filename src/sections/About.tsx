@@ -1,7 +1,10 @@
 import { ServiceTierCard } from "@/components/About";
 import { BadgeActionButton } from "@/components/ui";
 import { ABOUT_SERVICE_IMAGES } from "@/utils/constants";
-import { ORDER_SELECT_TIER_EVENT, type OrderSelectIntentDetail } from "@/utils/orderData";
+import {
+  ORDER_SELECT_TIER_EVENT,
+  type OrderSelectIntentDetail,
+} from "@/utils/orderData";
 import { scrollToSection } from "@/utils/scrollToSection";
 import {
   buildWhatsAppUrl,
@@ -17,7 +20,11 @@ export function About() {
   );
 
   return (
-    <section id="conheca" className={styles.about} aria-labelledby="about-title">
+    <section
+      id="conheca"
+      className={styles.about}
+      aria-labelledby="about-title"
+    >
       <div className={styles.container}>
         <header className={styles.headerBlock}>
           <p className={styles.eyebrow}>Nossa Filosofia</p>
@@ -31,9 +38,10 @@ export function About() {
 
             <div className={styles.philosophyColumn}>
               <p className={styles.lead}>
-                Cada peça é concebida como uma joia sensorial efêmera: açúcares calibrados, notas
-                florais da nossa flora e o mais puro cacau de pequenos produtores agroecológicos,
-                trazendo elegância tranquila ao cotidiano.
+                Cada peça é concebida como uma joia sensorial efêmera: açúcares
+                calibrados, notas florais da nossa flora e o mais puro cacau de
+                pequenos produtores agroecológicos, trazendo elegância tranquila
+                ao cotidiano.
               </p>
             </div>
 
@@ -43,7 +51,10 @@ export function About() {
                 iconSize={14}
                 ariaLabel="Navegar até o Cardápio e Coleções"
                 onClick={() =>
-                  scrollToSection("#cardapio", { fallbackToBottom: true, focusTarget: true })
+                  scrollToSection("#cardapio", {
+                    fallbackToBottom: true,
+                    focusTarget: true,
+                  })
                 }
               >
                 Explorar Cardápio
@@ -66,11 +77,17 @@ export function About() {
               actionLabel="Solicitar Orçamento de Evento"
               onActionClick={() => {
                 window.dispatchEvent(
-                  new CustomEvent<OrderSelectIntentDetail>(ORDER_SELECT_TIER_EVENT, {
-                    detail: { tier: "encomendas" },
-                  }),
+                  new CustomEvent<OrderSelectIntentDetail>(
+                    ORDER_SELECT_TIER_EVENT,
+                    {
+                      detail: { tier: "encomendas" },
+                    },
+                  ),
                 );
-                scrollToSection("#encomende", { fallbackToBottom: true, focusTarget: true });
+                scrollToSection("#encomende", {
+                  fallbackToBottom: true,
+                  focusTarget: true,
+                });
               }}
             />
           </div>
@@ -100,7 +117,10 @@ export function About() {
               leadDescription="Envie afeto para qualquer estado. Embalagens rígidas com controle térmico e proteção premium."
               actionLabel="Enviar Presente pelo Brasil"
               onActionClick={() =>
-                scrollToSection("#cardapio", { fallbackToBottom: true, focusTarget: true })
+                scrollToSection("#cardapio", {
+                  fallbackToBottom: true,
+                  focusTarget: true,
+                })
               }
             />
           </div>

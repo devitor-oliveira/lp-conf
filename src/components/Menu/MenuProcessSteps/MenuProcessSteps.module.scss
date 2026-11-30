@@ -19,18 +19,25 @@
 .stepCard {
   position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-1-5);
+  align-items: center;
+  gap: var(--space-2);
   min-width: 0;
   padding-top: var(--space-2);
   border-top: 1px solid color-mix(in oklab, var(--color-border) 18%, transparent);
+    transition: all var(--duration-fast) var(--ease-smooth),
+      color var(--duration-fast) var(--ease-smooth);
+  &:hover {
+    .stepNumber{
+      border: 1px solid var(--color-accent);
+    }
+  }
 }
 
 // Linha vertical desenhada no vão entre os cards; fica deslocada das bordas horizontais.
 .stepCard + .stepCard::before {
   content: "";
   position: absolute;
-  top: var(--space-2);
+  top: var(--space-3);
   bottom: var(--space-2);
   left: calc(-0.5 * var(--steps-gap));
   width: 1px;
@@ -50,15 +57,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--space-4);
-  height: var(--space-4);
+  margin-bottom: 0.5rem;
+
+  width: var(--space-5);
+  height: var(--space-5);
+  padding: var(--space-2-5);
   border-radius: var(--radius-pill);
   background-color: var(--color-background);
-  color: var(--color-accent);
-  border: 1px solid color-mix(in oklab, var(--color-border) 16%, transparent);
+  color: var(--color-border-gold);
   font-size: var(--font-caption);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.06em;
+
+   
 }
 
 .stepContent {
