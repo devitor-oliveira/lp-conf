@@ -80,14 +80,15 @@
 
 .compactHeader {
   padding: var(--layout-stage-margin) var(--space-1) var(--space-1) var(--layout-stage-margin);
+  z-index: auto;
 }
 
 .mobileMenuTrigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--mobile-nav-trigger-size);
+  height: var(--mobile-nav-trigger-size);
   padding: 0;
   border: none;
   border-radius: var(--radius-pill);

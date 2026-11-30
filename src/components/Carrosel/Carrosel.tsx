@@ -16,6 +16,7 @@ const COMPACT_PROGRESS_NOTCH_HEIGHT = 22;
 const COMPACT_PROGRESS_NOTCH_ANGLE = 56;
 const COMPACT_PROGRESS_RADIUS_BOTTOM = 18;
 const COMPACT_MEDIA_QUERY = "(max-width: 56.25rem)";
+const MOBILE_MEDIA_QUERY = "(max-width: 40rem)";
 const SWIPE_THRESHOLD_PX = 48;
 const SWIPE_DIRECTION_RATIO = 1.35;
 
@@ -47,6 +48,10 @@ export function Carrosel({
     if (typeof window === "undefined") return false;
     return window.matchMedia(COMPACT_MEDIA_QUERY).matches;
   });
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
+  });
 
   const swipeStartRef = useRef<SwipeStartPoint | null>(null);
 
@@ -54,6 +59,15 @@ export function Carrosel({
     if (typeof window === "undefined") return;
     const mql = window.matchMedia(COMPACT_MEDIA_QUERY);
     const update = () => setIsCompactViewport(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mql = window.matchMedia(MOBILE_MEDIA_QUERY);
+    const update = () => setIsMobileViewport(mql.matches);
     update();
     mql.addEventListener("change", update);
     return () => mql.removeEventListener("change", update);
@@ -126,6 +140,7 @@ export function Carrosel({
         angle={effectiveAngle}
         notchHeight={effectiveNotchHeight}
         radiusBottom={effectiveRadiusBottom}
+        isOverlay={isMobileViewport}
         onSelectSlide={selectSlide}
         onHoverChange={setIsProgressHovered}
       />

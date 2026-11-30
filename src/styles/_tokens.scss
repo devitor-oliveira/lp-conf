@@ -85,6 +85,9 @@
   --color-surface-editorial: var(--color-surface-slide-2);
   --color-surface-editorial-deep: var(--palette-cocoa-800);
   --color-on-media: var(--palette-offwhite-100);
+  --color-progress-track-on-media: color-mix(in srgb, var(--color-on-media) 55%, transparent);
+  --color-progress-track-on-media-hover: color-mix(in srgb, var(--color-on-media) 68%, transparent);
+  --color-progress-fill-on-media: var(--palette-ink-975);
   --color-media-anchor: var(--palette-pistachio-700);
   --color-surface-slide-1: var(--palette-berry-600);
   --color-surface-slide-2: var(--palette-cocoa-600);
@@ -121,6 +124,7 @@
 
   // --- Constantes Estruturais do Layout ---
   --layout-stage-margin: var(--space-1); // 8px (0.5rem)
+  --mobile-nav-trigger-size: 2.75rem;
   --hero-pad-inline: clamp(2.5rem, -2rem + 8.75vw, 8.5rem); // 40px -> 136px
   --container-width: 72.5rem; // 1160px
   --container-width-large: 102rem; // 1632px (sincronizado com a largura útil do conteúdo da Hero)

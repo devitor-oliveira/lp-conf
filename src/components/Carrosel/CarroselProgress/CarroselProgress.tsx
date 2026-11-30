@@ -19,6 +19,7 @@ export interface CarroselProgressProps {
   notchHeight?: number;
   /** Raio convexo inferior desejado em pixels (padrão: 32) */
   radiusBottom?: number;
+  isOverlay?: boolean;
 }
 
 export function CarroselProgress({
@@ -30,7 +31,50 @@ export function CarroselProgress({
   angle = 48,
   notchHeight = 32,
   radiusBottom = 32,
+  isOverlay = false,
 }: CarroselProgressProps) {
+  const segments = (
+    <div className={styles.segmentsRow}>
+      {slides.map((slide, idx) => {
+        const isPast = idx < currentIndex;
+        const isCurrent = idx === currentIndex;
+
+        return (
+          <button
+            key={slide.id}
+            type="button"
+            className={styles.segmentButton}
+            onClick={() => onSelectSlide(idx)}
+            aria-label={`Ir para slide ${slide.number}`}
+            aria-current={isCurrent ? "true" : undefined}
+          >
+            <span className={styles.track} aria-hidden="true">
+              {isPast && <span className={styles.fillComplete} />}
+              {isCurrent && (
+                <motion.span className={styles.fillActive} style={{ scaleX: progress }} />
+              )}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  if (isOverlay) {
+    return (
+      <fieldset
+        className={styles.progressOverlay}
+        aria-label="Tempo e seleção dos slides"
+        onMouseEnter={() => onHoverChange?.(true)}
+        onMouseLeave={() => onHoverChange?.(false)}
+        onFocus={() => onHoverChange?.(true)}
+        onBlur={() => onHoverChange?.(false)}
+      >
+        {segments}
+      </fieldset>
+    );
+  }
+
   return (
     <NotchContainer
       as="div"
@@ -48,30 +92,7 @@ export function CarroselProgress({
       onFocus={() => onHoverChange?.(true)}
       onBlur={() => onHoverChange?.(false)}
     >
-      <div className={styles.segmentsRow}>
-        {slides.map((slide, idx) => {
-          const isPast = idx < currentIndex;
-          const isCurrent = idx === currentIndex;
-
-          return (
-            <button
-              key={slide.id}
-              type="button"
-              className={styles.segmentButton}
-              onClick={() => onSelectSlide(idx)}
-              aria-label={`Ir para slide ${slide.number}`}
-              aria-current={isCurrent ? "true" : undefined}
-            >
-              <span className={styles.track} aria-hidden="true">
-                {isPast && <span className={styles.fillComplete} />}
-                {isCurrent && (
-                  <motion.span className={styles.fillActive} style={{ scaleX: progress }} />
-                )}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {segments}
     </NotchContainer>
   );
 }
