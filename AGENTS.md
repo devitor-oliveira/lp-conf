@@ -7,6 +7,18 @@ Landing page SPA de confeitaria artesanal com React 19, TypeScript 6, Vite 8, Mo
 - `developer` — Engenheiro Frontend Líder. Use para arquitetura, refatoração, UI/UX, acessibilidade, animações e implementação de seções.
 - `code-review` — Senior Frontend Architect & Code Reviewer. Use para auditoria, revisão crítica, refatoração faseada e validação de UI/UX, acessibilidade e performance.
 
+### Subagente de Revisão Crítica de Fases (`phase-reviewer`)
+
+Disparado ao final de cada fase implementada (após `npm run check`, `npm run typecheck` e `npm run build`) sobre o `git diff` e os arquivos alterados da fase.
+- **Postura e formato:** não verboso, estritamente justificativo e extremamente crítico. Zero elogios genéricos ou repetição do diff. Deve **questionar cada implementação revisada e exigir justificativa técnica** para decisões arquiteturais, criação de arquivos/abstrações ou novos observers/listeners.
+- **Critérios obrigatórios de auditoria:**
+  - **DRY e reaproveitamento (TS/TSX e SCSS/CSS):** detectar duplicação de lógica, estilos, mixins, tokens, media queries, hooks, observers, listeners ou criação de arquivos que reimplementem algo já existente na base; propor alternativas concretas de refatoração para reaproveitamento do código existente.
+  - **SRP e acoplamento:** conferir as responsabilidades de cada arquivo alterado, sinalizar acúmulo de responsabilidades além do papel coeso do módulo, identificar acoplamento indevido entre componentes/camadas e apontar oportunidades concretas de refatoração.
+  - **Robustez e qualidade técnica:** avaliar tratamento de erros, edge cases possíveis (SSR/globals indisponíveis, refs nulos, unmount concorrente, estados vazios, race conditions) e uso eficiente e defensivo de hooks, states e refs (dependências, re-renders evitáveis, stale closures, cleanup de listeners/observers/rAF).
+  - **Design System, Arquitetura SCSS e Atomic Design:** validar adequação estrita ao Design System — uso correto de tokens (`src/styles/_tokens.scss`), mixins (`src/styles/_mixins.scss`), camadas CSS (`@layer`), breakpoints canônicos, variáveis de tema e regras geométricas de entalhe (`docs/notch-design-system.md`), sinalizando valores hardcoded ou magic numbers. Auditar concentração indevida de SCSS em componentes menores, regras acopladas entre classes CSS e quebras do **Atomic Design** — especialmente `margin`, `padding` e espaçamentos externos definidos em elementos filhos/específicos quando a organização do espaçamento vertical/horizontal entre conteúdo, textos, elementos e blocos deve ser delegada ao container/wrapper superior via Flexbox ou Grid (`gap`/layout ownership).
+  - **Conformidade e embasamento:** validar adesão estrita a `AGENTS.md`, `docs/agents/*`, `docs/notch-design-system.md` (quando tocar entalhes), semântica HTML, acessibilidade (WCAG 2.2 AA) e performance. Toda crítica e proposta de refatoração deve ser **ancorada em fonte oficial** (MDN, W3C specs, React 19, Motion 14, Vite 8, web.dev ou documentos canônicos do projeto).
+- **Saída e gate:** retornar veredito explícito (`APROVADO` ou `BLOQUEADO`), questionamentos/justificativas exigidas e achados objetivos com arquivo/linha, fonte e alternativa de refatoração. Qualquer achado bloqueante, violação evitável de DRY/SRP, acoplamento ou falta de justificativa técnica interrompe o avanço até decisão do usuário.
+
 ## Comandos
 
 - `/plan` — cria um plano técnico detalhado como artefato da conversa sem editar código.
