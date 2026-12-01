@@ -35,6 +35,7 @@ function readRootScrollPaddingTop(): number {
 
 function focusElementSafely(element: Element | null): void {
   if (!(element instanceof HTMLElement)) return;
+  if (element.getAttribute("aria-hidden") === "true") return;
   if (!element.hasAttribute("tabindex")) {
     element.tabIndex = -1;
   }
@@ -140,7 +141,8 @@ export function scrollToSection(selector: string, options: ScrollToSectionOption
       activeAnimation = null;
 
       if (!wasCancelled && focusTarget) {
-        focusElementSafely(element);
+        const finalElement = document.querySelector(selector) ?? element;
+        focusElementSafely(finalElement);
       }
     },
   });

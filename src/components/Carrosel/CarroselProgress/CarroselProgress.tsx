@@ -1,4 +1,5 @@
-import { type MotionValue, motion } from "motion/react";
+import type { MotionValue } from "motion/react";
+import * as m from "motion/react-m";
 import { NotchContainer } from "@/components/Notch";
 import styles from "./CarroselProgress.module.scss";
 
@@ -50,9 +51,7 @@ export function CarroselProgress({
           >
             <span className={styles.track} aria-hidden="true">
               {isPast && <span className={styles.fillComplete} />}
-              {isCurrent && (
-                <motion.span className={styles.fillActive} style={{ scaleX: progress }} />
-              )}
+              {isCurrent && <m.span className={styles.fillActive} style={{ scaleX: progress }} />}
             </span>
           </button>
         );

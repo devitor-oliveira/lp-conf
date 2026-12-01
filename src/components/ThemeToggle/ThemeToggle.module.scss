@@ -28,6 +28,7 @@
 }
 
 .switchTrack {
+  --switch-travel: calc(var(--switch-width, 86px) - var(--switch-height, 48px));
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -57,10 +58,6 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
   }
-
-  &.isDark {
-    justify-content: flex-end;
-  }
 }
 
 .switchThumb {
@@ -75,9 +72,15 @@
   background-color: var(--color-background);
   color: var(--color-text);
   box-shadow: var(--shadow-image-direct);
+  transform: translateX(0);
   transition:
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color var(--duration-normal) var(--ease-smooth),
     color var(--duration-normal) var(--ease-smooth);
+
+  .switchTrack.isDark & {
+    transform: translateX(var(--switch-travel));
+  }
 }
 
 .switchThumbIcon {
@@ -98,7 +101,7 @@
   pointer-events: none;
   transition: opacity var(--duration-fast) var(--ease-smooth);
 
-  .isDark & {
+  .switchTrack.isDark & {
     right: auto;
     left: 18%;
   }

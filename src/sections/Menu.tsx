@@ -50,3 +50,5 @@ export function Menu() {
     </section>
   );
 }
+
+export default Menu;

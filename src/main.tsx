@@ -1,9 +1,9 @@
+import "@/styles/globals.scss";
 import "@fontsource-variable/lora";
 import "@fontsource-variable/source-sans-3";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/App";
-import "@/styles/globals.scss";
 
 const root = document.getElementById("root");
 

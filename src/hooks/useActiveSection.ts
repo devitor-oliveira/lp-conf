@@ -68,51 +68,86 @@ export function useActiveSection(dockedHeaderElement?: HTMLElement | null): UseA
       return;
     }
 
-    const footerEl = document.querySelector("footer");
-    const sectionElements = NAV_SECTIONS.map((sec) => document.getElementById(sec.id)).filter(
-      (el): el is HTMLElement => el !== null,
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const matched = NAV_SECTIONS.find((sec) => sec.id === entry.target.id);
+            if (matched) {
+              setActiveSectionId(matched.id);
+            }
+          }
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: 0 },
     );
 
-    const sectionObserver =
-      sectionElements.length > 0
-        ? new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                if (entry.isIntersecting) {
-                  const matched = NAV_SECTIONS.find((sec) => sec.id === entry.target.id);
-                  if (matched) {
-                    setActiveSectionId(matched.id);
-                  }
-                }
-              }
-            },
-            { rootMargin: "-25% 0px -55% 0px", threshold: 0 },
-          )
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        setIsFooterVisible(entry.isIntersecting);
+      },
+      { threshold: 0.12 },
+    );
+
+    let observedSections = new Set<HTMLElement>();
+    let observedFooter: HTMLElement | null = null;
+
+    const syncObservedTargets = () => {
+      const nextSections = new Set(
+        NAV_SECTIONS.map((sec) => document.getElementById(sec.id)).filter(
+          (el): el is HTMLElement => el !== null,
+        ),
+      );
+
+      for (const prevEl of observedSections) {
+        if (!nextSections.has(prevEl)) {
+          sectionObserver.unobserve(prevEl);
+        }
+      }
+      for (const nextEl of nextSections) {
+        if (!observedSections.has(nextEl)) {
+          sectionObserver.observe(nextEl);
+        }
+      }
+      observedSections = nextSections;
+
+      const nextFooter = document.querySelector("footer");
+      if (observedFooter !== nextFooter) {
+        if (observedFooter) {
+          footerObserver.unobserve(observedFooter);
+        }
+        if (nextFooter) {
+          footerObserver.observe(nextFooter);
+        }
+        observedFooter = nextFooter;
+      }
+    };
+
+    syncObservedTargets();
+
+    const mutationObserver =
+      typeof MutationObserver !== "undefined"
+        ? new MutationObserver(() => {
+            syncObservedTargets();
+          })
         : null;
 
-    if (sectionObserver) {
-      for (const el of sectionElements) {
-        sectionObserver.observe(el);
+    if (mutationObserver) {
+      const mainContainer = document.getElementById("conteudo");
+      if (mainContainer) {
+        mutationObserver.observe(mainContainer, { childList: true });
+      }
+      const footerParent = document.querySelector("footer")?.parentElement ?? document.body;
+      if (footerParent && footerParent !== mainContainer) {
+        mutationObserver.observe(footerParent, { childList: true });
       }
     }
 
-    const footerObserver = footerEl
-      ? new IntersectionObserver(
-          ([entry]) => {
-            if (!entry) return;
-            setIsFooterVisible(entry.isIntersecting);
-          },
-          { threshold: 0.12 },
-        )
-      : null;
-
-    if (footerEl && footerObserver) {
-      footerObserver.observe(footerEl);
-    }
-
     return () => {
-      sectionObserver?.disconnect();
-      footerObserver?.disconnect();
+      mutationObserver?.disconnect();
+      sectionObserver.disconnect();
+      footerObserver.disconnect();
     };
   }, []);
 

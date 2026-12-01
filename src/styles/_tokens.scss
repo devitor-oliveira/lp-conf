@@ -137,6 +137,10 @@
   --padding-expand-button: 0.45rem 0.55rem 0.45rem 1.25rem;
   --menu-thumb-size: clamp(4.75rem, 4rem + 2vw, 6rem); // 76px -> 96px
   --menu-rail-width: clamp(6.75rem, 6rem + 1.5vw, 8rem); // 108px -> 128px
+  --section-intrinsic-about: 72rem;
+  --section-intrinsic-menu: 68rem;
+  --section-intrinsic-order: 78rem;
+  --section-intrinsic-footer: 24rem;
 
   // --- Famílias e Pesos Tipográficos Canônicos ---
   --font-family-display: "Lora Variable", Georgia, serif;

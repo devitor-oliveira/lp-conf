@@ -1,5 +1,5 @@
 import { ArrowRight, type LucideIcon } from "lucide-react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import type { MouseEventHandler, ReactNode, Ref } from "react";
 import styles from "./BadgeActionButton.module.scss";
 
@@ -72,21 +72,21 @@ export function BadgeActionButton(props: BadgeActionButtonProps) {
   const content = (
     <>
       <span className={styles.label}>{children}</span>
-      <motion.span
+      <m.span
         className={badgeClasses}
         aria-hidden="true"
         variants={badgeVariants}
         transition={springTransition}
       >
         <Icon size={iconSize} strokeWidth={2.2} />
-      </motion.span>
+      </m.span>
     </>
   );
 
   if (props.href !== undefined) {
     const { href, target, rel, onClick, ref } = props;
     return (
-      <motion.a
+      <m.a
         ref={ref}
         href={href}
         target={target}
@@ -101,13 +101,13 @@ export function BadgeActionButton(props: BadgeActionButtonProps) {
         transition={springTransition}
       >
         {content}
-      </motion.a>
+      </m.a>
     );
   }
 
   const { type = "button", disabled, onClick, ref } = props;
   return (
-    <motion.button
+    <m.button
       ref={ref}
       type={type}
       disabled={disabled}
@@ -121,6 +121,6 @@ export function BadgeActionButton(props: BadgeActionButtonProps) {
       transition={springTransition}
     >
       {content}
-    </motion.button>
+    </m.button>
   );
 }
