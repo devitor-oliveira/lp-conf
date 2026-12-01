@@ -23,7 +23,10 @@ export function App() {
       <Header />
       <ThemeToggle mobileBrandSlot={<BrandMark variant="emblem" />} />
       <main className={styles.main} id="conteudo" tabIndex={-1}>
-        <Hero activeColor={activeSurfaceColor} onSlideColorChange={setActiveSurfaceColor} />
+        <Hero
+          activeColor={activeSurfaceColor}
+          onSlideColorChange={setActiveSurfaceColor}
+        />
         <About />
         <Menu />
         <Order />
