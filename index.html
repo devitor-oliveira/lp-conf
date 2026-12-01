@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style>@layer reset, base, ui, components, overrides;</style>
     <title>Maison Flora — Alta Confeitaria Artesanal</title>
     <meta
       name="description"
@@ -46,30 +45,8 @@
     />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f4e8" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151413" />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      href="/src/assets/hero-frutas-vermelhas-cutout.webp"
-      fetchpriority="high"
-    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      (() => {
-        try {
-          const saved = localStorage.getItem("lp-conf-theme");
-          const theme =
-            saved === "dark" || saved === "light"
-              ? saved
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          if (theme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          }
-        } catch {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
