@@ -1,4 +1,6 @@
 import { type KeyboardEvent, useRef } from "react";
+import { ResponsivePicture } from "@/components/ui";
+import { MENU_THUMB_IMAGE_SIZES } from "@/utils/constants";
 import type { MenuItem } from "@/utils/mockdata";
 import styles from "./MenuSelectorRail.module.scss";
 
@@ -64,11 +66,10 @@ export function MenuSelectorRail({ items, selectedItemId, onSelectItem }: MenuSe
               onKeyDown={(e) => handleKeyDownItem(e, item.id)}
             >
               <span className={styles.thumbFrame}>
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  width={96}
-                  height={96}
+                <ResponsivePicture
+                  asset={item.thumbImage}
+                  alt=""
+                  sizes={MENU_THUMB_IMAGE_SIZES}
                   loading="lazy"
                   decoding="async"
                 />

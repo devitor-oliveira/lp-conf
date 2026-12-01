@@ -1,6 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
+import type { Picture } from "vite-imagetools";
+import { ResponsivePicture } from "@/components/ui";
 import { useNotchedClipPath } from "@/hooks/useNotchedClipPath";
+import { ABOUT_CARD_IMAGE_SIZES } from "@/utils/constants";
 import styles from "./ServiceTierCard.module.scss";
 
 const ACTION_NOTCH_INNER_RADIUS = 26; // metade da altura do botão (3.25rem = 52px)
@@ -9,7 +12,7 @@ const ACTION_NOTCH_PADDING = 12; // folga --space-1-5 entre o botão e o card
 export interface ServiceTierCardProps {
   readonly id: "delivery" | "encomendas" | "presentes";
   readonly isPrimaryFeatured?: boolean;
-  readonly image: string;
+  readonly image: Picture;
   readonly alt: string;
   readonly overlayTheme?: "neutral" | "cacau" | "pistache";
   readonly tag: string;
@@ -66,11 +69,10 @@ export function ServiceTierCard({
     <article id={`servico-${id}`} className={shellClassName} aria-labelledby={`title-${id}`}>
       <div className={styles.cardShadow}>
         <div ref={cardRef} className={cardClassName}>
-          <img
-            src={image}
+          <ResponsivePicture
+            asset={image}
             alt={alt}
-            width={900}
-            height={1200}
+            sizes={ABOUT_CARD_IMAGE_SIZES}
             className={styles.cardImage}
             loading="lazy"
             decoding="async"
