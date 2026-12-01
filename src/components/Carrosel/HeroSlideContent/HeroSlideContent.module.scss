@@ -118,7 +118,7 @@
     z-index: 3;
     justify-content: center;
     text-align: center;
-    margin-block-end: var(--space-2);
+    margin-block-end: 0;
   }
 
   .lead {
@@ -128,7 +128,7 @@
     max-inline-size: 38ch;
     margin-block-start: 0;
     text-align: justify;
-    margin-block-end: var(--space-3);
+    margin-block-end: var(--space-1);
   }
 
   .ctaGroup {
@@ -147,11 +147,24 @@
 }
 
 @include mixins.respond-to("mobile") {
+  .content h1 {
+    font-size: var(--font-hero-mobile);
+    max-inline-size: 16ch;
+    line-height: 1.08;
+  }
+
+  .lead {
+    font-size: var(--font-body);
+    text-align: center;
+    line-height: 1.45;
+    margin-block-end: 0;
+  }
+
   .ctaGroup {
     flex-direction: column-reverse;
     align-items: center;
     max-inline-size: min(20rem, 100%);
-    gap: var(--space-1);
+    gap: var(--space-1-5);
   }
 
   .ctaPrimary,
@@ -189,17 +202,6 @@
   }
 
   .eyebrow {
-    line-height: 1.5;
-  }
-}
-
-@media (max-width: 40rem) and (max-height: 44rem) {
-  .eyebrow {
-    margin-block-end: var(--space-1);
-  }
-
-  .lead {
-    margin-block-end: var(--space-2);
     line-height: 1.5;
   }
 }
