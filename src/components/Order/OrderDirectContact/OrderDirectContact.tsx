@@ -40,7 +40,7 @@ export function OrderDirectContact({ selectedTier }: OrderDirectContactProps) {
             variant="primary"
             message={activeOption?.whatsappMessage}
             label="Chamar no WhatsApp"
-            ariaLabel={`Chamar agora no WhatsApp sobre ${activeOption?.label} (abre em nova aba)`}
+            ariaContext={activeOption?.label ? `sobre ${activeOption.label}` : undefined}
             className={styles.whatsappButton}
           />
 
