@@ -265,8 +265,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     priceDisplay: "R$ 12,00",
     portionsInfo: "Unidade (45g)",
     targetServiceTier: "pedidos-whatsapp",
-    whatsappPresetMessage:
-      "Olá! Gostaria de pedir unidades do doce Cacau & Cereja Selvagem.",
+    whatsappPresetMessage: "Olá! Gostaria de pedir unidades do doce Cacau & Cereja Selvagem.",
   },
   {
     id: "citrico-imperial-unit",
@@ -286,8 +285,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     priceDisplay: "R$ 12,00",
     portionsInfo: "Unidade (45g)",
     targetServiceTier: "pedidos-whatsapp",
-    whatsappPresetMessage:
-      "Olá! Gostaria de pedir unidades do doce Cítrico Imperial.",
+    whatsappPresetMessage: "Olá! Gostaria de pedir unidades do doce Cítrico Imperial.",
   },
   {
     id: "pistache-silvestre-unit",
@@ -307,8 +305,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     priceDisplay: "R$ 14,00",
     portionsInfo: "Unidade (45g)",
     targetServiceTier: "pedidos-whatsapp",
-    whatsappPresetMessage:
-      "Olá! Gostaria de pedir unidades do doce Pistache Silvestre.",
+    whatsappPresetMessage: "Olá! Gostaria de pedir unidades do doce Pistache Silvestre.",
   },
   {
     id: "caixa-degustacao-8",
@@ -328,8 +325,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     priceDisplay: "R$ 96,00",
     portionsInfo: "Caixa com 8 unidades",
     targetServiceTier: "presentes",
-    whatsappPresetMessage:
-      "Olá! Gostaria de pedir a Caixa Degustação Atelier com 8 unidades.",
+    whatsappPresetMessage: "Olá! Gostaria de pedir a Caixa Degustação Atelier com 8 unidades.",
   },
   {
     id: "caixa-luxo-16",
@@ -349,8 +345,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
     priceDisplay: "R$ 180,00",
     portionsInfo: "Caixa com 16 unidades",
     targetServiceTier: "presentes",
-    whatsappPresetMessage:
-      "Olá! Gostaria de encomendar a Caixa Coleção Botânica com 16 unidades.",
+    whatsappPresetMessage: "Olá! Gostaria de encomendar a Caixa Coleção Botânica com 16 unidades.",
   },
   {
     id: "lote-eventos-50",
@@ -391,8 +386,7 @@ export const MENU_PROCESS_STEPS: readonly MenuProcessStep[] = [
   {
     number: "02",
     title: "Alinhe os Detalhes",
-    description:
-      "Converse pelo WhatsApp ou envie seu pedido por e-mail com sabores e datas.",
+    description: "Converse pelo WhatsApp ou envie seu pedido por e-mail com sabores e datas.",
   },
   {
     number: "03",
