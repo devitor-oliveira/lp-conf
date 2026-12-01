@@ -1,6 +1,7 @@
+import { useInView } from "motion/react";
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 import styles from "@/components/Carrosel/Carrosel.module.scss";
-import { useCarouselAutoplay } from "@/hooks";
+import { useCarouselAutoplay, useCompactViewport } from "@/hooks";
 import { SLIDES } from "@/utils/mockdata";
 import CarroselDock from "./CarroselDock/CarroselDock";
 import CarroselProgress from "./CarroselProgress/CarroselProgress";
@@ -44,42 +45,32 @@ export function Carrosel({
   const [isStageInteracting, setIsStageInteracting] = useState(false);
   const [isDockActive, setIsDockActive] = useState(false);
   const [isProgressHovered, setIsProgressHovered] = useState(false);
-  const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia(COMPACT_MEDIA_QUERY).matches;
-  });
-  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
-  });
+  const isCompactViewport = useCompactViewport(COMPACT_MEDIA_QUERY);
+  const isMobileViewport = useCompactViewport(MOBILE_MEDIA_QUERY);
 
+  const wrapperRef = useRef<HTMLElement>(null);
   const swipeStartRef = useRef<SwipeStartPoint | null>(null);
+  const [hasChangedSlide, setHasChangedSlide] = useState(false);
+  const isHeroInView = useInView(wrapperRef, { initial: true, amount: "some" });
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mql = window.matchMedia(COMPACT_MEDIA_QUERY);
-    const update = () => setIsCompactViewport(mql.matches);
-    update();
-    mql.addEventListener("change", update);
-    return () => mql.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mql = window.matchMedia(MOBILE_MEDIA_QUERY);
-    const update = () => setIsMobileViewport(mql.matches);
-    update();
-    mql.addEventListener("change", update);
-    return () => mql.removeEventListener("change", update);
-  }, []);
-
-  const isPaused = isContentInteracting || isStageInteracting || isDockActive || isProgressHovered;
+  const isPaused =
+    !isHeroInView ||
+    isContentInteracting ||
+    isStageInteracting ||
+    isDockActive ||
+    isProgressHovered;
 
   const { currentIndex, progress, lastChangeSource, selectSlide } = useCarouselAutoplay({
     totalSlides: SLIDES.length,
     durationMs: AUTO_PLAY_DURATION,
     isPaused,
   });
+
+  useEffect(() => {
+    if (!hasChangedSlide && currentIndex !== 0) {
+      setHasChangedSlide(true);
+    }
+  }, [currentIndex, hasChangedSlide]);
 
   const currentSlide = SLIDES[currentIndex];
 
@@ -129,6 +120,7 @@ export function Carrosel({
 
   return (
     <section
+      ref={wrapperRef}
       className={styles.wrapper}
       aria-roledescription="carousel"
       aria-label="Destaques da Confeitaria"
@@ -169,12 +161,15 @@ export function Carrosel({
             slide={currentSlide}
             phone={phone}
             whatsappMessage={whatsappMessage}
+            skipInitialAnimation={!hasChangedSlide}
             onInteractionChange={setIsContentInteracting}
           />
 
           <HeroProductStage
             slide={currentSlide}
             isFirstSlide={currentIndex === 0}
+            isCompactViewport={isCompactViewport}
+            isViewportActive={isHeroInView}
             onInteractionChange={setIsStageInteracting}
           />
         </div>
