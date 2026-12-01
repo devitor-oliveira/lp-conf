@@ -73,8 +73,8 @@
     z-index: -1;
     border-radius: inherit;
     pointer-events: none;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(var(--card-overlay-blur));
+    -webkit-backdrop-filter: blur(var(--card-overlay-blur));
     background: linear-gradient(
       to top,
       var(--card-overlay-base, var(--card-overlay-neutral-base)) 0%,
@@ -258,6 +258,23 @@
   .glassOverlay {
     min-height: 74%;
     max-height: 86%;
+
+    &::before {
+      background: linear-gradient(
+        to top,
+        var(--card-overlay-base, var(--card-overlay-neutral-base)) 0%,
+        var(--card-overlay-mid, var(--card-overlay-neutral-mid)) 62%,
+        var(--card-overlay-fade, var(--card-overlay-neutral-fade)) 86%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(to top, black 62%, rgb(0 0 0 / 0.68) 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(
+        to top,
+        black 62%,
+        rgb(0 0 0 / 0.68) 84%,
+        transparent 100%
+      );
+    }
   }
 }
 

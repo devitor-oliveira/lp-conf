@@ -12,6 +12,7 @@ export interface WhatsAppCtaButtonProps {
   readonly message?: string;
   readonly href?: string;
   readonly ariaLabel?: string;
+  readonly ariaContext?: string;
   readonly title?: string;
   readonly confirmOnClick?: boolean;
   readonly confirmDurationMs?: number;
@@ -21,6 +22,7 @@ export interface WhatsAppCtaButtonProps {
 }
 
 const DEFAULT_CONFIRM_DURATION_MS = 2200;
+const NEW_TAB_SUFFIX = "(abre em nova aba)";
 
 /**
  * Botão CTA externo para WhatsApp com variantes visuais tipadas para Hero,
@@ -33,6 +35,7 @@ export function WhatsAppCtaButton({
   message,
   href,
   ariaLabel,
+  ariaContext,
   title,
   confirmOnClick = false,
   confirmDurationMs = DEFAULT_CONFIRM_DURATION_MS,
@@ -63,7 +66,11 @@ export function WhatsAppCtaButton({
   };
 
   const resolvedHref = href ?? buildWhatsAppUrl(phone ?? DEFAULT_WHATSAPP_PHONE, message);
-  const resolvedAriaLabel = isConfirming && confirmingAriaLabel ? confirmingAriaLabel : ariaLabel;
+  const defaultAriaLabel =
+    ariaLabel ??
+    (ariaContext ? `${label} ${ariaContext} ${NEW_TAB_SUFFIX}` : `${label} ${NEW_TAB_SUFFIX}`);
+  const resolvedAriaLabel =
+    isConfirming && confirmingAriaLabel ? confirmingAriaLabel : defaultAriaLabel;
   const classes = [styles.root, styles[variant], className].filter(Boolean).join(" ");
 
   return (

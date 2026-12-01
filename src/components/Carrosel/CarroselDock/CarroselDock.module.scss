@@ -1,7 +1,5 @@
 @use "../../../styles/mixins" as mixins;
 
-$bar-height: 24px;
-
 .dock {
   --dock-highlight: var(--dock-active-color, var(--color-accent));
   position: absolute;
@@ -35,11 +33,12 @@ $bar-height: 24px;
     justify-content: flex-start;
     width: 30%;
     min-width: min(100%, 480px);
+    height: var(--dock-collapsed-height);
     padding-top: 1px;
     padding-bottom: 0.45rem;
     padding-inline: clamp(0.45rem, 1.8vw, 1.15rem);
     background: var(--color-background);
-    border-radius: 20px 20px 0 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
     overflow: visible;
     box-shadow: 0 -2px 12px rgb(0 0 0 / 0.05);
 
@@ -65,10 +64,10 @@ $bar-height: 24px;
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 24px;
+    height: var(--space-3);
     flex-shrink: 0;
     color: var(--color-text);
-    transition: height 0.2s ease;
+    transition: height var(--duration-fast) ease;
 
     &::after {
       content: "";
@@ -79,7 +78,7 @@ $bar-height: 24px;
     &:focus-visible {
       outline: 2px solid var(--dock-highlight);
       outline-offset: -2px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
     }
 
     .handleLabel {
@@ -93,10 +92,10 @@ $bar-height: 24px;
       line-height: 1;
       opacity: 1;
       transition:
-        opacity 0.2s ease,
-        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.2s ease,
-        visibility 0.2s;
+        opacity var(--duration-fast) ease,
+        transform 0.22s var(--ease-smooth),
+        color var(--duration-fast) ease,
+        visibility var(--duration-fast);
 
       @media (prefers-reduced-motion: reduce) {
         transition: opacity 0.12s ease, color 0.12s ease;
@@ -114,16 +113,16 @@ $bar-height: 24px;
       position: absolute;
       width: 36px;
       height: 3px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background-color: var(--color-border);
       opacity: 0;
       transform: scaleX(0.6);
       transition:
-        opacity 0.2s ease,
-        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.2s ease;
+        opacity var(--duration-fast) ease,
+        transform 0.25s var(--ease-smooth),
+        background-color 0.25s var(--ease-smooth),
+        width 0.25s var(--ease-smooth),
+        height var(--duration-fast) ease;
 
       @media (prefers-reduced-motion: reduce) {
         transition: opacity 0.12s ease, background-color 0.15s ease;
@@ -196,7 +195,7 @@ $bar-height: 24px;
   .right-bar {
     position: relative;
     z-index: 1;
-    height: $bar-height;
+    height: var(--space-3);
     flex: 1 1 0%;
     min-width: 0;
     background: var(--color-background);
@@ -219,7 +218,7 @@ $bar-height: 24px;
       min-block-size: 44px;
     }
     padding-inline: clamp(0.45rem, 1.8vw, 0.9rem);
-    border-radius: 9999px;
+    border-radius: var(--radius-pill);
     border: 1.5px solid var(--color-border);
     background-color: transparent;
     color: var(--color-text);
@@ -231,11 +230,11 @@ $bar-height: 24px;
     cursor: pointer;
     box-shadow: none;
     transition:
-      background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 0.2s ease;
+      background-color 0.25s var(--ease-smooth),
+      border-color 0.25s var(--ease-smooth),
+      color 0.25s var(--ease-smooth),
+      box-shadow 0.25s var(--ease-smooth),
+      filter var(--duration-fast) ease;
 
     @supports (font-size: 1cqi) {
       padding-inline: clamp(0.42rem, 2.3cqi, 0.9rem);

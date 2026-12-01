@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { type ThemeMode, useTheme } from "@/hooks/useTheme";
 import styles from "./ThemeToggle.module.scss";
 
@@ -17,7 +18,7 @@ export function ThemeToggleButton({ className, onThemeChange }: ThemeToggleButto
   const actionLabel = theme === "light" ? "Alternar para tema escuro" : "Alternar para tema claro";
 
   return (
-    <motion.button
+    <m.button
       type="button"
       className={composedClassName}
       onClick={toggleTheme}
@@ -29,7 +30,7 @@ export function ThemeToggleButton({ className, onThemeChange }: ThemeToggleButto
       title={actionLabel}
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <m.span
           key={theme}
           className={styles.iconWrapper}
           initial={{ rotate: -90, scale: 0, opacity: 0 }}
@@ -42,8 +43,8 @@ export function ThemeToggleButton({ className, onThemeChange }: ThemeToggleButto
           ) : (
             <Sun size={20} aria-hidden="true" />
           )}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
-    </motion.button>
+    </m.button>
   );
 }

@@ -1,4 +1,5 @@
-import { motion, useAnimationFrame, useMotionValue, useTransform } from "motion/react";
+import { type MotionValue, useAnimationFrame, useMotionValue, useTransform } from "motion/react";
+import * as m from "motion/react-m";
 import { useMemo, useState } from "react";
 import { useMagneticHover } from "@/hooks";
 import { buildCurvedConnectorPath, computeRadialPillGeometry } from "@/utils/hero/pillGeometry";
@@ -12,6 +13,7 @@ export interface HeroFloatingPillsProps {
   readonly stageWidth: number;
   readonly stageHeight: number;
   readonly cutoutScale: number;
+  readonly isViewportActive?: boolean;
 }
 
 interface FloatingPillItemProps {
@@ -20,9 +22,24 @@ interface FloatingPillItemProps {
   readonly stageWidth: number;
   readonly stageHeight: number;
   readonly cutoutScale: number;
+  readonly isViewportActive: boolean;
   readonly spotlightState: SpotlightState;
   readonly onHoverStart: (id: string) => void;
   readonly onHoverEnd: (id: string) => void;
+}
+
+interface FloatingMotionDriverProps {
+  readonly index: number;
+  readonly floatY: MotionValue<number>;
+}
+
+function FloatingMotionDriver({ index, floatY }: FloatingMotionDriverProps) {
+  useAnimationFrame((time) => {
+    const frequency = 0.00095 + index * 0.00018;
+    const phase = index * 2.1;
+    floatY.set(Math.sin(time * frequency + phase) * 2.5);
+  });
+  return null;
 }
 
 function FloatingPillItem({
@@ -31,18 +48,13 @@ function FloatingPillItem({
   stageWidth,
   stageHeight,
   cutoutScale,
+  isViewportActive,
   spotlightState,
   onHoverStart,
   onHoverEnd,
 }: FloatingPillItemProps) {
   const { x: magX, y: magY, onPointerMove, onPointerLeave } = useMagneticHover({ maxOffset: 10 });
   const floatY = useMotionValue(0);
-
-  useAnimationFrame((time) => {
-    const frequency = 0.00095 + index * 0.00018;
-    const phase = index * 2.1;
-    floatY.set(Math.sin(time * frequency + phase) * 2.5);
-  });
 
   const geometry = useMemo(
     () =>
@@ -75,6 +87,7 @@ function FloatingPillItem({
 
   return (
     <>
+      {isViewportActive && <FloatingMotionDriver index={index} floatY={floatY} />}
       <svg
         className={styles.connectorSvg}
         width={stageWidth}
@@ -83,7 +96,7 @@ function FloatingPillItem({
         aria-hidden="true"
         focusable="false"
       >
-        <motion.path
+        <m.path
           d={pathD}
           className={styles.connectorPath}
           initial={{ pathLength: 0, opacity: 0 }}
@@ -97,7 +110,7 @@ function FloatingPillItem({
             opacity: { duration: 0.25 },
           }}
         />
-        <motion.g
+        <m.g
           initial={{ opacity: 0 }}
           animate={{ opacity: anchorOpacity }}
           transition={{ duration: 0.3, delay: 0.12 + index * 0.08 }}
@@ -109,10 +122,10 @@ function FloatingPillItem({
             r={3.5}
             className={styles.anchorCore}
           />
-        </motion.g>
+        </m.g>
       </svg>
 
-      <motion.div
+      <m.div
         aria-hidden="true"
         className={styles.pillAnchor}
         data-side={geometry.side}
@@ -129,7 +142,7 @@ function FloatingPillItem({
           scale: { type: "spring", stiffness: 300, damping: 22 },
         }}
       >
-        <motion.div
+        <m.div
           className={styles.pillHitArea}
           onPointerMove={onPointerMove}
           onPointerEnter={() => onHoverStart(pill.id)}
@@ -139,8 +152,8 @@ function FloatingPillItem({
           }}
         >
           <span className={styles.pill}>{pill.label}</span>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </>
   );
 }
@@ -150,6 +163,7 @@ export function HeroFloatingPills({
   stageWidth,
   stageHeight,
   cutoutScale,
+  isViewportActive = true,
 }: HeroFloatingPillsProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const visiblePills = pills.slice(0, 3);
@@ -172,6 +186,7 @@ export function HeroFloatingPills({
             stageWidth={stageWidth}
             stageHeight={stageHeight}
             cutoutScale={cutoutScale}
+            isViewportActive={isViewportActive}
             spotlightState={spotlightState}
             onHoverStart={setHoveredId}
             onHoverEnd={(id) => setHoveredId((prev) => (prev === id ? null : prev))}

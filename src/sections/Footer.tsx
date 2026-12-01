@@ -1,5 +1,5 @@
 import { ArrowUp, AtSign, Clock, Mail, MapPin, MessageCircle, ShoppingBag } from "lucide-react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { ATELIER_CONTACT_INFO } from "@/utils/constants";
 import { scrollToSection } from "@/utils/scrollToSection";
 import {
@@ -138,7 +138,7 @@ export function Footer() {
           <p className={styles.copyright}>
             © {CURRENT_YEAR} {ATELIER_CONTACT_INFO.brandName}. Todos os direitos reservados.
           </p>
-          <motion.button
+          <m.button
             type="button"
             onClick={() => handleNavClick("#inicio")}
             className={styles.backToTop}
@@ -149,17 +149,19 @@ export function Footer() {
             transition={{ type: "spring", stiffness: 450, damping: 28 }}
           >
             <span>Topo</span>
-            <motion.span
+            <m.span
               className={styles.backToTopIcon}
               aria-hidden="true"
               variants={BACK_TO_TOP_ARROW_VARIANTS}
               transition={{ type: "spring", stiffness: 450, damping: 28 }}
             >
               <ArrowUp size={16} />
-            </motion.span>
-          </motion.button>
+            </m.span>
+          </m.button>
         </div>
       </div>
     </footer>
   );
 }
+
+export default Footer;

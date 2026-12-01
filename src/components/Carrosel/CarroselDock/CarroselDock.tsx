@@ -1,15 +1,20 @@
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import {
   type CSSProperties,
   type FocusEvent,
   type KeyboardEvent,
   type PointerEvent,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { useDismissableMenu } from "@/hooks";
 import styles from "./CarroselDock.module.scss";
+
+const DOCK_COLLAPSED_HEIGHT_PX = 26;
+const DOCK_EXPANDED_HEIGHT_PX = 74;
 
 export interface DockSlideItem {
   id: number | string;
@@ -43,6 +48,7 @@ export function CarroselDock({
   panelId = "hero-slide-panel",
 }: CarroselDockProps) {
   const dockRef = useRef<HTMLDivElement>(null);
+  const handleRef = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const [isHovered, setIsHovered] = useState(false);
@@ -56,41 +62,18 @@ export function CarroselDock({
     onActiveChange?.(isOpen);
   }, [isOpen, onActiveChange]);
 
-  useEffect(() => {
-    if (!isOpen) return;
+  const handleCloseDock = useCallback(() => {
+    setIsLockedClick(false);
+    setIsHovered(false);
+    setIsFocusWithin(false);
+  }, []);
 
-    const handlePointerDownOutside = (event: globalThis.PointerEvent) => {
-      const root = dockRef.current;
-      if (root && event.target instanceof Node && !root.contains(event.target)) {
-        setIsLockedClick(false);
-        setIsHovered(false);
-      }
-    };
-
-    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsLockedClick(false);
-        setIsHovered(false);
-        setIsFocusWithin(false);
-        const root = dockRef.current;
-        if (
-          root &&
-          document.activeElement instanceof HTMLElement &&
-          root.contains(document.activeElement)
-        ) {
-          document.activeElement.blur();
-        }
-      }
-    };
-
-    document.addEventListener("pointerdown", handlePointerDownOutside);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDownOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
+  const { handleBlurCapture } = useDismissableMenu({
+    enabled: isOpen,
+    containerRef: dockRef,
+    triggerRef: handleRef,
+    onClose: handleCloseDock,
+  });
 
   const handlePointerEnter = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse") {
@@ -107,13 +90,6 @@ export function CarroselDock({
   const handleFocusCapture = (event: FocusEvent<HTMLDivElement>) => {
     if (event.target instanceof HTMLElement && event.target.matches(":focus-visible")) {
       setIsFocusWithin(true);
-    }
-  };
-
-  const handleBlurCapture = (event: FocusEvent<HTMLDivElement>) => {
-    const related = event.relatedTarget;
-    if (!(related instanceof Node) || !event.currentTarget.contains(related)) {
-      setIsFocusWithin(false);
     }
   };
 
@@ -153,7 +129,7 @@ export function CarroselDock({
     () =>
       slides.map((slide) => ({
         "--pill-active-bg": slide.surfaceColorToken,
-        "--pill-active-text": slide.textColorToken ?? "#ffffff",
+        "--pill-active-text": slide.textColorToken ?? "var(--palette-white)",
       })),
     [slides],
   );
@@ -171,7 +147,7 @@ export function CarroselDock({
     .join(" ");
 
   return (
-    <motion.div
+    <m.div
       ref={dockRef}
       className={dockClassName}
       style={dockStyle}
@@ -180,16 +156,18 @@ export function CarroselDock({
     >
       <span className={styles["left-bar"]} aria-hidden="true" />
 
-      <motion.div
+      <m.div
         className={styles.dockItems}
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
+        initial={false}
         animate={{
-          height: isOpen ? 74 : 26,
+          height: isOpen ? DOCK_EXPANDED_HEIGHT_PX : DOCK_COLLAPSED_HEIGHT_PX,
         }}
         transition={{ type: "spring", stiffness: 380, damping: 28 }}
       >
         <button
+          ref={handleRef}
           type="button"
           className={styles.dockHandle}
           onClick={handleToggleDock}
@@ -203,7 +181,7 @@ export function CarroselDock({
         </button>
 
         <div className={styles.pillsViewport}>
-          <motion.div
+          <m.div
             className={styles.pillsRow}
             role="tablist"
             aria-label="Doces em destaque"
@@ -242,12 +220,12 @@ export function CarroselDock({
                 </button>
               );
             })}
-          </motion.div>
+          </m.div>
         </div>
-      </motion.div>
+      </m.div>
 
       <span className={styles["right-bar"]} aria-hidden="true" />
-    </motion.div>
+    </m.div>
   );
 }
 

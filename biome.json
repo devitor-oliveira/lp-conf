@@ -7,7 +7,7 @@
       "!!**/dist",
       "!!**/docs",
       "!!**/package-lock.json",
-      "!!**/.worktrees",
+      "!!.worktrees",
       "!!**/.opencode",
       "!!**/agent"
     ]

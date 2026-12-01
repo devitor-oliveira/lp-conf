@@ -1,8 +1,6 @@
-import YellowHeroIMG from "@/assets/hero-banoffee-cutout.webp";
-import RedHeroIMG from "@/assets/hero-frutas-vermelhas-cutout.webp";
-import GreenHeroIMG from "@/assets/hero-pistache-cutout.webp";
+import type { Picture } from "vite-imagetools";
 import type { HeroHighlight } from "@/components/Carrosel/HeroHighlights/HeroHighlights";
-import { MENU_ITEM_IMAGES } from "@/utils/constants";
+import { HERO_IMAGES, MENU_ITEM_IMAGES, MENU_ITEM_THUMBS } from "@/utils/mediaAssets";
 
 export interface HeroFloatingPill {
   readonly id: string;
@@ -23,7 +21,7 @@ export interface Slide {
   readonly title: string;
   readonly description: string;
   readonly highlights: readonly HeroHighlight[];
-  readonly image: string;
+  readonly image: Picture;
   readonly alt?: string;
   readonly cutoutScale?: number;
   readonly cutoutOffsetX?: string;
@@ -48,7 +46,7 @@ export const SLIDES: Slide[] = [
       { id: "01-layers", icon: "layers", label: "Pequeno lote" },
       { id: "01-leaf", icon: "leaf", label: "Ingredientes selecionados" },
     ],
-    image: RedHeroIMG,
+    image: HERO_IMAGES.frutasVermelhas,
     alt: "Sobremesa artesanal em pote de vidro em camadas com creme branco, geleia de frutas vermelhas, pão de ló, morangos e framboesas frescas",
     cutoutScale: 1.08,
     cutoutOffsetX: "-2%",
@@ -93,7 +91,7 @@ export const SLIDES: Slide[] = [
       { id: "02-package", icon: "package", label: "Embalagem cuidada" },
       { id: "02-sparkles", icon: "sparkles", label: "Para ocasiões especiais" },
     ],
-    image: YellowHeroIMG,
+    image: HERO_IMAGES.banoffee,
     alt: "Banoffee pie artesanal em pote de vidro com banana caramelizada, chantilly e folhas de hortelã",
     floatingPills: [
       {
@@ -134,7 +132,7 @@ export const SLIDES: Slide[] = [
       { id: "03-sliders", icon: "sliders", label: "Sabores à escolha" },
       { id: "03-store", icon: "store", label: "Feito no ateliê" },
     ],
-    image: GreenHeroIMG,
+    image: HERO_IMAGES.pistache,
     alt: "Tiramisu artesanal de pistache e chocolate em pote de vidro com laço de juta, raspas de chocolate e folhas de hortelã",
     cutoutScale: 1.04,
     cutoutOffsetX: "-2%",
@@ -175,7 +173,8 @@ export interface MenuItem {
   readonly name: string;
   readonly subtitle: string;
   readonly features: readonly string[];
-  readonly image: string;
+  readonly image: Picture;
+  readonly thumbImage: Picture;
   readonly alt: string;
   readonly sensoryNotes: readonly string[];
   readonly priceDisplay: string;
@@ -197,6 +196,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Pote de vidro reutilizável de 220g pronto para servir",
     ],
     image: MENU_ITEM_IMAGES.poteFrutasVermelhas,
+    thumbImage: MENU_ITEM_THUMBS.poteFrutasVermelhas,
     alt: "Pote de vidro artesanal com camadas de pão de ló, creme de baunilha, geleia e frutas vermelhas frescas sobre linho bege",
     sensoryNotes: ["Frutas Frescas", "Baunilha em Fava", "Dulçor Equilibrado"],
     priceDisplay: "R$ 34,00",
@@ -217,6 +217,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Pote de vidro de 220g acompanhado de colher de madeira",
     ],
     image: MENU_ITEM_IMAGES.poteBanoffee,
+    thumbImage: MENU_ITEM_THUMBS.poteBanoffee,
     alt: "Banoffee artesanal em pote de vidro com camadas de biscoito, doce de leite, banana e chantilly polvilhado com cacau",
     sensoryNotes: ["Doce de Leite", "Banana Caramelizada", "Base Crocante"],
     priceDisplay: "R$ 32,00",
@@ -237,6 +238,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Pote de vidro de 220g com laço de juta artesanal",
     ],
     image: MENU_ITEM_IMAGES.potePistache,
+    thumbImage: MENU_ITEM_THUMBS.potePistache,
     alt: "Tiramisu artesanal de pistache e chocolate em pote de vidro com raspas de cacau e pistache sobre linho cru",
     sensoryNotes: ["Pistache Puro", "Ganache 70%", "Toque de Cacau"],
     priceDisplay: "R$ 38,00",
@@ -257,6 +259,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Unidade de 45g com doçura equilibrada",
     ],
     image: MENU_ITEM_IMAGES.cacauCereja,
+    thumbImage: MENU_ITEM_THUMBS.cacauCereja,
     alt: "Trufas artesanais de chocolate amargo 70% cacau polvilhadas com cacau fino e cerejas frescas sobre prato de cerâmica",
     sensoryNotes: ["Cacau 70%", "Frutas Vermelhas", "Doçura Reduzida"],
     priceDisplay: "R$ 12,00",
@@ -277,6 +280,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Unidade de 45g com acabamento cítrico translúcido",
     ],
     image: MENU_ITEM_IMAGES.citricoImperial,
+    thumbImage: MENU_ITEM_THUMBS.citricoImperial,
     alt: "Cubos translúcidos de pâte de fruits artesanal de limão siciliano com flores de laranjeira sobre prato de cerâmica",
     sensoryNotes: ["Limão Siciliano", "Flor de Laranjeira", "Cumaru"],
     priceDisplay: "R$ 12,00",
@@ -297,6 +301,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Bombom geométrico lapidado de 45g",
     ],
     image: MENU_ITEM_IMAGES.pistacheSilvestre,
+    thumbImage: MENU_ITEM_THUMBS.pistacheSilvestre,
     alt: "Bombons lapidados de chocolate branco recheados com creme de pistache verde e flor de sal sobre pedra bege",
     sensoryNotes: ["Pistache Puro", "Flor de Sal", "Textura Crocante"],
     priceDisplay: "R$ 14,00",
@@ -317,6 +322,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Cartão de notas sensoriais e conservação incluído",
     ],
     image: MENU_ITEM_IMAGES.caixaDegustacao8,
+    thumbImage: MENU_ITEM_THUMBS.caixaDegustacao8,
     alt: "Caixa rígida marrom espresso aberta com 8 trufas e bombons artesanais sortidos e fita de gorgurão creme",
     sensoryNotes: ["Embalagem Rígida", "Fita de Gorgurão", "Seleção Mista"],
     priceDisplay: "R$ 96,00",
@@ -337,6 +343,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Envio climatizado disponível para todo o Brasil",
     ],
     image: MENU_ITEM_IMAGES.caixaLuxo16,
+    thumbImage: MENU_ITEM_THUMBS.caixaLuxo16,
     alt: "Caixa rígida de linho creme com 16 bombons finos autorais e tampa lacrada com cera dourada",
     sensoryNotes: ["Edição Especial", "Lacre em Cera", "Pronta para Presente"],
     priceDisplay: "R$ 180,00",
@@ -357,6 +364,7 @@ export const MENU_ITEMS: readonly MenuItem[] = [
       "Logística climatizada com hora marcada no local",
     ],
     image: MENU_ITEM_IMAGES.loteEventos50,
+    thumbImage: MENU_ITEM_THUMBS.loteEventos50,
     alt: "Mesa de degustação sofisticada com bandejas de cerâmica e latão repletas de doces finos artesanais",
     sensoryNotes: ["Degustação Prévia", "Sob Medida", "Lotes Numerados"],
     priceDisplay: "A partir de R$ 320,00",

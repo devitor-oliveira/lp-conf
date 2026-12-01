@@ -1,5 +1,6 @@
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import type { FocusEvent, MouseEvent, RefObject } from "react";
 import { NotchContainer } from "@/components/Notch";
 import type { NavSectionItem } from "@/hooks";
@@ -90,7 +91,7 @@ export function CompactHeader({
 
       <AnimatePresence>
         {isMenuOpen && !isHidden && (
-          <motion.div
+          <m.div
             id="hero-mobile-menu"
             className={styles.mobilePopover}
             initial={{ opacity: 0, y: -8, scale: 0.96 }}
@@ -105,7 +106,7 @@ export function CompactHeader({
               onToggleTheme={onToggleTheme}
               onNavigate={onNavigate}
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

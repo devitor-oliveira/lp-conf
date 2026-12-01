@@ -3,9 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- <style>
-      @layer reset, base, ui, components, overrides;
-    </style> -->
     <title>Maison Flora | Alta Confeitaria Artesanal</title>
     <meta
       name="description"
@@ -24,10 +21,7 @@
       content="Cacau agroecológico, botânica brasileira e confeitaria de tempo lento. Pronta-entrega em São Paulo, caixas climatizadas e grandes celebrações."
     />
     <meta property="og:url" content="https://maisonflora.com.br/" />
-    <meta
-      property="og:image"
-      content="https://maisonflora.com.br/og-image.jpg"
-    />
+    <meta property="og:image" content="https://maisonflora.com.br/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -38,54 +32,21 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Maison Flora — Alta Confeitaria Artesanal"
+      content="Maison Flora | Alta Confeitaria Artesanal"
     />
     <meta
       name="twitter:description"
       content="Cacau agroecológico, botânica brasileira e confeitaria de tempo lento. Pronta-entrega em São Paulo, caixas climatizadas e grandes celebrações."
     />
-    <meta
-      name="twitter:image"
-      content="https://maisonflora.com.br/og-image.jpg"
-    />
+    <meta name="twitter:image" content="https://maisonflora.com.br/og-image.jpg" />
     <meta
       name="twitter:image:alt"
       content="Maison Flora — Mesa editorial de doces finos e alta confeitaria artesanal"
     />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#f8f4e8"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#151413"
-    />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      href="/src/assets/hero-frutas-vermelhas-cutout.webp"
-      fetchpriority="high"
-    />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f4e8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151413" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      (() => {
-        try {
-          const saved = localStorage.getItem("lp-conf-theme");
-          const theme =
-            saved === "dark" || saved === "light"
-              ? saved
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          if (theme === "dark") {
-            document.documentElement.setAttribute("data-theme", "dark");
-          }
-        } catch {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

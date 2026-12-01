@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import styles from "./MenuHeader.module.scss";
 
 const containerVariants = {
@@ -26,7 +26,7 @@ const itemVariants = {
 
 export function MenuHeader() {
   return (
-    <motion.header
+    <m.header
       className={styles.header}
       initial="hidden"
       whileInView="visible"
@@ -34,13 +34,13 @@ export function MenuHeader() {
       variants={containerVariants}
     >
       <div className={styles.titleBlock}>
-        <motion.p className={styles.eyebrow} variants={itemVariants}>
+        <m.p className={styles.eyebrow} variants={itemVariants}>
           • Cardápio &amp; Coleções
-        </motion.p>
-        <motion.h2 id="menu-title" className={styles.title} variants={itemVariants}>
+        </m.p>
+        <m.h2 id="menu-title" className={styles.title} variants={itemVariants}>
           Criações Autorais
-        </motion.h2>
+        </m.h2>
       </div>
-    </motion.header>
+    </m.header>
   );
 }

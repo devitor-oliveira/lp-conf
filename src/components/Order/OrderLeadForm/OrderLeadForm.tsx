@@ -1,5 +1,5 @@
 import { CheckCircle2, ChevronDown, Loader2, RotateCcw, Send } from "lucide-react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { WhatsAppCtaButton } from "@/components/ui";
@@ -355,7 +355,7 @@ export function OrderLeadForm({
   const compiledWhatsAppUrl = buildWhatsAppUrl(DEFAULT_WHATSAPP_PHONE, compiledWhatsAppMessage);
 
   return (
-    <motion.div
+    <m.div
       className={styles.formCard}
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -379,7 +379,7 @@ export function OrderLeadForm({
               variant="brand"
               href={compiledWhatsAppUrl}
               label="Agilizar pelo WhatsApp"
-              ariaLabel="Agilizar este pedido enviando o resumo pelo WhatsApp (abre em nova aba)"
+              ariaContext="— enviar resumo do pedido"
             />
 
             <button type="button" onClick={handleReset} className={styles.resetButton}>
@@ -614,6 +614,6 @@ export function OrderLeadForm({
           </div>
         </form>
       )}
-    </motion.div>
+    </m.div>
   );
 }

@@ -1,5 +1,5 @@
 import { Sparkles } from "lucide-react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { type CSSProperties, type FocusEvent, type MouseEvent, useEffect, useState } from "react";
 import { HeroHighlights } from "@/components/Carrosel/HeroHighlights/HeroHighlights";
 import { WhatsAppCtaButton } from "@/components/ui";
@@ -40,6 +40,7 @@ export interface HeroSlideContentProps {
   readonly slide: Slide;
   readonly phone?: string;
   readonly whatsappMessage?: string;
+  readonly skipInitialAnimation?: boolean;
   readonly onInteractionChange?: (active: boolean) => void;
 }
 
@@ -47,6 +48,7 @@ export function HeroSlideContent({
   slide,
   phone,
   whatsappMessage,
+  skipInitialAnimation = false,
   onInteractionChange,
 }: HeroSlideContentProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -76,10 +78,10 @@ export function HeroSlideContent({
   };
 
   return (
-    <motion.div
+    <m.div
       key={`content-${slide.id}`}
       variants={CONTENT_CONTAINER_VARIANTS}
-      initial="hidden"
+      initial={skipInitialAnimation ? false : "hidden"}
       animate="visible"
       className={styles.content}
       style={contentStyle}
@@ -89,33 +91,32 @@ export function HeroSlideContent({
       onBlurCapture={handleBlurCapture}
     >
       {slide.eyebrow && (
-        <motion.p className={styles.eyebrow} variants={CONTENT_ITEM_VARIANTS}>
+        <m.p className={styles.eyebrow} variants={CONTENT_ITEM_VARIANTS}>
           <Sparkles size={14} aria-hidden="true" />
           <span>{slide.eyebrow}</span>
-        </motion.p>
+        </m.p>
       )}
-      <motion.h1 id="hero-title" variants={CONTENT_ITEM_VARIANTS}>
+      <m.h1 id="hero-title" variants={CONTENT_ITEM_VARIANTS}>
         {slide.title}
-      </motion.h1>
-      <motion.p className={styles.lead} variants={CONTENT_ITEM_VARIANTS}>
+      </m.h1>
+      <m.p className={styles.lead} variants={CONTENT_ITEM_VARIANTS}>
         {slide.description}
-      </motion.p>
-      <motion.div variants={CONTENT_ITEM_VARIANTS} className={styles.ctaGroup}>
+      </m.p>
+      <m.div variants={CONTENT_ITEM_VARIANTS} className={styles.ctaGroup}>
         <WhatsAppCtaButton
           variant="hero"
           phone={phone}
           message={whatsappMessage}
           label="Pedir pelo WhatsApp"
-          ariaLabel="Pedir doces pelo WhatsApp (abre em nova aba)"
           className={styles.ctaPrimary}
         />
         <a className={styles.ctaSecondary} href={MENU_SECTION_HREF} onClick={handleMenuClick}>
           Ver Cardápio Completo
         </a>
-      </motion.div>
-      <motion.div variants={CONTENT_ITEM_VARIANTS} className={styles.highlightsWrapper}>
+      </m.div>
+      <m.div variants={CONTENT_ITEM_VARIANTS} className={styles.highlightsWrapper}>
         <HeroHighlights highlights={slide.highlights} />
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import type { MenuProcessStep } from "@/utils/mockdata";
 import styles from "./MenuProcessSteps.module.scss";
 
@@ -11,7 +11,7 @@ export function MenuProcessSteps({ steps }: MenuProcessStepsProps) {
     <div className={styles.wrapper}>
       <ol className={styles.stepsGrid} aria-label="Como funciona o processo de pedido">
         {steps.map((step, index) => (
-          <motion.li
+          <m.li
             key={step.number}
             className={styles.stepCard}
             initial={{ opacity: 0, y: 16 }}
@@ -30,7 +30,7 @@ export function MenuProcessSteps({ steps }: MenuProcessStepsProps) {
               <h3 className={styles.stepTitle}>{step.title}</h3>
               <p className={styles.stepDescription}>{step.description}</p>
             </div>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
     </div>

@@ -43,11 +43,10 @@
     justify-items: center;
     block-size: auto;
     min-block-size: 100%;
-    padding-top: var(--space-1-5);
-    padding-bottom: var(--space-1-5);
-
+    padding-block-start: calc(var(--progress-notch-height) + var(--space-3));
+    padding-block-end: calc(var(--dock-collapsed-height) + var(--space-3));
     padding-inline: var(--section-gutter-inline);
-    row-gap: 0.5rem;
+    row-gap: var(--space-1-5);
   }
 }
 
@@ -63,9 +62,10 @@
   border: 0;
 }
 
-@media (max-width: 40rem) and (max-height: 44rem) {
+@include mixins.respond-to("mobile") {
   .content-wrapper {
-    padding-top: var(--space-2);
-    padding-bottom: var(--space-2);
+    padding-block-start: calc(
+      var(--layout-stage-margin) + var(--mobile-nav-trigger-size) + var(--space-1)
+    );
   }
 }

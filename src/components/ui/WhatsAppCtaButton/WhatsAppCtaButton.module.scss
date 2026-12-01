@@ -1,4 +1,3 @@
-@use "@/styles/layers";
 @use "@/styles/mixins";
 
 @layer ui {
@@ -72,7 +71,6 @@
     --wa-hover-bg: var(--color-action-on-dark-hover-bg);
     --wa-hover-fg: var(--color-brand-whatsapp-text);
 
-   
     &:hover:not(:disabled) {
       transform: translateY(-1px);
     }

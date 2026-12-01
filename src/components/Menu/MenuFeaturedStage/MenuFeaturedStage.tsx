@@ -1,7 +1,9 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { memo, type ReactNode, useMemo, useRef } from "react";
-import { BadgeActionButton, WhatsAppCtaButton } from "@/components/ui";
+import { BadgeActionButton, ResponsivePicture, WhatsAppCtaButton } from "@/components/ui";
 import { useNotchedClipPath } from "@/hooks/useNotchedClipPath";
+import { MENU_STAGE_IMAGE_SIZES } from "@/utils/constants";
 import type { MenuItem } from "@/utils/mockdata";
 import type { OrderSelectIntentDetail } from "@/utils/orderData";
 import { MenuPriceBadge } from "../MenuPriceBadge/MenuPriceBadge";
@@ -57,7 +59,7 @@ export const MenuFeaturedStage = memo(function MenuFeaturedStage({
         <div className={styles.visualStageShadow}>
           <div ref={visualStageRef} className={styles.visualStage}>
             <AnimatePresence initial={false}>
-              <motion.div
+              <m.div
                 key={`image-${item.id}`}
                 className={styles.heroImageLayer}
                 initial={{ opacity: 0, scale: 1.02, zIndex: 1 }}
@@ -65,15 +67,14 @@ export const MenuFeaturedStage = memo(function MenuFeaturedStage({
                 exit={{ opacity: 0.99, scale: 1, zIndex: 0 }}
                 transition={{ ...transitionConfig, zIndex: { duration: 0 } }}
               >
-                <img
-                  src={item.image}
+                <ResponsivePicture
+                  asset={item.image}
                   alt={item.alt}
-                  width={1000}
-                  height={1000}
+                  sizes={MENU_STAGE_IMAGE_SIZES}
                   loading="lazy"
                   decoding="async"
                 />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>
@@ -98,7 +99,7 @@ export const MenuFeaturedStage = memo(function MenuFeaturedStage({
       {selectorRail && <div className={styles.railSlot}>{selectorRail}</div>}
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={`editorial-${item.id}`}
           className={styles.editorialPanel}
           initial={{ opacity: 0, x: 14 }}
@@ -131,12 +132,12 @@ export const MenuFeaturedStage = memo(function MenuFeaturedStage({
                   productName: item.name,
                 })
               }
-              ariaLabel={`Encomendar ${item.name} — abrir formulário de encomenda pré-preenchido`}
+              ariaLabel={`Encomendar Seleção: ${item.name}`}
             >
               Encomendar Seleção
             </BadgeActionButton>
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </article>
   );

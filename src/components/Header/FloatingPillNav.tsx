@@ -1,5 +1,6 @@
 import { ChevronUp, Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import type { FocusEvent, MouseEvent, RefObject } from "react";
 import type { NavSectionItem } from "@/hooks";
 import styles from "./Header.module.scss";
@@ -56,7 +57,7 @@ export function FloatingPillNav({
   return (
     <AnimatePresence>
       {shouldShow && (
-        <motion.div
+        <m.div
           ref={containerRef}
           key="floating-pill-nav"
           className={floatingContainerClassName}
@@ -96,7 +97,7 @@ export function FloatingPillNav({
 
           <AnimatePresence>
             {isMenuOpen && (
-              <motion.div
+              <m.div
                 id="floating-section-menu"
                 className={styles.floatingPopover}
                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -111,10 +112,10 @@ export function FloatingPillNav({
                   onToggleTheme={onToggleTheme}
                   onNavigate={onNavigate}
                 />
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
