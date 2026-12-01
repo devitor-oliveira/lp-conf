@@ -3,9 +3,40 @@ import * as m from "motion/react-m";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { HeroFloatingPills } from "@/components/Carrosel/HeroFloatingPills/HeroFloatingPills";
 import { ResponsivePicture } from "@/components/ui";
+import type { SlideDirection } from "@/hooks/useCarouselAutoplay";
 import { HERO_IMAGE_SIZES } from "@/utils/constants";
 import type { Slide } from "@/utils/mockdata";
 import styles from "./HeroProductStage.module.scss";
+
+const SLIDE_IMAGE_OFFSET_X = 64;
+
+interface SlideMotionCustom {
+  readonly direction: SlideDirection;
+  readonly scale: number;
+}
+
+const SLIDE_VARIANTS = {
+  enter: ({ direction, scale }: SlideMotionCustom) => ({
+    x: direction * SLIDE_IMAGE_OFFSET_X,
+    opacity: 0,
+    scale: scale * 0.96,
+  }),
+  center: ({ scale }: SlideMotionCustom) => ({
+    x: 0,
+    opacity: 1,
+    scale,
+  }),
+  exit: ({ direction, scale }: SlideMotionCustom) => ({
+    x: direction * -SLIDE_IMAGE_OFFSET_X,
+    opacity: 0,
+    scale: scale * 0.96,
+  }),
+};
+
+const SLIDE_TRANSITION = {
+  duration: 0.75,
+  ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
+};
 
 type FloatStageCssVars = CSSProperties & {
   "--cutout-shadow-bottom"?: string;
@@ -15,6 +46,7 @@ type FloatStageCssVars = CSSProperties & {
 
 export interface HeroProductStageProps {
   readonly slide: Slide;
+  readonly direction?: SlideDirection;
   readonly isFirstSlide: boolean;
   readonly isCompactViewport?: boolean;
   readonly isViewportActive?: boolean;
@@ -23,6 +55,7 @@ export interface HeroProductStageProps {
 
 export function HeroProductStage({
   slide,
+  direction = 1,
   isFirstSlide,
   isCompactViewport = false,
   isViewportActive = true,
@@ -67,6 +100,7 @@ export function HeroProductStage({
   }, [isCompactViewport]);
 
   const cutoutScale = slide.cutoutScale ?? 1;
+  const motionCustom: SlideMotionCustom = { direction, scale: cutoutScale };
   const floatStageStyle: FloatStageCssVars | undefined =
     slide.cutoutShadowBottom || slide.cutoutOffsetX || slide.cutoutOffsetY
       ? {
@@ -83,37 +117,26 @@ export function HeroProductStage({
       <div ref={stageRef} className={styles.floatStage} style={floatStageStyle}>
         <div className={styles.cutoutGroundShadow} aria-hidden="true" />
         <div ref={frameRef} className={styles.cutoutFrame}>
-          <AnimatePresence mode="sync" initial={false}>
-            <ResponsivePicture key={`img-${slide.id}`} asset={slide.image} sizes={HERO_IMAGE_SIZES}>
-              <m.img
-                src={slide.image.img.src}
+          <AnimatePresence mode="sync" initial={false} custom={motionCustom}>
+            <m.div
+              key={`img-${slide.id}`}
+              className={styles.slideLayer}
+              custom={motionCustom}
+              variants={SLIDE_VARIANTS}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={SLIDE_TRANSITION}
+            >
+              <ResponsivePicture
+                asset={slide.image}
                 alt={slide.alt ?? slide.name}
-                width={slide.image.img.w}
-                height={slide.image.img.h}
+                sizes={HERO_IMAGE_SIZES}
                 decoding="async"
                 loading={isFirstSlide ? undefined : "lazy"}
                 fetchPriority={isFirstSlide ? "high" : undefined}
-                initial={{
-                  x: 64,
-                  opacity: 0,
-                  scale: cutoutScale * 0.96,
-                }}
-                animate={{
-                  x: 0,
-                  opacity: 1,
-                  scale: cutoutScale,
-                }}
-                exit={{
-                  x: -64,
-                  opacity: 0,
-                  scale: cutoutScale * 0.96,
-                }}
-                transition={{
-                  duration: 0.75,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
               />
-            </ResponsivePicture>
+            </m.div>
           </AnimatePresence>
 
           {!isCompactViewport && (

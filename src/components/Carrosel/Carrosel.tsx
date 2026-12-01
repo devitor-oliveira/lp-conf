@@ -60,7 +60,7 @@ export function Carrosel({
     isDockActive ||
     isProgressHovered;
 
-  const { currentIndex, progress, lastChangeSource, selectSlide } = useCarouselAutoplay({
+  const { currentIndex, direction, progress, lastChangeSource, selectSlide } = useCarouselAutoplay({
     totalSlides: SLIDES.length,
     durationMs: AUTO_PLAY_DURATION,
     isPaused,
@@ -99,9 +99,9 @@ export function Carrosel({
 
     if (Math.abs(dx) >= SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * SWIPE_DIRECTION_RATIO) {
       if (dx < 0) {
-        selectSlide(currentIndex + 1);
+        selectSlide(currentIndex + 1, 1);
       } else {
-        selectSlide(currentIndex - 1);
+        selectSlide(currentIndex - 1, -1);
       }
     }
   };
@@ -167,6 +167,7 @@ export function Carrosel({
 
           <HeroProductStage
             slide={currentSlide}
+            direction={direction}
             isFirstSlide={currentIndex === 0}
             isCompactViewport={isCompactViewport}
             isViewportActive={isHeroInView}

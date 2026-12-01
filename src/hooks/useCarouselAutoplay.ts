@@ -1,7 +1,8 @@
 import { type MotionValue, useAnimationFrame, useMotionValue } from "motion/react";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 export type SlideChangeSource = "auto" | "manual";
+export type SlideDirection = 1 | -1;
 
 export interface UseCarouselAutoplayOptions {
   readonly totalSlides: number;
@@ -11,9 +12,10 @@ export interface UseCarouselAutoplayOptions {
 
 export interface UseCarouselAutoplayReturn {
   readonly currentIndex: number;
+  readonly direction: SlideDirection;
   readonly progress: MotionValue<number>;
   readonly lastChangeSource: SlideChangeSource;
-  readonly selectSlide: (index: number) => void;
+  readonly selectSlide: (index: number, explicitDirection?: SlideDirection) => void;
 }
 
 /**
@@ -26,7 +28,9 @@ export function useCarouselAutoplay({
   isPaused,
 }: UseCarouselAutoplayOptions): UseCarouselAutoplayReturn {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState<SlideDirection>(1);
   const [lastChangeSource, setLastChangeSource] = useState<SlideChangeSource>("auto");
+  const currentIndexRef = useRef(0);
   const progress = useMotionValue(0);
 
   useAnimationFrame((_time, delta) => {
@@ -35,23 +39,35 @@ export function useCarouselAutoplay({
     const nextProgress = progress.get() + delta / durationMs;
 
     if (nextProgress >= 1) {
+      const nextIndex = (currentIndexRef.current + 1) % totalSlides;
+      currentIndexRef.current = nextIndex;
       progress.set(0);
+      setDirection(1);
       setLastChangeSource("auto");
-      setCurrentIndex((prev) => (prev + 1) % totalSlides);
+      setCurrentIndex(nextIndex);
     } else {
       progress.set(nextProgress);
     }
   });
 
   const selectSlide = useCallback(
-    (index: number) => {
+    (index: number, explicitDirection?: SlideDirection) => {
       if (totalSlides === 0) return;
+
+      const normalizedIndex = ((index % totalSlides) + totalSlides) % totalSlides;
+      if (normalizedIndex === currentIndexRef.current) return;
+
+      const nextDirection: SlideDirection =
+        explicitDirection ?? (normalizedIndex > currentIndexRef.current ? 1 : -1);
+
+      currentIndexRef.current = normalizedIndex;
       progress.set(0);
+      setDirection(nextDirection);
       setLastChangeSource("manual");
-      setCurrentIndex(((index % totalSlides) + totalSlides) % totalSlides);
+      setCurrentIndex(normalizedIndex);
     },
     [progress, totalSlides],
   );
 
-  return { currentIndex, progress, lastChangeSource, selectSlide };
+  return { currentIndex, direction, progress, lastChangeSource, selectSlide };
 }
